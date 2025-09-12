@@ -159,7 +159,7 @@ export const mockShows: Show[] = [
     id: '10',
     title: 'Demon Slayer: Kimetsu no Yaiba',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/demonslayer/300/450',
+    coverImage: 'https://picsum.photos/seed/demonslayer-pic/300/450',
     status: 'Watching',
     rating: 9,
     genre: ['Action', 'Fantasy', 'Adventure', 'Dark Fantasy'],
@@ -827,6 +827,171 @@ export const mockShows: Show[] = [
             { episodeNumber: 25, title: "The Real Folk Blues, Part 1", watched: true },
             { episodeNumber: 26, title: "The Real Folk Blues, Part 2", watched: true }
         ]
+      }
+    ]
+  },
+  {
+    id: '26',
+    title: 'Mob Psycho 100',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/26/300/450',
+    status: 'Plan to Watch',
+    rating: 9,
+    genre: ['Action', 'Comedy', 'Supernatural'],
+    releaseYear: 2016,
+    synopsis: 'A young boy, Shigeo Kageyama, nicknamed "Mob," is a powerful esper. He tries to suppress his powers to live a normal life, but when his emotions surge to 100%, his psychic energy is unleashed.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: [
+          { episodeNumber: 1, title: "Self-Proclaimed Psychic: Reigen Arataka ~And Mob~", watched: false },
+          { episodeNumber: 2, title: "Doubts About Youth ~The Telepathy Club Appears~", watched: false },
+          { episodeNumber: 3, title: "An Invitation to a Meeting ~Simply Put, I Just Want to Be Popular~", watched: false },
+          { episodeNumber: 4, title: "Idiots' Event ~Kin~", watched: false },
+          { episodeNumber: 5, title: "OCHIMUSHA ~Psychic Powers and I~", watched: false },
+          { episodeNumber: 6, title: "Discord ~To Become One~", watched: false },
+          { episodeNumber: 7, title: "Exaltation ~I've Obtained Loss~", watched: false },
+          { episodeNumber: 8, title: "The Older Brother Bows ~Destructive Intent~", watched: false },
+          { episodeNumber: 9, title: "'Claw' ~7th Division~", watched: false },
+          { episodeNumber: 10, title: "The Heinous Aura ~Mastermind~", watched: false },
+          { episodeNumber: 11, title: "Master ~Leader~", watched: false },
+          { episodeNumber: 12, title: "Mob and Reigen ~A Giant Tsuchinoko Appears~", watched: false },
+        ]
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+          { episodeNumber: 1, title: "Ripped Apart ~Someone Is Watching~", watched: false },
+          { episodeNumber: 2, title: "Urban Legends ~Encountering Rumors~", watched: false },
+          { episodeNumber: 3, title: "One Danger After Another ~Degeneration~", watched: false },
+          { episodeNumber: 4, title: "Inside ~Evil Spirit~", watched: false },
+          { episodeNumber: 5, title: "Discord ~Choices~", watched: false },
+          { episodeNumber: 6, title: "Poor, Lonely Whitey", watched: false },
+          { episodeNumber: 7, title: "Cornered ~True Identity~", watched: false },
+          { episodeNumber: 8, title: "Even Then ~Continue Forward~", watched: false },
+          { episodeNumber: 9, title: "Show Me What You've Got ~Band Together~", watched: false },
+          { episodeNumber: 10, title: "Collision ~Power Type~", watched: false },
+          { episodeNumber: 11, title: "Guidance ~Psychic Sensor~", watched: false },
+          { episodeNumber: 12, title: "The Battle for Social Rehabilitation ~Friendship~", watched: false },
+          { episodeNumber: 13, title: "Boss Fight ~The Final Light~", watched: false },
+        ]
+      },
+      {
+        seasonNumber: 3,
+        episodes: [
+          { episodeNumber: 1, title: "Future ~Career Paths~", watched: false },
+          { episodeNumber: 2, title: "Amakusa Haruaki, the Yokai Hunter ~The Threat of a Hundred Demons!!~", watched: false },
+          { episodeNumber: 3, title: "Getting Carried Away ~100%~", watched: false },
+          { episodeNumber: 4, title: "Divine Tree 1 ~The Founder Appears~", watched: false },
+          { episodeNumber: 5, title: "Divine Tree 2 ~???~", watched: false },
+          { episodeNumber: 6, title: "Divine Tree 3 ~Dimple Is~", watched: false },
+          { episodeNumber: 7, title: "Transmission 1 ~Winter Break~", watched: false },
+          { episodeNumber: 8, title: "Transmission 2 ~Encountering the Unknown~", watched: false },
+          { episodeNumber: 9, title: "Mob 1 ~Moving~", watched: false },
+          { episodeNumber: 10, title: "Mob 2 ~Rival~", watched: false },
+          { episodeNumber: 11, title: "Mob 3 ~Trauma~", watched: false },
+          { episodeNumber: 12, title: "Confession ~The Future~", watched: false },
+        ]
+      }
+    ]
+  },
+  {
+    id: '27',
+    title: 'Haikyuu!!',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/27/300/450',
+    status: 'Plan to Watch',
+    rating: 9,
+    genre: ['Sports', 'Comedy', 'Drama'],
+    releaseYear: 2014,
+    synopsis: 'Inspired after watching a volleyball ace, short-statured Shoyo Hinata revives his middle school\'s volleyball club. Their first and last match is a crushing defeat by the "King of the Court," Tobio Kageyama. Vowing revenge, Hinata joins the Karasuno High School volleyball team, only to find that Kageyama is his new teammate.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S1 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 2,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S2 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 3,
+        episodes: Array.from({ length: 10 }, (_, i) => ({ episodeNumber: i + 1, title: `S3 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 4,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S4 Episode ${i + 1}`, watched: false })),
+      }
+    ]
+  },
+  {
+    id: '28',
+    title: 'Your Lie in April',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/28/300/450',
+    status: 'Plan to Watch',
+    rating: 9,
+    genre: ['Music', 'Romance', 'Drama'],
+    releaseYear: 2014,
+    synopsis: 'A piano prodigy who lost his ability to play after a traumatic event in his childhood is drawn back into the world of music by a free-spirited violinist. She helps him see music in a new light, but she has a secret of her own.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 22 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: false })),
+      }
+    ]
+  },
+  {
+    id: '29',
+    title: "JoJo's Bizarre Adventure",
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/29/300/450',
+    status: 'Plan to Watch',
+    rating: 9,
+    genre: ['Action', 'Adventure', 'Supernatural'],
+    releaseYear: 2012,
+    synopsis: 'The story of the Joestar family, a family whose various members discover they are destined to take down supernatural foes using unique powers they possess. The series is split into parts, each following a different descendant of the Joestar family.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 26 }, (_, i) => ({ episodeNumber: i + 1, title: `S1 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 2,
+        episodes: Array.from({ length: 48 }, (_, i) => ({ episodeNumber: i + 1, title: `S2 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 3,
+        episodes: Array.from({ length: 39 }, (_, i) => ({ episodeNumber: i + 1, title: `S3 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 4,
+        episodes: Array.from({ length: 39 }, (_, i) => ({ episodeNumber: i + 1, title: `S4 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 5,
+        episodes: Array.from({ length: 38 }, (_, i) => ({ episodeNumber: i + 1, title: `S5 Episode ${i + 1}`, watched: false })),
+      }
+    ]
+  },
+  {
+    id: '30',
+    title: 'Made in Abyss',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/30/300/450',
+    status: 'Plan to Watch',
+    rating: 9,
+    genre: ['Adventure', 'Dark Fantasy', 'Sci-Fi'],
+    releaseYear: 2017,
+    synopsis: 'A young girl named Riko dreams of becoming a legendary "Cave Raider" like her mother and exploring the giant, mysterious chasm known as the Abyss. One day, she meets a humanoid robot named Reg, and together they descend into the depths of the Abyss, facing its beautiful but deadly wonders.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 13 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 2,
+        episodes: Array.from({ length: 12 }, (_, i) => ({ episodeNumber: i + 1, title: `S2 Episode ${i + 1}`, watched: false })),
       }
     ]
   }

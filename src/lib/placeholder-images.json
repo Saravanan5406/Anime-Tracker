@@ -58,7 +58,7 @@
     {
       "id": "show-10",
       "description": "Cover for Demon Slayer",
-      "imageUrl": "https://picsum.photos/seed/demonslayer/300/450",
+      "imageUrl": "https://picsum.photos/seed/demonslayer-pic/300/450",
       "imageHint": "demon slayer"
     },
     {
@@ -150,6 +150,36 @@
       "description": "Cover for Cowboy Bebop",
       "imageUrl": "https://picsum.photos/seed/25/300/450",
       "imageHint": "space cowboy"
+    },
+    {
+      "id": "show-26",
+      "description": "Cover for Mob Psycho 100",
+      "imageUrl": "https://picsum.photos/seed/26/300/450",
+      "imageHint": "psychic powers"
+    },
+    {
+      "id": "show-27",
+      "description": "Cover for Haikyuu!!",
+      "imageUrl": "https://picsum.photos/seed/27/300/450",
+      "imageHint": "volleyball action"
+    },
+    {
+      "id": "show-28",
+      "description": "Cover for Your Lie in April",
+      "imageUrl": "https://picsum.photos/seed/28/300/450",
+      "imageHint": "piano violin"
+    },
+    {
+      "id": "show-29",
+      "description": "Cover for JoJo's Bizarre Adventure",
+      "imageUrl": "https://picsum.photos/seed/29/300/450",
+      "imageHint": "bizarre adventure"
+    },
+    {
+      "id": "show-30",
+      "description": "Cover for Made in Abyss",
+      "imageUrl": "https://picsum.photos/seed/30/300/450",
+      "imageHint": "abyss exploration"
     }
   ]
 }
