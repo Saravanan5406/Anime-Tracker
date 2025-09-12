@@ -19,4 +19,5 @@ export interface Show {
   genre: string[];
   releaseYear: number;
   streamingLink?: string;
+  synopsis?: string;
 }

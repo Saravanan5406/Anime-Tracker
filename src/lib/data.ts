@@ -12,6 +12,7 @@ export const mockShows: Show[] = [
     genre: ['Sci-Fi', 'Action'],
     releaseYear: 2023,
     streamingLink: '#',
+    synopsis: 'In a neon-lit future, a renegade hacker discovers a corporate conspiracy that threatens to unravel the fabric of society. He must navigate a dangerous world of cybernetically enhanced assassins and artificial intelligences to expose the truth.'
   },
   {
     id: '2',
@@ -24,6 +25,7 @@ export const mockShows: Show[] = [
     rating: 9,
     genre: ['Fantasy', 'Drama'],
     releaseYear: 2022,
+    synopsis: 'A young princess, prophesied to be the last of her kind, must reclaim her throne from a usurper who wields dark magic. Her journey will test her courage, leadership, and the loyalty of her companions.'
   },
   {
     id: '3',
@@ -35,6 +37,7 @@ export const mockShows: Show[] = [
     status: 'On Hold',
     genre: ['Slice of Life', 'Romance'],
     releaseYear: 2024,
+    synopsis: 'Fleeing city life, a young woman takes over her grandmother\'s seaside cafe. Through her interactions with the quirky locals and a charming fisherman, she discovers a new sense of purpose and a chance at love.'
   },
   {
     id: '4',
@@ -47,6 +50,7 @@ export const mockShows: Show[] = [
     genre: ['Crime', 'Thriller'],
     releaseYear: 2023,
     streamingLink: '#',
+    synopsis: 'A disgraced detective, haunted by a past case, is pulled into a new investigation that mirrors his old failures. He must confront his demons to solve a string of ritualistic murders in the city\'s underworld.'
   },
   {
     id: '5',
@@ -58,6 +62,7 @@ export const mockShows: Show[] = [
     status: 'Plan to Watch',
     genre: ['Comedy', 'Sci-Fi'],
     releaseYear: 2021,
+    synopsis: 'The misadventures of a bumbling crew of aliens on a broken-down starship as they try to complete mundane delivery jobs across the galaxy, with hilariously disastrous results.'
   },
   {
     id: '6',
@@ -71,6 +76,7 @@ export const mockShows: Show[] = [
     genre: ['Historical', 'Drama'],
     releaseYear: 2020,
     streamingLink: '#',
+    synopsis: 'Spanning three generations, this epic saga follows the rise and fall of a powerful royal dynasty, filled with political intrigue, betrayal, and forbidden love.'
   },
   {
     id: '7',
@@ -82,6 +88,7 @@ export const mockShows: Show[] = [
     status: 'Watching',
     genre: ['Mecha', 'Sci-Fi'],
     releaseYear: 2022,
+    synopsis: 'In a post-apocalyptic world, humanity\'s last hope lies in giant combat robots known as Mechs. A group of young pilots must defend their mobile city from a relentless alien threat.'
   },
   {
     id: '8',
@@ -94,5 +101,6 @@ export const mockShows: Show[] = [
     genre: ['Romance', 'Comedy', 'Movie'],
     releaseYear: 2024,
     streamingLink: '#',
+    synopsis: 'A high school student discovers he can communicate with a girl living in a parallel universe. They fall in love, but must find a way to bridge their worlds before a cosmic event separates them forever.'
   },
 ];
