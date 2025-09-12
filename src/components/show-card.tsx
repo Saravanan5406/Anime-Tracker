@@ -1,0 +1,58 @@
+import Image from 'next/image';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { Badge } from '@/components/ui/badge';
+import type { Show } from '@/lib/types';
+import { PlayCircle } from 'lucide-react';
+import { Button } from './ui/button';
+
+interface ShowCardProps {
+  show: Show;
+}
+
+export function ShowCard({ show }: ShowCardProps) {
+  const progress = show.totalEpisodes > 0 ? (show.watchedEpisodes / show.totalEpisodes) * 100 : 0;
+
+  return (
+    <Card className="group overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1">
+      <CardHeader className="p-0 relative">
+        <Image
+          src={show.coverImage}
+          alt={`Cover for ${show.title}`}
+          width={300}
+          height={450}
+          data-ai-hint="show cover"
+          className="w-full object-cover aspect-[2/3] transition-transform group-hover:scale-105"
+        />
+        {show.streamingLink && (
+            <a href={show.streamingLink} target="_blank" rel="noopener noreferrer">
+                <Button variant="secondary" size="icon" className="absolute top-2 right-2 h-10 w-10 rounded-full bg-black/50 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity hover:bg-accent/80 hover:text-accent-foreground">
+                    <PlayCircle className="h-6 w-6"/>
+                    <span className="sr-only">Watch now</span>
+                </Button>
+            </a>
+        )}
+      </CardHeader>
+      <CardContent className="p-4 space-y-2">
+        <CardTitle className="text-base font-bold leading-tight truncate">
+          {show.title}
+        </CardTitle>
+        <div className="text-xs text-muted-foreground">
+          {show.watchedEpisodes} / {show.totalEpisodes > 0 ? show.totalEpisodes : '?'} episodes
+        </div>
+        <Progress value={progress} className="h-2" />
+      </CardContent>
+      <CardFooter className="p-4 pt-0">
+        <Badge variant={show.type === 'Anime' ? 'default' : 'secondary'}>
+          {show.type}
+        </Badge>
+      </CardFooter>
+    </Card>
+  );
+}

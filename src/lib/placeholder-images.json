@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "show-1",
+      "description": "Abstract cover for a sci-fi anime",
+      "imageUrl": "https://picsum.photos/seed/1/300/450",
+      "imageHint": "sci-fi abstract"
+    },
+    {
+      "id": "show-2",
+      "description": "Cover for a fantasy TV show",
+      "imageUrl": "https://picsum.photos/seed/2/300/450",
+      "imageHint": "fantasy landscape"
+    },
+    {
+      "id": "show-3",
+      "description": "Cover for a slice-of-life anime",
+      "imageUrl": "https://picsum.photos/seed/3/300/450",
+      "imageHint": "cozy room"
+    },
+    {
+      "id": "show-4",
+      "description": "Cover for a crime thriller show",
+      "imageUrl": "https://picsum.photos/seed/4/300/450",
+      "imageHint": "dark alley"
+    },
+    {
+      "id": "show-5",
+      "description": "Cover for a comedy show",
+      "imageUrl": "https://picsum.photos/seed/5/300/450",
+      "imageHint": "bright colors"
+    },
+    {
+      "id": "show-6",
+      "description": "Cover for a historical drama",
+      "imageUrl": "https://picsum.photos/seed/6/300/450",
+      "imageHint": "old castle"
+    },
+    {
+      "id": "show-7",
+      "description": "Mecha anime cover",
+      "imageUrl": "https://picsum.photos/seed/7/300/450",
+      "imageHint": "giant robot"
+    },
+    {
+      "id": "show-8",
+      "description": "Romantic comedy anime cover",
+      "imageUrl": "https://picsum.photos/seed/8/300/450",
+      "imageHint": "cute couple"
+    }
+  ]
 }
