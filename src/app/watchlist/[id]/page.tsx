@@ -13,6 +13,7 @@ import { Separator } from '@/components/ui/separator';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { EpisodeItem } from '@/components/episode-item';
 import type { Show, Season, Episode } from '@/lib/types';
+import { use } from 'react';
 
 export default function ShowDetailPage() {
   const params = useParams();
@@ -140,4 +141,3 @@ export default function ShowDetailPage() {
     </div>
   );
 }
-
