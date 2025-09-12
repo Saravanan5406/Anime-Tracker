@@ -159,7 +159,7 @@ export const mockShows: Show[] = [
     id: '10',
     title: 'Demon Slayer: Kimetsu no Yaiba',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/nezuko/300/450',
+    coverImage: 'https://picsum.photos/seed/demonslayer/300/450',
     status: 'Watching',
     rating: 9,
     genre: ['Action', 'Fantasy', 'Adventure', 'Dark Fantasy'],
@@ -537,5 +537,85 @@ export const mockShows: Show[] = [
         episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: false })),
       }
     ]
+  },
+  {
+    id: '17',
+    title: 'My Hero Academia',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/17/300/450',
+    status: 'Watching',
+    rating: 8,
+    genre: ['Action', 'Adventure', 'Superhero'],
+    releaseYear: 2016,
+    streamingLink: '#',
+    synopsis: 'In a world where people with superpowers (known as "Quirks") are the norm, a boy born without a Quirk dreams of becoming a superhero himself. He is scouted by the world\'s greatest hero, who shares his Quirk with the boy and enrolls him in a high school for heroes in training.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 13 }, (_, i) => ({ episodeNumber: i + 1, title: `S1 Episode ${i + 1}`, watched: true })),
+      },
+      {
+        seasonNumber: 2,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S2 Episode ${i + 1}`, watched: false })),
+      },
+    ],
+  },
+  {
+    id: '18',
+    title: 'Sword Art Online',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/18/300/450',
+    status: 'Completed',
+    rating: 7,
+    genre: ['Action', 'Adventure', 'Fantasy', 'Sci-Fi'],
+    releaseYear: 2012,
+    streamingLink: '#',
+    synopsis: 'In the near future, a Virtual Reality Massive Multiplayer Online Role-Playing Game (VRMMORPG) called Sword Art Online is released. With the NerveGear, a helmet that stimulates the user\'s five senses via their brain, players can experience and control their in-game characters with their minds. But an unexpected event occurs when the creator of the game traps the players in a virtual world where death in the game means death in the real world.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S1 Episode ${i + 1}`, watched: true })),
+      },
+    ],
+  },
+  {
+    id: '19',
+    title: 'Hunter x Hunter (2011)',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/19/300/450',
+    status: 'Plan to Watch',
+    rating: 9,
+    genre: ['Action', 'Adventure', 'Fantasy'],
+    releaseYear: 2011,
+    streamingLink: '#',
+    synopsis: 'Gon Freecss is a young boy living on Whale Island. He learns from "Hunter" Kite, that his father, who he was told was dead, is still alive and a world-renowned Hunter. Gon leaves his home to follow in his father\'s footsteps and become a Hunter, taking the rigorous Hunter Examination and making new friends along the way.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 148 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: false })),
+      },
+    ],
+  },
+  {
+    id: '20',
+    title: 'Code Geass: Lelouch of the Rebellion',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/20/300/450',
+    status: 'Completed',
+    rating: 9,
+    genre: ['Action', 'Mecha', 'Sci-Fi', 'Military'],
+    releaseYear: 2006,
+    streamingLink: '#',
+    synopsis: 'In an alternate timeline, the world is divided into three superpowers. The story follows an exiled prince, Lelouch vi Britannia, who obtains the "Power of Kings"—a mysterious power called Geass—and leads a rebellion against the Holy Britannian Empire, a superpower that has conquered his home country.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `Stage ${i + 1}`, watched: true })),
+      },
+      {
+        seasonNumber: 2,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `Turn ${i + 1}`, watched: true })),
+      },
+    ],
   }
 ];

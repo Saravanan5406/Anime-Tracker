@@ -58,7 +58,7 @@
     {
       "id": "show-10",
       "description": "Cover for Demon Slayer",
-      "imageUrl": "https://picsum.photos/seed/nezuko/300/450",
+      "imageUrl": "https://picsum.photos/seed/demonslayer/300/450",
       "imageHint": "demon slayer"
     },
     {
@@ -96,6 +96,30 @@
       "description": "Cover for Steins;Gate",
       "imageUrl": "https://picsum.photos/seed/16/300/450",
       "imageHint": "time travel"
+    },
+    {
+      "id": "show-17",
+      "description": "Cover for My Hero Academia",
+      "imageUrl": "https://picsum.photos/seed/17/300/450",
+      "imageHint": "superhero academy"
+    },
+    {
+      "id": "show-18",
+      "description": "Cover for Sword Art Online",
+      "imageUrl": "https://picsum.photos/seed/18/300/450",
+      "imageHint": "virtual reality"
+    },
+    {
+      "id": "show-19",
+      "description": "Cover for Hunter x Hunter (2011)",
+      "imageUrl": "https://picsum.photos/seed/19/300/450",
+      "imageHint": "adventure hunter"
+    },
+    {
+      "id": "show-20",
+      "description": "Cover for Code Geass",
+      "imageUrl": "https://picsum.photos/seed/20/300/450",
+      "imageHint": "mecha rebellion"
     }
   ]
 }
