@@ -37,9 +37,9 @@ export default function LoginPage() {
     try {
       await signInWithPopup(auth, provider);
       router.push('/home');
-    } catch (error) {
+    } catch (error: any) {
       setError('Failed to sign in with Google. Please try again.');
-      console.error("Google Sign-In Error:", error);
+      console.error("Google Sign-In Error:", error.code, error.message);
     }
   };
 
