@@ -1,9 +1,7 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/layout/app-sidebar';
-import { Header } from '@/components/layout/header';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
@@ -41,6 +39,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <ThemeProvider>
             {children}
+            <Toaster />
         </ThemeProvider>
       </body>
     </html>

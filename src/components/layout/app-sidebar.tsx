@@ -1,7 +1,8 @@
+
 import {
   Tv,
   Users,
-  WandSparkles,
+  Search,
   Settings,
 } from 'lucide-react';
 import {
@@ -26,18 +27,26 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Watchlist">
-              <Link href="/watchlist">
-                <Tv />
-                <span>Watchlist</span>
+             <SidebarMenuButton asChild tooltip="Home">
+              <Link href="/">
+                <Search />
+                <span>Home</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Community">
-              <Link href="#">
+            <SidebarMenuButton asChild tooltip="Watchlist">
+              <Link href="/watchlist">
+                <Tv />
+                <span>My Watchlist</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Recommendations">
+              <Link href="/recommendations">
                 <Users />
-                <span>Community</span>
+                <span>Recommendations</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -58,5 +67,3 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
-
-    
