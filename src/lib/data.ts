@@ -445,5 +445,97 @@ export const mockShows: Show[] = [
             ]
         },
     ]
+  },
+  {
+    id: '13',
+    title: 'Naruto Shippuden',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/13/300/450',
+    status: 'Plan to Watch',
+    rating: 9,
+    genre: ['Action', 'Adventure', 'Fantasy'],
+    releaseYear: 2007,
+    streamingLink: '#',
+    synopsis: 'Naruto Uzumaki wants to be the best ninja in the land. He\'s done well so far, but with the looming danger of the Akatsuki, he must train harder than ever and leaves his village for intense exercises that will push him to his limits.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: [
+          { episodeNumber: 1, title: "Homecoming", watched: false },
+          { episodeNumber: 2, title: "The Akatsuki Makes Its Move", watched: false },
+          { episodeNumber: 3, title: "The Results of Training", watched: false },
+          { episodeNumber: 4, title: "The Jinchuriki of the Sand", watched: false },
+          { episodeNumber: 5, title: "The Kazekage Stands Tall", watched: false },
+        ]
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+          { episodeNumber: 1, title: "Mission Cleared", watched: false },
+          { episodeNumber: 2, title: "Run, Kankuro", watched: false },
+          { episodeNumber: 3, title: "Team Kakashi, Deployed", watched: false },
+          { episodeNumber: 4, title: "The Jinchuriki\'s Tears", watched: false },
+          { episodeNumber: 5, title: "Sealing Jutsu: Nine Phantom Dragons", watched: false },
+        ]
+      }
+    ]
+  },
+  {
+    id: '14',
+    title: 'Fullmetal Alchemist: Brotherhood',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/14/300/450',
+    status: 'Completed',
+    rating: 10,
+    genre: ['Action', 'Adventure', 'Fantasy', 'Steampunk'],
+    releaseYear: 2009,
+    streamingLink: '#',
+    synopsis: 'Two brothers lose their mother to an incurable disease. With the power of "alchemy", they use this forbidden science to resurrect her. However, their foolish choice costs the elder brother his limbs, and the younger brother his body.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 64 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: true })),
+      }
+    ]
+  },
+  {
+    id: '15',
+    title: 'One Piece',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/15/300/450',
+    status: 'Watching',
+    rating: 9,
+    genre: ['Action', 'Adventure', 'Fantasy'],
+    releaseYear: 1999,
+    streamingLink: '#',
+    synopsis: 'Follows the adventures of Monkey D. Luffy and his pirate crew in order to find the greatest treasure ever left by the legendary Pirate, Gold Roger. The famous mystery treasure named "One Piece".',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: [
+          { episodeNumber: 1, title: "I'm Luffy! The Man Who's Gonna Be King of the Pirates!", watched: true },
+          { episodeNumber: 2, title: "Enter the Great Swordsman! Pirate Hunter Roronoa Zoro!", watched: true },
+          { episodeNumber: 3, title: "Morgan versus Luffy! Who's this Mysterious Pretty Girl?", watched: true },
+        ]
+      }
+    ]
+  },
+  {
+    id: '16',
+    title: 'Steins;Gate',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/16/300/450',
+    status: 'Plan to Watch',
+    rating: 9,
+    genre: ['Sci-Fi', 'Thriller', 'Psychological'],
+    releaseYear: 2011,
+    streamingLink: '#',
+    synopsis: 'A group of friends have customized their microwave so that it can send text messages to the past. As they perform different experiments, an organization named SERN who has been doing their own research on time travel tracks them down and now the friends have to find a way to avoid being captured by them.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: false })),
+      }
+    ]
   }
 ];

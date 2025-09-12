@@ -58,7 +58,7 @@
     {
       "id": "show-10",
       "description": "Cover for Demon Slayer",
-      "imageUrl": "https://picsum.photos/seed/tanjiro/300/450",
+      "imageUrl": "https://picsum.photos/seed/nezuko/300/450",
       "imageHint": "demon slayer"
     },
     {
@@ -72,6 +72,30 @@
       "description": "Cover for Jujutsu Kaisen",
       "imageUrl": "https://picsum.photos/seed/12/300/450",
       "imageHint": "sorcerer"
+    },
+    {
+      "id": "show-13",
+      "description": "Cover for Naruto Shippuden",
+      "imageUrl": "https://picsum.photos/seed/13/300/450",
+      "imageHint": "ninja"
+    },
+    {
+      "id": "show-14",
+      "description": "Cover for Fullmetal Alchemist: Brotherhood",
+      "imageUrl": "https://picsum.photos/seed/14/300/450",
+      "imageHint": "alchemy circle"
+    },
+    {
+      "id": "show-15",
+      "description": "Cover for One Piece",
+      "imageUrl": "https://picsum.photos/seed/15/300/450",
+      "imageHint": "pirate crew"
+    },
+    {
+      "id": "show-16",
+      "description": "Cover for Steins;Gate",
+      "imageUrl": "https://picsum.photos/seed/16/300/450",
+      "imageHint": "time travel"
     }
   ]
 }
