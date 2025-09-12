@@ -10,9 +10,6 @@ import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { CheckCircle, AlertCircle } from 'lucide-react';
 
-// Mock database of existing users
-const existingEmails = ['test@example.com'];
-
 export default function SignupPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,8 +21,9 @@ export default function SignupPage() {
     event.preventDefault();
     setError(null);
 
-    if (existingEmails.includes(email)) {
-      setError('The email is already exists please try with another gmail.');
+    const existingEmail = localStorage.getItem('userEmail');
+    if (existingEmail === email) {
+      setError('An account with this email already exists.');
       return;
     }
     
@@ -34,8 +32,12 @@ export default function SignupPage() {
       return;
     }
 
-    // Here you would typically handle database interaction.
-    // For now, we'll just simulate a successful submission.
+    // Save the new user's credentials to localStorage
+    localStorage.setItem('userEmail', email);
+    localStorage.setItem('userPassword', password);
+    // Optionally save a default name
+    localStorage.setItem('userName', 'New User');
+
     setIsSubmitted(true);
   };
 

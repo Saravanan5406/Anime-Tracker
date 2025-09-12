@@ -21,10 +21,11 @@ export default function LoginPage() {
     event.preventDefault();
     setError(null);
 
-    // Mock authentication
-    if (email === 'test@example.com' && password === 'password') {
-      // On successful login, redirect to the home page
-      router.push('/');
+    const storedEmail = localStorage.getItem('userEmail');
+    const storedPassword = localStorage.getItem('userPassword');
+
+    if (email === storedEmail && password === storedPassword) {
+      router.push('/home');
     } else {
       setError('Incorrect email or password. Please try again.');
     }
