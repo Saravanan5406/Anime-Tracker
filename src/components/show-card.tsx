@@ -20,7 +20,9 @@ interface ShowCardProps {
 }
 
 export function ShowCard({ show }: ShowCardProps) {
-  const progress = show.totalEpisodes > 0 ? (show.watchedEpisodes / show.totalEpisodes) * 100 : 0;
+  const totalEpisodes = show.seasons.reduce((acc, season) => acc + season.episodes.length, 0);
+  const watchedEpisodes = show.seasons.reduce((acc, season) => acc + season.episodes.filter(e => e.watched).length, 0);
+  const progress = totalEpisodes > 0 ? (watchedEpisodes / totalEpisodes) * 100 : 0;
 
   return (
     <Card className="group overflow-hidden transition-all h-full hover:shadow-lg hover:-translate-y-1">
@@ -55,7 +57,7 @@ export function ShowCard({ show }: ShowCardProps) {
           </Link>
         </CardTitle>
         <div className="text-xs text-muted-foreground">
-          {show.watchedEpisodes} / {show.totalEpisodes > 0 ? show.totalEpisodes : '?'} episodes
+          {watchedEpisodes} / {totalEpisodes > 0 ? totalEpisodes : '?'} episodes
         </div>
         <Progress value={progress} className="h-2" />
       </CardContent>

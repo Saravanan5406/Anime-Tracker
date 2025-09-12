@@ -1,3 +1,4 @@
+
 export type WatchlistStatus =
   | 'Watching'
   | 'Completed'
@@ -7,17 +8,27 @@ export type WatchlistStatus =
 
 export type ShowType = 'Anime' | 'TV Show';
 
+export interface Episode {
+  episodeNumber: number;
+  title: string;
+  watched: boolean;
+}
+
+export interface Season {
+  seasonNumber: number;
+  episodes: Episode[];
+}
+
 export interface Show {
   id: string;
   title: string;
   type: ShowType;
   coverImage: string;
-  totalEpisodes: number;
-  watchedEpisodes: number;
   status: WatchlistStatus;
   rating?: number;
   genre: string[];
   releaseYear: number;
   streamingLink?: string;
   synopsis?: string;
+  seasons: Season[];
 }

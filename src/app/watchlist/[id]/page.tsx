@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { mockShows } from '@/lib/data';
@@ -6,20 +10,47 @@ import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { PlayCircle, Plus, Star } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { EpisodeItem } from '@/components/episode-item';
+import type { Show, Season, Episode } from '@/lib/types';
 
 export default function ShowDetailPage({ params }: { params: { id: string } }) {
-  const show = mockShows.find((s) => s.id === params.id);
+  const initialShow = mockShows.find((s) => s.id === params.id);
+  const [show, setShow] = useState<Show | undefined>(initialShow);
 
   if (!show) {
     notFound();
   }
-  
-  const progress = show.totalEpisodes > 0 ? (show.watchedEpisodes / show.totalEpisodes) * 100 : 0;
+
+  const handleEpisodeToggle = (seasonNumber: number, episodeNumber: number, watched: boolean) => {
+    setShow(prevShow => {
+      if (!prevShow) return;
+
+      const newSeasons = prevShow.seasons.map(season => {
+        if (season.seasonNumber === seasonNumber) {
+          const newEpisodes = season.episodes.map(episode => {
+            if (episode.episodeNumber === episodeNumber) {
+              return { ...episode, watched };
+            }
+            return episode;
+          });
+          return { ...season, episodes: newEpisodes };
+        }
+        return season;
+      });
+
+      return { ...prevShow, seasons: newSeasons };
+    });
+  };
+
+  const totalEpisodes = show.seasons.reduce((acc, season) => acc + season.episodes.length, 0);
+  const watchedEpisodes = show.seasons.reduce((acc, season) => acc + season.episodes.filter(e => e.watched).length, 0);
+  const progress = totalEpisodes > 0 ? (watchedEpisodes / totalEpisodes) * 100 : 0;
 
   return (
     <div className="container mx-auto py-8">
-      <div className="flex flex-col md:flex-row gap-8 md:gap-12">
-        <div className="w-full md:w-1/3 lg:w-1/4">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+        <div className="md:col-span-4 lg:col-span-3">
           <Image
             src={show.coverImage}
             alt={`Cover for ${show.title}`}
@@ -29,7 +60,7 @@ export default function ShowDetailPage({ params }: { params: { id: string } }) {
             data-ai-hint="show cover"
           />
         </div>
-        <div className="w-full md:w-2/3 lg:w-3/4">
+        <div className="md:col-span-8 lg:col-span-9">
           <div className="flex flex-col gap-4">
             <Badge variant={show.type === 'Anime' ? 'default' : 'secondary'} className="w-fit">
               {show.type}
@@ -62,7 +93,7 @@ export default function ShowDetailPage({ params }: { params: { id: string } }) {
                 <div className="flex items-center gap-4 mt-2">
                     <Progress value={progress} className="h-2 w-full" />
                     <span className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                        {show.watchedEpisodes} / {show.totalEpisodes > 0 ? show.totalEpisodes : '?'}
+                        {watchedEpisodes} / {totalEpisodes > 0 ? totalEpisodes : '?'}
                     </span>
                 </div>
             </div>
@@ -80,6 +111,28 @@ export default function ShowDetailPage({ params }: { params: { id: string } }) {
                 )}
             </div>
           </div>
+        </div>
+        <div className="md:col-span-12 mt-8">
+            <h2 className="text-2xl font-bold mb-4">Seasons & Episodes</h2>
+            <Accordion type="single" collapsible className="w-full" defaultValue="item-1">
+                {show.seasons.map(season => (
+                    <AccordionItem value={`item-${season.seasonNumber}`} key={season.seasonNumber}>
+                        <AccordionTrigger>Season {season.seasonNumber}</AccordionTrigger>
+                        <AccordionContent>
+                            <div className="flex flex-col gap-2">
+                                {season.episodes.map(episode => (
+                                    <EpisodeItem 
+                                        key={episode.episodeNumber}
+                                        seasonNumber={season.seasonNumber}
+                                        episode={episode}
+                                        onToggle={handleEpisodeToggle}
+                                    />
+                                ))}
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                ))}
+            </Accordion>
         </div>
       </div>
     </div>
