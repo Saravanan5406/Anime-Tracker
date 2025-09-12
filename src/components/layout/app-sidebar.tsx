@@ -4,6 +4,7 @@ import {
   Users,
   Search,
   Settings,
+  Home,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -28,9 +29,17 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
              <SidebarMenuButton asChild tooltip="Home">
-              <Link href="/">
-                <Search />
+              <Link href="/home">
+                <Home />
                 <span>Home</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+           <SidebarMenuItem>
+             <SidebarMenuButton asChild tooltip="Search">
+              <Link href="#">
+                <Search />
+                <span>Search</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -39,14 +48,6 @@ export function AppSidebar() {
               <Link href="/watchlist">
                 <Tv />
                 <span>My Watchlist</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Recommendations">
-              <Link href="/recommendations">
-                <Users />
-                <span>Recommendations</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
