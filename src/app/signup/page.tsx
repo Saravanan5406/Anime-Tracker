@@ -2,13 +2,16 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { CheckCircle, AlertCircle } from 'lucide-react';
+import { CheckCircle, AlertCircle, Chrome } from 'lucide-react';
+import { createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
 
 export default function SignupPage() {
   const [email, setEmail] = useState('');
@@ -16,29 +19,40 @@ export default function SignupPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const router = useRouter();
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
 
-    const existingEmail = localStorage.getItem('userEmail');
-    if (existingEmail === email) {
-      setError('An account with this email already exists.');
-      return;
-    }
-    
     if (password !== confirmPassword) {
       setError('Passwords do not match.');
       return;
     }
 
-    // Save the new user's credentials to localStorage
-    localStorage.setItem('userEmail', email);
-    localStorage.setItem('userPassword', password);
-    // Optionally save a default name
-    localStorage.setItem('userName', 'New User');
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        setIsSubmitted(true);
+      })
+      .catch((error) => {
+        if (error.code === 'auth/email-already-in-use') {
+          setError('An account with this email already exists.');
+        } else {
+          setError('Failed to create an account. Please try again.');
+        }
+        console.error("Signup error:", error);
+      });
+  };
 
-    setIsSubmitted(true);
+  const handleGoogleSignIn = async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+      router.push('/home'); // Redirect to home on successful Google sign-up/in
+    } catch (error) {
+      setError('Failed to sign in with Google. Please try again.');
+      console.error("Google Sign-In Error:", error);
+    }
   };
 
   return (
@@ -47,7 +61,7 @@ export default function SignupPage() {
         <CardHeader>
           <CardTitle className="text-2xl">Sign Up</CardTitle>
           <CardDescription>
-            Enter your information to create an account.
+            Enter your information to create an account or sign up with Google.
           </CardDescription>
         </CardHeader>
         {isSubmitted ? (
@@ -61,17 +75,29 @@ export default function SignupPage() {
             </Alert>
           </CardContent>
         ) : (
-          <form onSubmit={handleSubmit}>
-            <CardContent className="grid gap-4">
-              {error && (
-                <Alert variant="destructive">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Signup Failed</AlertTitle>
-                  <AlertDescription>
-                    {error}
-                  </AlertDescription>
-                </Alert>
-              )}
+          <CardContent className="grid gap-4">
+            {error && (
+              <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Signup Failed</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
+             <Button variant="outline" className="w-full" onClick={handleGoogleSignIn}>
+              <Chrome className="mr-2 h-4 w-4" />
+              Sign up with Google
+            </Button>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  Or continue with
+                </span>
+              </div>
+            </div>
+            <form onSubmit={handleSubmit} className="grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="email">Email</Label>
                 <Input 
@@ -103,11 +129,9 @@ export default function SignupPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                 />
               </div>
-            </CardContent>
-            <CardFooter className="flex flex-col">
               <Button className="w-full" type="submit">Create account</Button>
-            </CardFooter>
-          </form>
+            </form>
+          </CardContent>
         )}
         <CardFooter className="flex flex-col">
           <div className="mt-4 text-center text-sm">

@@ -2,54 +2,81 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from 'next/navigation';
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Home, Search, Bookmark, Download, Settings, User, Shield } from "lucide-react";
+import { Home, Search, Bookmark, Download, Settings, User, Shield, LogOut, Loader } from "lucide-react";
 import Link from "next/link";
+import { auth } from "@/lib/firebase";
+import { onAuthStateChanged, signOut, updateProfile, updateEmail } from "firebase/auth";
+import Image from "next/image";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function AccountPage() {
   const { theme, toggleTheme } = useTheme();
-  const [name, setName] = useState("Sophia");
-  const [email, setEmail] = useState("sophia@example.com");
-  const [password, setPassword] = useState("••••••••");
+  const router = useRouter();
 
-  const [tempName, setTempName] = useState(name);
-  const [tempEmail, setTempEmail] = useState(email);
-  const [tempPassword, setTempPassword] = useState(password);
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  const [tempName, setTempName] = useState("");
+  const [tempEmail, setTempEmail] = useState("");
 
   useEffect(() => {
-    const storedName = localStorage.getItem("userName");
-    const storedEmail = localStorage.getItem("userEmail");
-    const storedPassword = localStorage.getItem("userPassword");
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+        setName(currentUser.displayName || "User");
+        setTempName(currentUser.displayName || "User");
+        setEmail(currentUser.email || "");
+        setTempEmail(currentUser.email || "");
+      } else {
+        router.push('/login');
+      }
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [router]);
 
-    if (storedName) {
-      setName(storedName);
-      setTempName(storedName);
-    }
-    if (storedEmail) {
-      setEmail(storedEmail);
-      setTempEmail(storedEmail);
-    }
-    if (storedPassword) {
-      setPassword(storedPassword);
-      setTempPassword(storedPassword);
-    }
-  }, []);
-
-
-  const handleProfileUpdate = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleProfileUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setName(tempName);
-    setEmail(tempEmail);
-    setPassword(tempPassword);
-    localStorage.setItem("userName", tempName);
-    localStorage.setItem("userEmail", tempEmail);
-    localStorage.setItem("userPassword", tempPassword);
+    if (!user) return;
+
+    try {
+      if (tempName !== user.displayName) {
+        await updateProfile(user, { displayName: tempName });
+        setName(tempName);
+      }
+      // Note: Updating email requires re-authentication, which is a more complex flow.
+      // For this implementation, we will focus on updating the display name.
+    } catch (error) {
+      console.error("Error updating profile:", error);
+    }
   };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      router.push('/login');
+    } catch (error) {
+      console.error("Error signing out:", error);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <Loader className="h-8 w-8 animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="relative flex size-full min-h-screen flex-col bg-background group/design-root overflow-x-hidden transition-colors duration-300 font-body">
@@ -57,35 +84,38 @@ export default function AccountPage() {
         <div className="flex flex-1">
           <aside className="hidden md:flex flex-col w-64 bg-card border-r border-border p-4 transition-colors duration-300">
             <div className="flex items-center gap-3 mb-8">
-               <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center">
-                  <User className="h-6 w-6 text-muted-foreground" />
-               </div>
+               <Avatar>
+                  <AvatarImage src={user?.photoURL || undefined} alt={name} />
+                  <AvatarFallback>{name.charAt(0)}</AvatarFallback>
+               </Avatar>
               <div>
                 <h1 className="text-foreground text-lg font-semibold">{name}</h1>
               </div>
             </div>
             <nav className="flex flex-col gap-2">
-              <a className="flex items-center gap-3 px-3 py-2 text-muted-foreground hover:bg-accent rounded-md transition-colors duration-200" href="#">
+              <Link className="flex items-center gap-3 px-3 py-2 text-muted-foreground hover:bg-accent rounded-md transition-colors duration-200" href="/home">
                 <Home className="h-5 w-5" />
                 <span className="text-sm font-medium">Home</span>
-              </a>
-              <a className="flex items-center gap-3 px-3 py-2 text-muted-foreground hover:bg-accent rounded-md transition-colors duration-200" href="#">
+              </Link>
+              <Link className="flex items-center gap-3 px-3 py-2 text-muted-foreground hover:bg-accent rounded-md transition-colors duration-200" href="#">
                 <Search className="h-5 w-5" />
                 <span className="text-sm font-medium">Search</span>
-              </a>
-              <a className="flex items-center gap-3 px-3 py-2 text-muted-foreground hover:bg-accent rounded-md transition-colors duration-200" href="#">
+              </Link>
+              <Link className="flex items-center gap-3 px-3 py-2 text-muted-foreground hover:bg-accent rounded-md transition-colors duration-200" href="/watchlist">
                 <Bookmark className="h-5 w-5" />
                 <span className="text-sm font-medium">My List</span>
-              </a>
-              <a className="flex items-center gap-3 px-3 py-2 text-muted-foreground hover:bg-accent rounded-md transition-colors duration-200" href="#">
-                <Download className="h-5 w-5" />
-                <span className="text-sm font-medium">Downloads</span>
-              </a>
-              <a className="flex items-center gap-3 px-3 py-2 text-white bg-destructive rounded-md" href="#">
+              </Link>
+              <Link className="flex items-center gap-3 px-3 py-2 text-white bg-destructive rounded-md" href="/account">
                 <Settings className="h-5 w-5" />
                 <span className="text-sm font-medium">Settings</span>
-              </a>
+              </Link>
             </nav>
+            <div className="mt-auto">
+              <Button variant="ghost" onClick={handleSignOut} className="w-full justify-start">
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign Out
+              </Button>
+            </div>
           </aside>
           <main className="flex-1 p-4 md:p-8">
             <header className="mb-8 flex justify-between items-center">
@@ -124,17 +154,8 @@ export default function AccountPage() {
                           type="email"
                           className="mt-2"
                           value={tempEmail}
-                          onChange={(e) => setTempEmail(e.target.value)}
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="password">Password</Label>
-                        <Input
-                          id="password"
-                          type="password"
-                          className="mt-2"
-                          value={tempPassword}
-                          onChange={(e) => setTempPassword(e.target.value)}
+                          readOnly
+                          disabled
                         />
                       </div>
                       <div>
