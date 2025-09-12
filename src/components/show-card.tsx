@@ -1,3 +1,5 @@
+"use client";
+
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -11,7 +13,6 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import type { Show } from '@/lib/types';
 import { PlayCircle } from 'lucide-react';
-import { Button } from './ui/button';
 
 interface ShowCardProps {
   show: Show;
