@@ -63,12 +63,12 @@ export default function WelcomePage() {
               </Link>
             </nav>
             <div className="flex items-center gap-4">
-              <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-[#0a255c] hover:bg-[#081e49] transition-colors text-white text-base font-bold leading-normal tracking-[0.015em]">
+              <Link href="/login" className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-[#0a255c] hover:bg-[#081e49] transition-colors text-white text-base font-bold leading-normal tracking-[0.015em]">
                 <span className="truncate">Log In</span>
-              </button>
-              <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-[#243047] hover:bg-[#1f293b] transition-colors text-white text-base font-bold leading-normal tracking-[0.015em]">
+              </Link>
+              <Link href="/signup" className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-[#243047] hover:bg-[#1f293b] transition-colors text-white text-base font-bold leading-normal tracking-[0.015em]">
                 <span className="truncate">Sign Up</span>
-              </button>
+              </Link>
             </div>
           </div>
         </header>
@@ -93,12 +93,12 @@ export default function WelcomePage() {
                     favorite moments.
                   </p>
                   <div className="flex flex-wrap gap-4 justify-center mt-4">
-                    <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-[#0a255c] hover:bg-[#081e49] transition-colors text-white text-lg font-bold leading-normal tracking-[0.015em]">
+                    <Link href="/signup" className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-[#0a255c] hover:bg-[#081e49] transition-colors text-white text-lg font-bold leading-normal tracking-[0.015em]">
                       <span className="truncate">Get Started</span>
-                    </button>
-                    <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-[#243047] hover:bg-[#1f293b] transition-colors text-white text-lg font-bold leading-normal tracking-[0.015em]">
+                    </Link>
+                    <Link href="/watchlist" className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-[#243047] hover:bg-[#1f293b] transition-colors text-white text-lg font-bold leading-normal tracking-[0.015em]">
                       <span className="truncate">Browse Series</span>
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -256,9 +256,9 @@ export default function WelcomePage() {
                 up now to unlock all features and become part of our vibrant community.
               </p>
               <div className="flex justify-center">
-                <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-[#0a255c] hover:bg-[#081e49] transition-colors text-white text-lg font-bold leading-normal tracking-[0.015em] grow">
+                <Link href="/signup" className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-[#0a255c] hover:bg-[#081e49] transition-colors text-white text-lg font-bold leading-normal tracking-[0.015em] grow">
                   <span className="truncate">Sign Up Now</span>
-                </button>
+                </Link>
               </div>
             </div>
           </section>
@@ -326,5 +326,3 @@ export default function WelcomePage() {
     </div>
   );
 }
-
-    
