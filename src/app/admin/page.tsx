@@ -1,11 +1,10 @@
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Clapperboard, Cloud, FileText, Film, LayoutDashboard, LogOut, Menu, Search, Settings, Users } from "lucide-react"
+import { Cloud, FileText, Film, LayoutDashboard, LogOut, Menu, Search, Settings, Users } from "lucide-react"
 
 export default function AdminDashboardPage() {
   return (
@@ -170,7 +169,7 @@ export default function AdminDashboardPage() {
                             </div>
                             </TableCell>
                             <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Uploaded content 'The Crimson Moon'</TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">2024--15 06:00 AM</TableCell>
+                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">2024-01-15 06:00 AM</TableCell>
                         </TableRow>
                         </TableBody>
                     </Table>
@@ -182,3 +181,4 @@ export default function AdminDashboardPage() {
     </div>
   )
 }
+    

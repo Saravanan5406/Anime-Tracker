@@ -9,10 +9,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Home, Search, Bookmark, Download, Settings, User, Shield, LogOut, Loader } from "lucide-react";
+import { Home, Search, Bookmark, Settings, LogOut, Loader, Shield } from "lucide-react";
 import Link from "next/link";
 import { auth } from "@/lib/firebase";
-import { onAuthStateChanged, signOut, updateProfile, updateEmail } from "firebase/auth";
+import { onAuthStateChanged, signOut, updateProfile, updateEmail, reauthenticateWithCredential, EmailAuthProvider } from "firebase/auth";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -25,18 +25,24 @@ export default function AccountPage() {
   
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const [tempName, setTempName] = useState("");
   const [tempEmail, setTempEmail] = useState("");
+  const [tempPassword, setTempPassword] = useState("");
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         setUser(currentUser);
-        setName(currentUser.displayName || "User");
-        setTempName(currentUser.displayName || "User");
-        setEmail(currentUser.email || "");
-        setTempEmail(currentUser.email || "");
+        const displayName = currentUser.displayName || "User";
+        const userEmail = currentUser.email || "";
+
+        setName(displayName);
+        setTempName(displayName);
+        setEmail(userEmail);
+        setTempEmail(userEmail);
+
       } else {
         router.push('/login');
       }
@@ -50,12 +56,28 @@ export default function AccountPage() {
     if (!user) return;
 
     try {
-      if (tempName !== user.displayName) {
+      if (tempName !== name) {
         await updateProfile(user, { displayName: tempName });
         setName(tempName);
       }
-      // Note: Updating email requires re-authentication, which is a more complex flow.
-      // For this implementation, we will focus on updating the display name.
+
+      if (tempEmail !== email) {
+        // Updating email in Firebase requires re-authentication.
+        // This is a simplified example. For a real app, you'd prompt for the user's password.
+        try {
+          await updateEmail(user, tempEmail);
+          setEmail(tempEmail);
+        } catch (error) {
+          console.error("Error updating email. Please re-authenticate.", error);
+          alert("To change your email, please sign out and sign back in.");
+        }
+      }
+
+      if (tempPassword) {
+         // Updating password also requires re-authentication.
+         alert("Password updates are not supported in this demo.");
+      }
+
     } catch (error) {
       console.error("Error updating profile:", error);
     }
@@ -119,7 +141,7 @@ export default function AccountPage() {
           </aside>
           <main className="flex-1 p-4 md:p-8">
             <header className="mb-8 flex justify-between items-center">
-              <h1 className="text-4xl font-bold text-foreground tracking-tight">Account</h1>
+              <h1 className="text-4xl font-bold text-foreground tracking-tight">Account Settings</h1>
               <div className="flex items-center gap-2">
                 <Switch
                   id="theme-toggle"
@@ -154,8 +176,18 @@ export default function AccountPage() {
                           type="email"
                           className="mt-2"
                           value={tempEmail}
-                          readOnly
-                          disabled
+                           onChange={(e) => setTempEmail(e.target.value)}
+                        />
+                      </div>
+                       <div>
+                        <Label htmlFor="password">New Password</Label>
+                        <Input
+                          id="password"
+                          type="password"
+                          className="mt-2"
+                          placeholder="Enter a new password"
+                          value={tempPassword}
+                          onChange={(e) => setTempPassword(e.target.value)}
                         />
                       </div>
                       <div>
@@ -176,6 +208,20 @@ export default function AccountPage() {
                 </Card>
               </div>
               <div className="space-y-8">
+                 <Card>
+                  <CardHeader>
+                    <CardTitle>Admin</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground text-sm mb-6">Access the admin dashboard to manage users and content.</p>
+                    <Button asChild variant="outline" className="w-full">
+                      <Link href="/admin">
+                        <Shield className="mr-2 h-4 w-4" />
+                        Go to Admin Panel
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
                 <Card>
                   <CardHeader>
                     <CardTitle>Analytics</CardTitle>
@@ -200,20 +246,6 @@ export default function AccountPage() {
                     </Button>
                   </CardContent>
                 </Card>
-                 <Card>
-                  <CardHeader>
-                    <CardTitle>Admin</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground text-sm mb-6">Access the admin dashboard to manage users and content.</p>
-                    <Button asChild variant="outline" className="w-full">
-                      <Link href="/admin">
-                        <Shield className="mr-2 h-4 w-4" />
-                        Go to Admin Panel
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
               </div>
             </div>
           </main>
@@ -222,3 +254,4 @@ export default function AccountPage() {
     </div>
   );
 }
+    

@@ -2,8 +2,6 @@
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -24,7 +22,7 @@ export default function LandingPage() {
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center p-4 text-center">
         <div className="container mx-auto flex flex-col items-center gap-6">
           <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl">
-            Your Ultimate Anime &amp; TV Series Hub
+            Your Ultimate Anime & TV Series Hub
           </h1>
           <p className="max-w-2xl text-lg text-gray-200 md:text-xl">
             Track your favorite shows, discover new ones, and join a community of enthusiasts.
@@ -43,3 +41,4 @@ export default function LandingPage() {
     </div>
   );
 }
+    

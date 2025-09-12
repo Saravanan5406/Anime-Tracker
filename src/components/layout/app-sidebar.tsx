@@ -1,7 +1,6 @@
 
 import {
   Tv,
-  Users,
   Search,
   Settings,
   Home,
@@ -68,3 +67,4 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
+    
