@@ -23,8 +23,8 @@ export default function LoginPage() {
 
     // Mock authentication
     if (email === 'test@example.com' && password === 'password') {
-      // On successful login, redirect to the watchlist page
-      router.push('/watchlist');
+      // On successful login, redirect to the home page
+      router.push('/');
     } else {
       setError('Incorrect email or password. Please try again.');
     }
