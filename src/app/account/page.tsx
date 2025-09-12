@@ -25,7 +25,6 @@ export default function AccountPage() {
   
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
 
   const [tempName, setTempName] = useState("");
   const [tempEmail, setTempEmail] = useState("");
@@ -59,23 +58,33 @@ export default function AccountPage() {
       if (tempName !== name) {
         await updateProfile(user, { displayName: tempName });
         setName(tempName);
+        // Force a reload of the user to update other components
+        await auth.currentUser?.reload();
+        setUser(auth.currentUser);
+        // A full page refresh could also work here to update the sidebar
+        router.refresh();
       }
 
       if (tempEmail !== email) {
         // Updating email in Firebase requires re-authentication.
-        // This is a simplified example. For a real app, you'd prompt for the user's password.
         try {
+          // This is a simplified example. For a real app, you'd prompt for the user's current password.
           await updateEmail(user, tempEmail);
           setEmail(tempEmail);
         } catch (error) {
           console.error("Error updating email. Please re-authenticate.", error);
-          alert("To change your email, please sign out and sign back in.");
+          alert("To change your email, please sign out and sign back in, as it requires recent authentication.");
         }
       }
 
       if (tempPassword) {
-         // Updating password also requires re-authentication.
-         alert("Password updates are not supported in this demo.");
+         try {
+           // Updating password also requires re-authentication.
+           alert("Password updates are not fully supported in this demo. This requires re-authentication.");
+         } catch(error) {
+            console.error("Error updating password.", error);
+            alert("To change your password, please sign out and sign back in, as it requires recent authentication.");
+         }
       }
 
     } catch (error) {
@@ -254,4 +263,5 @@ export default function AccountPage() {
     </div>
   );
 }
+    
     
