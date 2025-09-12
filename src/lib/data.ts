@@ -131,13 +131,88 @@ export const mockShows: Show[] = [
     seasons: [
       {
         seasonNumber: 1,
-        episodes: Array.from({ length: 26 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: true })),
+        episodes: [
+            { episodeNumber: 1, title: "Cruelty", watched: true },
+            { episodeNumber: 2, title: "Trainer Sakonji Urokodaki", watched: true },
+            { episodeNumber: 3, title: "Sabito and Makomo", watched: true },
+            { episodeNumber: 4, title: "Final Selection", watched: true },
+            { episodeNumber: 5, title: "My Own Steel", watched: true },
+            { episodeNumber: 6, title: "Swordsman Accompanying a Demon", watched: true },
+            { episodeNumber: 7, title: "Muzan Kibutsuji", watched: true },
+            { episodeNumber: 8, title: "The Smell of Enchanting Blood", watched: true },
+            { episodeNumber: 9, title: "Temari Demon and Arrow Demon", watched: true },
+            { episodeNumber: 10, title: "Together Forever", watched: true },
+            { episodeNumber: 11, title: "Tsuzumi Mansion", watched: true },
+            { episodeNumber: 12, title: "The Boar Bares its Fangs, Zenitsu Sleeps", watched: true },
+            { episodeNumber: 13, title: "Something More Important Than Life", watched: true },
+            { episodeNumber: 14, title: "The House with the Wisteria Family Crest", watched: true },
+            { episodeNumber: 15, title: "Mount Natagumo", watched: true },
+            { episodeNumber: 16, title: "Letting Someone Else Go First", watched: true },
+            { episodeNumber: 17, title: "You Must Master a Single Thing", watched: true },
+            { episodeNumber: 18, title: "A Forged Bond", watched: true },
+            { episodeNumber: 19, title: "Hinokami", watched: true },
+            { episodeNumber: 20, title: "Pretend Family", watched: true },
+            { episodeNumber: 21, title: "Against Corps Rules", watched: true },
+            { episodeNumber: 22, title: "Master of the Mansion", watched: true },
+            { episodeNumber: 23, title: "Hashira Meeting", watched: true },
+            { episodeNumber: 24, title: "Rehabilitation Training", watched: true },
+            { episodeNumber: 25, title: "Tsuguko, Kanao Tsuyuri", watched: true },
+            { episodeNumber: 26, title: "New Mission", watched: true }
+        ]
       },
       {
         seasonNumber: 2,
-        episodes: Array.from({ length: 18 }, (_, i) => ({ episodeNumber: i + 1, title: `Entertainment District Arc ${i + 1}`, watched: false })),
+        episodes: [
+            { episodeNumber: 1, title: "Flame Hashira Kyojuro Rengoku", watched: false },
+            { episodeNumber: 2, title: "Deep Sleep", watched: false },
+            { episodeNumber: 3, title: "Should Have Been", watched: false },
+            { episodeNumber: 4, title: "Insult", watched: false },
+            { episodeNumber: 5, title: "Move Forward!", watched: false },
+            { episodeNumber: 6, title: "Akaza", watched: false },
+            { episodeNumber: 7, title: "Set My Heart Ablaze", watched: false },
+            { episodeNumber: 8, title: "Sound Hashira Tengen Uzui", watched: false },
+            { episodeNumber: 9, title: "Infiltrating the Entertainment District", watched: false },
+            { episodeNumber: 10, title: "What Are You?", watched: false },
+            { episodeNumber: 11, title: "Tonight", watched: false },
+            { episodeNumber: 12, title: "Things Are Gonna Get Real Flashy!!", watched: false },
+            { episodeNumber: 13, title: "Layered Memories", watched: false },
+            { episodeNumber: 14, title: "Transformation", watched: false },
+            { episodeNumber: 15, title: "Gathering", watched: false },
+            { episodeNumber: 16, title: "Defeating an Upper Rank Demon", watched: false },
+            { episodeNumber: 17, title: "Never Give Up", watched: false },
+            { episodeNumber: 18, title: "No Matter How Many Lives", watched: false }
+        ]
       },
-    ],
+      {
+        seasonNumber: 3,
+        episodes: [
+            { episodeNumber: 1, title: "Someone's Dream", watched: false },
+            { episodeNumber: 2, title: "Yoriichi Type Zero", watched: false },
+            { episodeNumber: 3, title: "A Sword from Over 300 Years Ago", watched: false },
+            { episodeNumber: 4, title: "Thank You, Tokito", watched: false },
+            { episodeNumber: 5, title: "Bright Red Sword", watched: false },
+            { episodeNumber: 6, title: "Aren't You Going to Become a Hashira?", watched: false },
+            { episodeNumber: 7, title: "Awful Villain", watched: false },
+            { episodeNumber: 8, title: "The Mu in Muichiro", watched: false },
+            { episodeNumber: 9, title: "Mist Hashira Muichiro Tokito", watched: false },
+            { episodeNumber: 10, title: "Love Hashira Mitsuri Kanroji", watched: false },
+            { episodeNumber: 11, title: "A Connected Bond: Daybreak and First Light", watched: false }
+        ]
+      },
+      {
+        seasonNumber: 4,
+        episodes: [
+            { episodeNumber: 1, title: "To Defeat Muzan Kibutsuji", watched: false },
+            { episodeNumber: 2, title: "Water Hashira Giyu Tomioka's Pain", watched: false },
+            { episodeNumber: 3, title: "Fully Healed Tanjiro Joins the Hashira Training!!", watched: false },
+            { episodeNumber: 4, title: "To Bring a Smile to One's Face", watched: false },
+            { episodeNumber: 5, title: "I Even Ate Demons", watched: false },
+            { episodeNumber: 6, title: "The Strongest of the Demon Slayer Corps", watched: false },
+            { episodeNumber: 7, title: "Stone Hashira Himejima Gyomei", watched: false },
+            { episodeNumber: 8, title: "The Hashira Unite", watched: false }
+        ]
+      }
+    ]
   },
   {
     id: '11',
