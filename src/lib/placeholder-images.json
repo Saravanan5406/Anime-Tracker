@@ -120,6 +120,36 @@
       "description": "Cover for Code Geass",
       "imageUrl": "https://picsum.photos/seed/20/300/450",
       "imageHint": "mecha rebellion"
+    },
+    {
+      "id": "show-21",
+      "description": "Cover for Spy x Family",
+      "imageUrl": "https://picsum.photos/seed/21/300/450",
+      "imageHint": "spy family"
+    },
+    {
+      "id": "show-22",
+      "description": "Cover for One-Punch Man",
+      "imageUrl": "https://picsum.photos/seed/22/300/450",
+      "imageHint": "bald hero"
+    },
+    {
+      "id": "show-23",
+      "description": "Cover for Vinland Saga",
+      "imageUrl": "https://picsum.photos/seed/23/300/450",
+      "imageHint": "viking revenge"
+    },
+    {
+      "id": "show-24",
+      "description": "Cover for Neon Genesis Evangelion",
+      "imageUrl": "https://picsum.photos/seed/24/300/450",
+      "imageHint": "eva unit"
+    },
+    {
+      "id": "show-25",
+      "description": "Cover for Cowboy Bebop",
+      "imageUrl": "https://picsum.photos/seed/25/300/450",
+      "imageHint": "space cowboy"
     }
   ]
 }

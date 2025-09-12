@@ -617,5 +617,217 @@ export const mockShows: Show[] = [
         episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `Turn ${i + 1}`, watched: true })),
       },
     ],
+  },
+  {
+    id: '21',
+    title: 'Spy x Family',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/21/300/450',
+    status: 'Watching',
+    rating: 9,
+    genre: ['Comedy', 'Action', 'Slice of Life'],
+    releaseYear: 2022,
+    streamingLink: '#',
+    synopsis: 'A spy on an undercover mission gets married and adopts a child as part of his cover. His wife and daughter have secrets of their own: she is a deadly assassin, and his daughter is a telepath. They must live together as a family while hiding their true identities from each other.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: [
+            { episodeNumber: 1, title: "Operation Strix", watched: true },
+            { episodeNumber: 2, title: "Secure a Wife", watched: true },
+            { episodeNumber: 3, title: "Prepare for the Interview", watched: true },
+            { episodeNumber: 4, title: "The Prestigious School's Interview", watched: true },
+            { episodeNumber: 5, title: "Will They Pass or Fail", watched: true },
+            { episodeNumber: 6, title: "The Friendship Scheme", watched: false },
+            { episodeNumber: 7, title: "The Target's Second Son", watched: false },
+            { episodeNumber: 8, title: "The Counter-Secret Police Cover Operation", watched: false },
+            { episodeNumber: 9, title: "Show Off How in Love You Are", watched: false },
+            { episodeNumber: 10, title: "The Great Dodgeball Plan", watched: false },
+            { episodeNumber: 11, title: "Stella", watched: false },
+            { episodeNumber: 12, title: "Penguin Park", watched: false }
+        ]
+      }
+    ]
+  },
+  {
+    id: '22',
+    title: 'One-Punch Man',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/22/300/450',
+    status: 'Plan to Watch',
+    rating: 8,
+    genre: ['Action', 'Comedy', 'Superhero', 'Parody'],
+    releaseYear: 2015,
+    streamingLink: '#',
+    synopsis: 'The story of Saitama, a hero who can defeat any enemy with a single punch, but seeks to find a worthy opponent after growing bored by a lack of challenge in his fight against evil.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: [
+            { episodeNumber: 1, title: "The Strongest Man", watched: false },
+            { episodeNumber: 2, title: "The Lone Cyborg", watched: false },
+            { episodeNumber: 3, title: "The Obsessive Scientist", watched: false },
+            { episodeNumber: 4, title: "The Modern-Day Ninja", watched: false },
+            { episodeNumber: 5, title: "The Ultimate Master", watched: false },
+            { episodeNumber: 6, title: "The Terrifying City", watched: false },
+            { episodeNumber: 7, title: "The Ultimate Disciple", watched: false },
+            { episodeNumber: 8, title: "The Deep Sea King", watched: false },
+            { episodeNumber: 9, title: "Unyielding Justice", watched: false },
+            { episodeNumber: 10, title: "Unparalleled Peril", watched: false },
+            { episodeNumber: 11, title: "The Dominator of the Universe", watched: false },
+            { episodeNumber: 12, title: "The Strongest Hero", watched: false }
+        ]
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+            { episodeNumber: 1, title: "The Hero's Return", watched: false },
+            { episodeNumber: 2, title: "The Human Monster", watched: false },
+            { episodeNumber: 3, title: "The Hunt Begins", watched: false },
+            { episodeNumber: 4, title: "The Metal Bat", watched: false },
+            { episodeNumber: 5, title: "The Martial Arts Tournament", watched: false },
+            { episodeNumber: 6, title: "The Monster's Uprising", watched: false },
+            { episodeNumber: 7, title: "The Class S Heroes", watched: false },
+            { episodeNumber: 8, title: "The Resistance of the Strong", watched: false },
+            { episodeNumber: 9, title: "The Troubles of the Strongest", watched: false },
+            { episodeNumber: 10, title: "The Encircling Net of Justice", watched: false },
+            { episodeNumber: 11, title: "Everyone's Dignity", watched: false },
+            { episodeNumber: 12, title: "The Wipeout of the Disciples", watched: false }
+        ]
+      }
+    ]
+  },
+  {
+    id: '23',
+    title: 'Vinland Saga',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/23/300/450',
+    status: 'Watching',
+    rating: 9,
+    genre: ['Historical', 'Action', 'Adventure', 'Drama'],
+    releaseYear: 2019,
+    streamingLink: '#',
+    synopsis: 'A young boy named Thorfinn finds himself in a quest for revenge against the man who murdered his father. The story is set in the early 11th century and is a dramatic and violent tale of the Vikings.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: [
+            { episodeNumber: 1, title: "Somewhere Not Here", watched: true },
+            { episodeNumber: 2, title: "Sword", watched: true },
+            { episodeNumber: 3, title: "Troll", watched: true },
+            { episodeNumber: 4, title: "A True Warrior", watched: false },
+            { episodeNumber: 5, title: "The Troll's Son", watched: false },
+            { episodeNumber: 6, title: "The Journey Begins", watched: false },
+            { episodeNumber: 7, title: "Normanni", watched: false },
+            { episodeNumber: 8, title: "Beyond the End of the Sea", watched: false },
+            { episodeNumber: 9, title: "The Battle of London Bridge", watched: false },
+            { episodeNumber: 10, title: "Ragnarok", watched: false },
+            { episodeNumber: 11, title: "A Gamble", watched: false },
+            { episodeNumber: 12, title: "The Land on the Far Bank", watched: false },
+            { episodeNumber: 13, title: "Child of a Hero", watched: false },
+            { episodeNumber: 14, title: "The Light of Dawn", watched: false },
+            { episodeNumber: 15, title: "After the Snow", watched: false },
+            { episodeNumber: 16, title: "History of Beasts", watched: false },
+            { episodeNumber: 17, title: "Servant", watched: false },
+            { episodeNumber: 18, title: "Out of the Cradle", watched: false },
+            { episodeNumber: 19, title: "United Front", watched: false },
+            { episodeNumber: 20, title: "Crown", watched: false },
+            { episodeNumber: 21, title: "Reunion", watched: false },
+            { episodeNumber: 22, title: "Lone Wolf", watched: false },
+            { episodeNumber: 23, title: "Miscalculation", watched: false },
+            { episodeNumber: 24, title: "End of the Prologue", watched: false }
+        ]
+      }
+    ]
+  },
+  {
+    id: '24',
+    title: 'Neon Genesis Evangelion',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/24/300/450',
+    status: 'Completed',
+    rating: 8,
+    genre: ['Mecha', 'Psychological', 'Post-Apocalyptic', 'Drama'],
+    releaseYear: 1995,
+    streamingLink: '#',
+    synopsis: 'In a post-apocalyptic world, a special agency, NERV, is created to combat alien threats known as "Angels" using giant mechas called "Evangelions". A young boy, Shinji Ikari, is forced to become a pilot and struggles with the emotional burden of the task.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: [
+            { episodeNumber: 1, title: "Angel Attack", watched: true },
+            { episodeNumber: 2, title: "The Beast", watched: true },
+            { episodeNumber: 3, title: "A Transfer", watched: true },
+            { episodeNumber: 4, title: "Hedgehog's Dilemma", watched: true },
+            { episodeNumber: 5, title: "Rei I", watched: true },
+            { episodeNumber: 6, title: "Rei II", watched: true },
+            { episodeNumber: 7, title: "A Human Work", watched: true },
+            { episodeNumber: 8, title: "Asuka Strikes!", watched: true },
+            { episodeNumber: 9, title: "Both of You, Dance Like You Want to Win!", watched: true },
+            { episodeNumber: 10, title: "Magmadiver", watched: true },
+            { episodeNumber: 11, title: "The Day Tokyo-3 Stood Still", watched: true },
+            { episodeNumber: 12, title: "She said, 'Don't make others suffer for your personal hatred.'", watched: true },
+            { episodeNumber: 13, title: "Lilliputian Hitcher", watched: true },
+            { episodeNumber: 14, title: "Weaving a Story", watched: true },
+            { episodeNumber: 15, title: "Those women longed for the touch of others' lips, and thus invited their kisses.", watched: true },
+            { episodeNumber: 16, title: "Splitting of the Breast", watched: true },
+            { episodeNumber: 17, title: "Fourth Children", watched: true },
+            { episodeNumber: 18, title: "Ambivalence", watched: true },
+            { episodeNumber: 19, title: "Introjection", watched: true },
+            { episodeNumber: 20, title: "Weaving a Story 2: Oral Stage", watched: true },
+            { episodeNumber: 21, title: "He was aware that he was still a child.", watched: true },
+            { episodeNumber: 22, title: "Don't Be.", watched: true },
+            { episodeNumber: 23, title: "Rei III", watched: true },
+            { episodeNumber: 24, title: "The Beginning and the End, or 'Knockin' on Heaven's Door'", watched: true },
+            { episodeNumber: 25, title: "Do you love me?", watched: true },
+            { episodeNumber: 26, title: "Take care of yourself.", watched: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: '25',
+    title: 'Cowboy Bebop',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/25/300/450',
+    status: 'Completed',
+    rating: 9,
+    genre: ['Sci-Fi', 'Action', 'Adventure', 'Space Western'],
+    releaseYear: 1998,
+    streamingLink: '#',
+    synopsis: 'In 2071, a ragtag crew of bounty hunters, known as "Cowboys," travels the solar system on their ship, the Bebop. Each member has a dark past they are running from, but together, they take on dangerous jobs to make a living.',
+    seasons: [
+      {
+        seasonNumber: 1,
+        episodes: [
+            { episodeNumber: 1, title: "Asteroid Blues", watched: true },
+            { episodeNumber: 2, title: "Stray Dog Strut", watched: true },
+            { episodeNumber: 3, title: "Honky Tonk Women", watched: true },
+            { episodeNumber: 4, title: "Gateway Shuffle", watched: true },
+            { episodeNumber: 5, title: "Ballad of Fallen Angels", watched: true },
+            { episodeNumber: 6, title: "Sympathy for the Devil", watched: true },
+            { episodeNumber: 7, title: "Heavy Metal Queen", watched: true },
+            { episodeNumber: 8, title: "Waltz for Venus", watched: true },
+            { episodeNumber: 9, title: "Jamming with Edward", watched: true },
+            { episodeNumber: 10, title: "Ganymede Elegy", watched: true },
+            { episodeNumber: 11, title: "Toys in the Attic", watched: true },
+            { episodeNumber: 12, title: "Jupiter Jazz, Part 1", watched: true },
+            { episodeNumber: 13, title: "Jupiter Jazz, Part 2", watched: true },
+            { episodeNumber: 14, title: "Bohemian Rhapsody", watched: true },
+            { episodeNumber: 15, title: "My Funny Valentine", watched: true },
+            { episodeNumber: 16, title: "Black Dog Serenade", watched: true },
+            { episodeNumber: 17, title: "Mushroom Samba", watched: true },
+            { episodeNumber: 18, title: "Speak Like a Child", watched: true },
+            { episodeNumber: 19, title: "Wild Horses", watched: true },
+            { episodeNumber: 20, title: "Pierrot le Fou", watched: true },
+            { episodeNumber: 21, title: "Boogie Woogie Feng Shui", watched: true },
+            { episodeNumber: 22, title: "Cowboy Funk", watched: true },
+            { episodeNumber: 23, title: "Brain Scratch", watched: true },
+            { episodeNumber: 24, title: "Hard Luck Woman", watched: true },
+            { episodeNumber: 25, title: "The Real Folk Blues, Part 1", watched: true },
+            { episodeNumber: 26, title: "The Real Folk Blues, Part 2", watched: true }
+        ]
+      }
+    ]
   }
 ];
