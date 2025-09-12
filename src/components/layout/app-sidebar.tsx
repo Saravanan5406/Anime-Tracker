@@ -34,14 +34,6 @@ export function AppSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="AI Recommendations">
-              <Link href="/recommendations">
-                <WandSparkles />
-                <span>AI Recommendations</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="Community">
               <Link href="#">
                 <Users />
@@ -55,7 +47,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="Settings">
-              <Link href="#">
+              <Link href="/account">
                 <Settings />
                 <span>Settings</span>
               </Link>
