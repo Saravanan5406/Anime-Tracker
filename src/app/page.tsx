@@ -30,12 +30,12 @@ export default function LandingPage() {
         </div>
         <div className="relative w-full max-w-5xl mt-16">
            <Image
-            src="https://picsum.photos/seed/landing-hero/1200/600"
-            alt="Show collage"
+            src="https://picsum.photos/seed/anime-girl/1200/600"
+            alt="Anime character"
             width={1200}
             height={600}
             className="rounded-lg shadow-2xl object-cover"
-            data-ai-hint="movie collage"
+            data-ai-hint="anime girl"
           />
         </div>
       </main>
