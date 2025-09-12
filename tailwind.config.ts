@@ -15,6 +15,15 @@ export default {
         code: ['monospace'],
       },
       colors: {
+        '#111722': '#111722',
+        '#243047': '#243047',
+        '#0a255c': '#0a255c',
+        '#081e49': '#081e49',
+        '#1f293b': '#1f293b',
+        '#344465': '#344465',
+        '#1a2232': '#1a2232',
+        '#60a5fa': '#60a5fa',
+        '#93a5c8': '#93a5c8',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -95,5 +104,7 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), require('@tailwindcss/forms'), require('@tailwindcss/container-queries')],
 } satisfies Config;
+
+    

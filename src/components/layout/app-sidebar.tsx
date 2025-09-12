@@ -27,7 +27,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="Watchlist">
-              <Link href="/">
+              <Link href="/watchlist">
                 <Tv />
                 <span>Watchlist</span>
               </Link>
@@ -66,3 +66,5 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
+
+    
