@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -22,9 +23,9 @@ export function ShowCard({ show }: ShowCardProps) {
   const progress = show.totalEpisodes > 0 ? (show.watchedEpisodes / show.totalEpisodes) * 100 : 0;
 
   return (
-    <Link href={`/watchlist/${show.id}`} className="block">
-      <Card className="group overflow-hidden transition-all h-full hover:shadow-lg hover:-translate-y-1">
-        <CardHeader className="p-0 relative">
+    <Card className="group overflow-hidden transition-all h-full hover:shadow-lg hover:-translate-y-1">
+      <CardHeader className="p-0 relative">
+        <Link href={`/watchlist/${show.id}`} className="block">
           <Image
             src={show.coverImage}
             alt={`Cover for ${show.title}`}
@@ -33,34 +34,36 @@ export function ShowCard({ show }: ShowCardProps) {
             data-ai-hint="show cover"
             className="w-full object-cover aspect-[2/3] transition-transform group-hover:scale-105"
           />
-          {show.streamingLink && (
-            <a 
-              href={show.streamingLink} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              onClick={(e) => e.stopPropagation()} 
-              className="absolute top-2 right-2 h-10 w-10 rounded-full bg-black/50 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity hover:bg-accent/80 hover:text-accent-foreground flex items-center justify-center"
-            >
-              <PlayCircle className="h-6 w-6"/>
-              <span className="sr-only">Watch now</span>
-            </a>
-          )}
-        </CardHeader>
-        <CardContent className="p-4 space-y-2">
-          <CardTitle className="text-base font-bold leading-tight truncate">
+        </Link>
+        {show.streamingLink && (
+          <a
+            href={show.streamingLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="absolute top-2 right-2 h-10 w-10 rounded-full bg-black/50 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity hover:bg-accent/80 hover:text-accent-foreground flex items-center justify-center"
+          >
+            <PlayCircle className="h-6 w-6" />
+            <span className="sr-only">Watch now</span>
+          </a>
+        )}
+      </CardHeader>
+      <CardContent className="p-4 space-y-2">
+        <CardTitle className="text-base font-bold leading-tight truncate">
+          <Link href={`/watchlist/${show.id}`} className="hover:underline">
             {show.title}
-          </CardTitle>
-          <div className="text-xs text-muted-foreground">
-            {show.watchedEpisodes} / {show.totalEpisodes > 0 ? show.totalEpisodes : '?'} episodes
-          </div>
-          <Progress value={progress} className="h-2" />
-        </CardContent>
-        <CardFooter className="p-4 pt-0">
-          <Badge variant={show.type === 'Anime' ? 'default' : 'secondary'}>
-            {show.type}
-          </Badge>
-        </CardFooter>
-      </Card>
-    </Link>
+          </Link>
+        </CardTitle>
+        <div className="text-xs text-muted-foreground">
+          {show.watchedEpisodes} / {show.totalEpisodes > 0 ? show.totalEpisodes : '?'} episodes
+        </div>
+        <Progress value={progress} className="h-2" />
+      </CardContent>
+      <CardFooter className="p-4 pt-0">
+        <Badge variant={show.type === 'Anime' ? 'default' : 'secondary'}>
+          {show.type}
+        </Badge>
+      </CardFooter>
+    </Card>
   );
 }
