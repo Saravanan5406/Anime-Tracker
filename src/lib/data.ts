@@ -103,4 +103,60 @@ export const mockShows: Show[] = [
     streamingLink: '#',
     synopsis: 'A high school student discovers he can communicate with a girl living in a parallel universe. They fall in love, but must find a way to bridge their worlds before a cosmic event separates them forever.'
   },
+  {
+    id: '9',
+    title: 'Death Note',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/9/300/450',
+    totalEpisodes: 37,
+    watchedEpisodes: 37,
+    status: 'Completed',
+    rating: 9,
+    genre: ['Mystery', 'Supernatural', 'Thriller', 'Psychological'],
+    releaseYear: 2006,
+    streamingLink: '#',
+    synopsis: 'A high school student discovers a supernatural notebook that allows him to kill anyone whose name he writes in it. He decides to use it to rid the world of criminals, but his actions attract the attention of a brilliant detective known only as L.'
+  },
+  {
+    id: '10',
+    title: 'Demon Slayer: Kimetsu no Yaiba',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/10/300/450',
+    totalEpisodes: 55,
+    watchedEpisodes: 26,
+    status: 'Watching',
+    rating: 9,
+    genre: ['Action', 'Fantasy', 'Adventure', 'Dark Fantasy'],
+    releaseYear: 2019,
+    streamingLink: '#',
+    synopsis: 'After his family is slaughtered by a demon, a young man named Tanjiro Kamado joins the Demon Slayer Corps to find a cure for his sister, who has been turned into a demon herself.'
+  },
+  {
+    id: '11',
+    title: 'Attack on Titan',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/11/300/450',
+    totalEpisodes: 88,
+    watchedEpisodes: 88,
+    status: 'Completed',
+    rating: 10,
+    genre: ['Action', 'Dark Fantasy', 'Post-Apocalyptic'],
+    releaseYear: 2013,
+    streamingLink: '#',
+    synopsis: 'In a world where humanity resides within enormous walls to protect themselves from giant man-eating humanoids known as Titans, a young Eren Yeager vows to exterminate the Titans after they bring about the destruction of his hometown and the death of his mother.'
+  },
+  {
+    id: '12',
+    title: 'Jujutsu Kaisen',
+    type: 'Anime',
+    coverImage: 'https://picsum.photos/seed/12/300/450',
+    totalEpisodes: 47,
+    watchedEpisodes: 24,
+    status: 'Watching',
+    rating: 8,
+    genre: ['Supernatural', 'Action', 'Dark Fantasy'],
+    releaseYear: 2020,
+    streamingLink: '#',
+    synopsis: 'A high school student with exceptional physical abilities gets involved with a secret society of Jujutsu Sorcerers who fight against cursed spirits, after he accidentally becomes the host of a powerful curse.'
+  }
 ];

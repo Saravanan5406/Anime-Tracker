@@ -47,6 +47,30 @@
       "description": "Romantic comedy anime cover",
       "imageUrl": "https://picsum.photos/seed/8/300/450",
       "imageHint": "cute couple"
+    },
+    {
+      "id": "show-9",
+      "description": "Cover for Death Note",
+      "imageUrl": "https://picsum.photos/seed/9/300/450",
+      "imageHint": "shinigami notebook"
+    },
+    {
+      "id": "show-10",
+      "description": "Cover for Demon Slayer",
+      "imageUrl": "https://picsum.photos/seed/10/300/450",
+      "imageHint": "demon slayer"
+    },
+    {
+      "id": "show-11",
+      "description": "Cover for Attack on Titan",
+      "imageUrl": "https://picsum.photos/seed/11/300/450",
+      "imageHint": "giant titan"
+    },
+    {
+      "id": "show-12",
+      "description": "Cover for Jujutsu Kaisen",
+      "imageUrl": "https://picsum.photos/seed/12/300/450",
+      "imageHint": "sorcerer"
     }
   ]
 }
