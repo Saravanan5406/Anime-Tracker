@@ -1,33 +1,39 @@
 
 "use client";
 
+import { useState } from "react";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Home, Search, Bookmark, Download, Settings } from "lucide-react";
-import Image from "next/image";
+import { Home, Search, Bookmark, Download, Settings, User } from "lucide-react";
 
 export default function AccountPage() {
   const { theme, toggleTheme } = useTheme();
+  const [name, setName] = useState("Sophia");
+  const [email, setEmail] = useState("sophia@example.com");
+  const [password, setPassword] = useState("••••••••");
+
+  const [tempName, setTempName] = useState(name);
+
+  const handleProfileUpdate = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setName(tempName);
+  };
 
   return (
-    <div className={`relative flex size-full min-h-screen flex-col bg-background group/design-root overflow-x-hidden transition-colors duration-300 font-body`}>
+    <div className="relative flex size-full min-h-screen flex-col bg-background group/design-root overflow-x-hidden transition-colors duration-300 font-body">
       <div className="flex h-full grow flex-col">
         <div className="flex flex-1">
           <aside className="hidden md:flex flex-col w-64 bg-card border-r border-border p-4 transition-colors duration-300">
             <div className="flex items-center gap-3 mb-8">
-              <Image
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwnUmx3lq6FKwryRPY4OEPL-qPxQiolvywG59fpEK_o5_AxwTQrebgMObeKgQwvXly4FoA5VnwUqJjZ-rx4E_x5ez9brhXv4rkB_j-DAzQlxylifOfaovIIk5rU2HqODtua1559QIdiM6pzr8Rb_TkgFUyoRCyfoWqk6VnIB93PMoENrfJluB4YrduT9iq4JG0Ic0-qMTJLcAruYuEiFOjTYLLrrwS6DpHqEJ1EaXvH5b8xviS3DLFdP4LPX789qpBWbaIQxW3_s4"
-                alt="User Avatar"
-                width={48}
-                height={48}
-                className="rounded-full"
-              />
+               <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center">
+                  <User className="h-6 w-6 text-muted-foreground" />
+               </div>
               <div>
-                <h1 className="text-foreground text-lg font-semibold">Sophia</h1>
+                <h1 className="text-foreground text-lg font-semibold">{name}</h1>
                 <p className="text-destructive text-sm font-medium">Premium</p>
               </div>
             </div>
@@ -73,18 +79,37 @@ export default function AccountPage() {
                     <CardTitle>Profile Information</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <form className="space-y-6">
+                    <form className="space-y-6" onSubmit={handleProfileUpdate}>
                       <div>
                         <Label htmlFor="name">Name</Label>
-                        <Input id="name" placeholder="Sophia" type="text" className="mt-2" />
+                        <Input 
+                          id="name" 
+                          type="text" 
+                          className="mt-2"
+                          value={tempName}
+                          onChange={(e) => setTempName(e.target.value)}
+                         />
                       </div>
                       <div>
                         <Label htmlFor="email">Email</Label>
-                        <Input id="email" placeholder="sophia@example.com" type="email" className="mt-2" />
+                        <Input 
+                          id="email" 
+                          type="email" 
+                          className="mt-2" 
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          readOnly
+                        />
                       </div>
                       <div>
                         <Label htmlFor="password">Password</Label>
-                        <Input id="password" placeholder="••••••••" type="password" className="mt-2" />
+                        <Input 
+                          id="password" 
+                          type="password" 
+                          className="mt-2"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                        />
                       </div>
                       <div>
                         <Button type="submit" variant="destructive">
