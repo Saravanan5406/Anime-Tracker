@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { mockShows } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
@@ -14,8 +14,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { EpisodeItem } from '@/components/episode-item';
 import type { Show, Season, Episode } from '@/lib/types';
 
-export default function ShowDetailPage({ params }: { params: { id: string } }) {
-  const initialShow = mockShows.find((s) => s.id === params.id);
+export default function ShowDetailPage() {
+  const params = useParams();
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
+  const initialShow = mockShows.find((s) => s.id === id);
   const [show, setShow] = useState<Show | undefined>(initialShow);
 
   if (!show) {
@@ -138,3 +140,4 @@ export default function ShowDetailPage({ params }: { params: { id: string } }) {
     </div>
   );
 }
+
