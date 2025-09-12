@@ -8,7 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Home, Search, Bookmark, Download, Settings, User } from "lucide-react";
+import { Home, Search, Bookmark, Download, Settings, User, Shield } from "lucide-react";
+import Link from "next/link";
 
 export default function AccountPage() {
   const { theme, toggleTheme } = useTheme();
@@ -17,10 +18,14 @@ export default function AccountPage() {
   const [password, setPassword] = useState("••••••••");
 
   const [tempName, setTempName] = useState(name);
+  const [tempEmail, setTempEmail] = useState(email);
+  const [tempPassword, setTempPassword] = useState(password);
 
   const handleProfileUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setName(tempName);
+    setEmail(tempEmail);
+    setPassword(tempPassword);
     // In a real app, you would also update email and password here.
   };
 
@@ -82,9 +87,9 @@ export default function AccountPage() {
                     <form className="space-y-6" onSubmit={handleProfileUpdate}>
                       <div>
                         <Label htmlFor="name">Name</Label>
-                        <Input 
-                          id="name" 
-                          type="text" 
+                        <Input
+                          id="name"
+                          type="text"
                           className="mt-2"
                           value={tempName}
                           onChange={(e) => setTempName(e.target.value)}
@@ -92,22 +97,22 @@ export default function AccountPage() {
                       </div>
                       <div>
                         <Label htmlFor="email">Email</Label>
-                        <Input 
-                          id="email" 
-                          type="email" 
-                          className="mt-2" 
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
+                        <Input
+                          id="email"
+                          type="email"
+                          className="mt-2"
+                          value={tempEmail}
+                          onChange={(e) => setTempEmail(e.target.value)}
                         />
                       </div>
                       <div>
                         <Label htmlFor="password">Password</Label>
-                        <Input 
-                          id="password" 
-                          type="password" 
+                        <Input
+                          id="password"
+                          type="password"
                           className="mt-2"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
+                          value={tempPassword}
+                          onChange={(e) => setTempPassword(e.target.value)}
                         />
                       </div>
                       <div>
@@ -149,6 +154,20 @@ export default function AccountPage() {
                     <p className="text-muted-foreground text-sm mb-6">Manage who can view your watchlist and adjust privacy settings.</p>
                     <Button variant="secondary" className="w-full">
                       Manage Sharing
+                    </Button>
+                  </CardContent>
+                </Card>
+                 <Card>
+                  <CardHeader>
+                    <CardTitle>Admin</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground text-sm mb-6">Access the admin dashboard to manage users and content.</p>
+                    <Button asChild variant="outline" className="w-full">
+                      <Link href="/admin">
+                        <Shield className="mr-2 h-4 w-4" />
+                        Go to Admin Panel
+                      </Link>
                     </Button>
                   </CardContent>
                 </Card>
