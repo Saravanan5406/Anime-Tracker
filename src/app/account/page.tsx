@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,12 +21,34 @@ export default function AccountPage() {
   const [tempEmail, setTempEmail] = useState(email);
   const [tempPassword, setTempPassword] = useState(password);
 
+  useEffect(() => {
+    const storedName = localStorage.getItem("userName");
+    const storedEmail = localStorage.getItem("userEmail");
+    const storedPassword = localStorage.getItem("userPassword");
+
+    if (storedName) {
+      setName(storedName);
+      setTempName(storedName);
+    }
+    if (storedEmail) {
+      setEmail(storedEmail);
+      setTempEmail(storedEmail);
+    }
+    if (storedPassword) {
+      setPassword(storedPassword);
+      setTempPassword(storedPassword);
+    }
+  }, []);
+
+
   const handleProfileUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setName(tempName);
     setEmail(tempEmail);
     setPassword(tempPassword);
-    // In a real app, you would also update email and password here.
+    localStorage.setItem("userName", tempName);
+    localStorage.setItem("userEmail", tempEmail);
+    localStorage.setItem("userPassword", tempPassword);
   };
 
   return (
