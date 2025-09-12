@@ -121,7 +121,7 @@ export const mockShows: Show[] = [
     id: '10',
     title: 'Demon Slayer: Kimetsu no Yaiba',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/10/300/450',
+    coverImage: 'https://picsum.photos/seed/demonslayer/300/450',
     status: 'Watching',
     rating: 9,
     genre: ['Action', 'Fantasy', 'Adventure', 'Dark Fantasy'],

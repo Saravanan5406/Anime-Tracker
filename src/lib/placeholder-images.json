@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -57,7 +58,7 @@
     {
       "id": "show-10",
       "description": "Cover for Demon Slayer",
-      "imageUrl": "https://picsum.photos/seed/10/300/450",
+      "imageUrl": "https://picsum.photos/seed/demonslayer/300/450",
       "imageHint": "demon slayer"
     },
     {
