@@ -21,6 +21,7 @@ export default function AccountPage() {
   const handleProfileUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setName(tempName);
+    // In a real app, you would also update email and password here.
   };
 
   return (
@@ -34,7 +35,6 @@ export default function AccountPage() {
                </div>
               <div>
                 <h1 className="text-foreground text-lg font-semibold">{name}</h1>
-                <p className="text-destructive text-sm font-medium">Premium</p>
               </div>
             </div>
             <nav className="flex flex-col gap-2">
@@ -98,7 +98,6 @@ export default function AccountPage() {
                           className="mt-2" 
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          readOnly
                         />
                       </div>
                       <div>
