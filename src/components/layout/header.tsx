@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Logo } from '@/components/logo';
+import Link from 'next/link';
 
 export function Header() {
   return (
@@ -26,9 +27,11 @@ export function Header() {
           <Bell className="h-5 w-5" />
           <span className="sr-only">Notifications</span>
         </Button>
-        <Button variant="ghost" size="icon">
-          <User className="h-5 w-5" />
-          <span className="sr-only">Profile</span>
+        <Button variant="ghost" size="icon" asChild>
+          <Link href="/account">
+            <User className="h-5 w-5" />
+            <span className="sr-only">Profile</span>
+          </Link>
         </Button>
       </div>
     </header>
