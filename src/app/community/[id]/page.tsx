@@ -21,6 +21,7 @@ export default function ThreadDetailPage() {
 
   const [thread, setThread] = useState<Thread | undefined>(undefined);
   const [replies, setReplies] = useState<Reply[]>([]);
+  const [likes, setLikes] = useState(0);
   const [newReply, setNewReply] = useState('');
 
   useEffect(() => {
@@ -31,19 +32,26 @@ export default function ThreadDetailPage() {
     const foundThread = allThreads.find((t) => t.id === id);
     if (foundThread) {
       setThread(foundThread);
-      setReplies(foundThread.replies || []);
+      // Load replies and likes from localStorage if they exist, otherwise use initial data
+      const storedReplies = localStorage.getItem(`thread-${id}-replies`);
+      const storedLikes = localStorage.getItem(`thread-${id}-likes`);
+
+      setReplies(storedReplies ? JSON.parse(storedReplies) : (foundThread.replies || []));
+      setLikes(storedLikes ? JSON.parse(storedLikes) : (foundThread.likes || 0));
     }
   }, [id]);
-
-  if (!thread) {
-    // a notFound() call here causes a static build error. Return loading or skeleton.
-    return (
-        <div className="container mx-auto max-w-4xl space-y-8 py-8 text-center">
-            <p>Loading thread...</p>
-        </div>
-    );
-  }
   
+  const updateLocalStorage = (key: string, data: any) => {
+    localStorage.setItem(key, JSON.stringify(data));
+  };
+
+
+  const handleLike = () => {
+    const newLikes = likes + 1;
+    setLikes(newLikes);
+    updateLocalStorage(`thread-${id}-likes`, newLikes);
+  };
+
   const handleReplySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newReply.trim()) return;
@@ -55,11 +63,19 @@ export default function ThreadDetailPage() {
       timestamp: 'Just now',
     };
 
-    setReplies(prevReplies => [...prevReplies, newReplyObject]);
+    const updatedReplies = [...replies, newReplyObject];
+    setReplies(updatedReplies);
+    updateLocalStorage(`thread-${id}-replies`, updatedReplies);
     setNewReply('');
-    
-    // Note: In a real app, you'd persist this reply to your backend and update localStorage if needed.
-    // For this demo, the reply is only stored in the component's state and is lost on refresh.
+  }
+
+  if (!thread) {
+    // a notFound() call here causes a static build error. Return loading or skeleton.
+    return (
+        <div className="container mx-auto max-w-4xl space-y-8 py-8 text-center">
+            <p>Loading thread...</p>
+        </div>
+    );
   }
 
   return (
@@ -89,9 +105,9 @@ export default function ThreadDetailPage() {
         <CardContent>
           <p className="text-foreground/90 leading-relaxed whitespace-pre-wrap">{thread.content}</p>
           <div className="flex items-center gap-4 text-sm text-muted-foreground mt-6 pt-4 border-t">
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" onClick={handleLike}>
               <ThumbsUp className="mr-2 h-4 w-4" />
-              {thread.likes} Likes
+              {likes} Likes
             </Button>
             <div className="flex items-center gap-2">
               <MessageSquare className="h-4 w-4" />
