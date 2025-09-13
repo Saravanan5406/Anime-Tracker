@@ -5,14 +5,15 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { MessageSquare, Pencil, ThumbsUp, Trash2 } from "lucide-react";
-import { mockThreads, type Thread } from '@/lib/community-data';
+import { MessageSquare, Pencil, ThumbsUp, Trash2, Users } from "lucide-react";
+import { mockThreads, type Thread, mockClubs, type Club } from '@/lib/community-data';
 import { formatDistanceToNow } from 'date-fns';
 import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 const USER_THREADS_KEY = 'user-created-threads';
 const LIKED_THREADS_KEY = 'user-liked-threads';
@@ -26,6 +27,7 @@ function formatRelativeTime(timestamp: number) {
 
 export default function CommunityPage() {
   const [threads, setThreads] = useState<Thread[]>([]);
+  const [clubs, setClubs] = useState<Club[]>(mockClubs);
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [likedThreads, setLikedThreads] = useState<number[]>([]);
 
@@ -133,6 +135,33 @@ export default function CommunityPage() {
             Start a New Discussion
           </Link>
         </Button>
+      </div>
+
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold font-headline">Popular Clubs</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {clubs.map(club => (
+                <Card key={club.id} className="overflow-hidden group">
+                    <div className="relative h-32 w-full">
+                        <Image src={club.image} alt={`${club.name} banner`} layout="fill" objectFit="cover" />
+                        <div className="absolute inset-0 bg-black/50" />
+                        <h3 className="absolute bottom-2 left-4 text-xl font-bold text-white">{club.name}</h3>
+                    </div>
+                    <CardContent className="p-4">
+                        <div className="flex items-center justify-between text-sm text-muted-foreground">
+                            <div className="flex items-center gap-2">
+                                <Users className="h-4 w-4" />
+                                <span>{club.memberCount.toLocaleString()} members</span>
+                            </div>
+                            <Link href="#" className="font-medium text-primary hover:underline">View Members</Link>
+                        </div>
+                    </CardContent>
+                    <CardFooter className="p-4">
+                         <Button className="w-full">Join Club</Button>
+                    </CardFooter>
+                </Card>
+            ))}
+        </div>
       </div>
 
       <Card>

@@ -23,6 +23,13 @@ export type Thread = {
   lastActivity: number;
 };
 
+export type Club = {
+  id: number;
+  name: string;
+  image: string;
+  memberCount: number;
+};
+
 const users = {
   eren: { uid: 'user-eren-abc', name: "ErenFan99", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026024d" },
   gojo: { uid: 'user-gojo-def', name: "GojoSatoru", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d" },
@@ -88,4 +95,10 @@ export const mockThreads: Thread[] = [
     lastActivity: Date.now() - 4 * 24 * 60 * 60 * 1000, // 4 days ago
     replies: [],
   },
+];
+
+export const mockClubs: Club[] = [
+    { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://picsum.photos/seed/jujutsu-club/400/200", memberCount: 12500 },
+    { id: 2, name: "Attack on Titan Survey Corps", image: "https://picsum.photos/seed/aot-club/400/200", memberCount: 23400 },
+    { id: 3, name: "One Piece Straw Hat Crew", image: "https://picsum.photos/seed/onepiece-club/400/200", memberCount: 45800 },
 ];
