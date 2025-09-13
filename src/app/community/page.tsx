@@ -42,11 +42,13 @@ export default function CommunityPage() {
 
     // Update like counts from localStorage
     const updatedThreads = allThreads.map(thread => {
+        const storedReplies = localStorage.getItem(`thread-${thread.id}-replies`);
+        const replies = storedReplies ? JSON.parse(storedReplies) : thread.replies;
         const storedLikes = localStorage.getItem(`thread-${thread.id}-likes`);
         if (storedLikes) {
-            return { ...thread, likes: JSON.parse(storedLikes) };
+            return { ...thread, likes: JSON.parse(storedLikes), replies };
         }
-        return thread;
+        return { ...thread, replies };
     }).sort((a, b) => b.lastActivity - a.lastActivity); // Sort by most recent activity
 
     setThreads(updatedThreads);
@@ -54,15 +56,21 @@ export default function CommunityPage() {
 
   const handleDeleteThread = (threadId: number) => {
     // In a real app, this would be an API call.
-    // For now, we update localStorage.
+    // For now, we update localStorage and state.
+    
+    // Remove from component state
     const updatedThreads = threads.filter(t => t.id !== threadId);
     setThreads(updatedThreads);
 
-    // This is a bit simplistic; it assumes user-created threads are the only ones deletable.
+    // Remove from localStorage if it's a user-created thread
     const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
-    let storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
-    storedThreads = storedThreads.filter(t => t.id !== threadId);
-    localStorage.setItem(USER_THREADS_KEY, JSON.stringify(storedThreads));
+    if (storedThreadsString) {
+        let storedThreads = JSON.parse(storedThreadsString) as Thread[];
+        const newStoredThreads = storedThreads.filter(t => t.id !== threadId);
+        if (newStoredThreads.length < storedThreads.length) {
+          localStorage.setItem(USER_THREADS_KEY, JSON.stringify(newStoredThreads));
+        }
+    }
   };
 
   return (
