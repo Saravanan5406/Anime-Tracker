@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircle, Chrome } from 'lucide-react';
+import { AlertCircle, Chrome, Info } from 'lucide-react';
 import { signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 
@@ -38,7 +38,11 @@ export default function LoginPage() {
       await signInWithPopup(auth, provider);
       router.push('/home');
     } catch (error: any) {
-      setError('Failed to sign in with Google. Please try again.');
+      if (error.code === 'auth/unauthorized-domain') {
+          setError('Google Sign-In is not enabled for this demo environment. Please use email and password.');
+      } else {
+        setError('Failed to sign in with Google. Please try again.');
+      }
       console.error("Google Sign-In Error:", error.code, error.message);
     }
   };
@@ -53,6 +57,13 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
+          <Alert>
+              <Info className="h-4 w-4" />
+              <AlertTitle>Demo Environment</AlertTitle>
+              <AlertDescription>
+                Google Sign-In is for demonstration purposes only and is not enabled in this environment. Please use email and password.
+              </AlertDescription>
+          </Alert>
           {error && (
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
