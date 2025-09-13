@@ -10,8 +10,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { MoreHorizontal, PlusCircle, Search } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-const mockUsers = [
+
+const initialMockUsers = [
     { id: 'usr-001', name: 'Eren Yeager', email: 'eren.y@example.com', role: 'Admin', status: 'Active', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026024d' },
     { id: 'usr-002', name: 'Gojo Satoru', email: 'gojo.s@example.com', role: 'Editor', status: 'Active', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d' },
     { id: 'usr-003', name: 'Monkey D. Luffy', email: 'luffy.m@example.com', role: 'User', status: 'Active', avatar: 'https://i.pravatar.cc/150?u=a04258114e29026702d' },
@@ -20,7 +24,35 @@ const mockUsers = [
 ];
 
 export default function AdminUsersPage() {
+    const [mockUsers, setMockUsers] = useState(initialMockUsers);
     const [searchQuery, setSearchQuery] = useState('');
+    const [isAddUserOpen, setIsAddUserOpen] = useState(false);
+    
+    const [newUserName, setNewUserName] = useState('');
+    const [newUserEmail, setNewUserEmail] = useState('');
+    const [newUserRole, setNewUserRole] = useState('User');
+
+
+    const handleAddUser = () => {
+        if (!newUserName.trim() || !newUserEmail.trim()) return;
+
+        const newUser = {
+            id: `usr-${String(mockUsers.length + 1).padStart(3, '0')}`,
+            name: newUserName,
+            email: newUserEmail,
+            role: newUserRole,
+            status: 'Active',
+            avatar: `https://i.pravatar.cc/150?u=${new Date().getTime()}`,
+        };
+        setMockUsers(prev => [newUser, ...prev]);
+        
+        // Reset form and close dialog
+        setNewUserName('');
+        setNewUserEmail('');
+        setNewUserRole('User');
+        setIsAddUserOpen(false);
+    };
+
     const filteredUsers = mockUsers.filter(user =>
         user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         user.email.toLowerCase().includes(searchQuery.toLowerCase())
@@ -30,10 +62,49 @@ export default function AdminUsersPage() {
         <div className="space-y-8">
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Users</h1>
-                <Button>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Add User
-                </Button>
+                 <Dialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen}>
+                    <DialogTrigger asChild>
+                        <Button>
+                            <PlusCircle className="mr-2 h-4 w-4" />
+                            Add User
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Add New User</DialogTitle>
+                            <DialogDescription>
+                                Enter the details below to add a new user to the system.
+                            </DialogDescription>
+                        </DialogHeader>
+                        <div className="grid gap-4 py-4">
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="name" className="text-right">Name</Label>
+                                <Input id="name" value={newUserName} onChange={(e) => setNewUserName(e.target.value)} className="col-span-3" />
+                            </div>
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="email" className="text-right">Email</Label>
+                                <Input id="email" type="email" value={newUserEmail} onChange={(e) => setNewUserEmail(e.target.value)} className="col-span-3" />
+                            </div>
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="role" className="text-right">Role</Label>
+                                <Select onValueChange={setNewUserRole} defaultValue={newUserRole}>
+                                    <SelectTrigger className="col-span-3">
+                                        <SelectValue placeholder="Select a role" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="Admin">Admin</SelectItem>
+                                        <SelectItem value="Editor">Editor</SelectItem>
+                                        <SelectItem value="User">User</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                        </div>
+                        <DialogFooter>
+                            <Button variant="outline" onClick={() => setIsAddUserOpen(false)}>Cancel</Button>
+                            <Button onClick={handleAddUser}>Add User</Button>
+                        </DialogFooter>
+                    </DialogContent>
+                </Dialog>
             </div>
             <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
                 <CardHeader>
