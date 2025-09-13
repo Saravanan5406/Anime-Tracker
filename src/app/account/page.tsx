@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Home, Search, Bookmark, Settings, LogOut, Loader, Shield, BarChart, Share2, Clapperboard, Upload } from "lucide-react";
+import { Home, Search, Bookmark, Settings, LogOut, Loader, Shield, BarChart, Share2, Clapperboard, Upload, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, signOut, updateProfile, updateEmail } from "firebase/auth";
@@ -118,6 +118,20 @@ export default function AccountPage() {
     }
   };
 
+  const handleRemovePhoto = async () => {
+    if (!user) return;
+
+    try {
+      await updateProfile(user, { photoURL: "" });
+      await auth.currentUser?.reload();
+      setUser(auth.currentUser);
+      router.refresh();
+    } catch (error) {
+      console.error("Error removing profile picture:", error);
+      alert("Failed to remove profile picture. Please try again.");
+    }
+  };
+
 
   if (loading || !user) {
     return (
@@ -193,10 +207,16 @@ export default function AccountPage() {
                     onChange={(e) => setTempPassword(e.target.value)}
                   />
                 </div>
-                <div>
+                <div className="flex gap-2">
                   <Button type="submit">
                     Update Profile
                   </Button>
+                   {user?.photoURL && (
+                    <Button variant="outline" type="button" onClick={handleRemovePhoto}>
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      Remove Photo
+                    </Button>
+                  )}
                 </div>
               </form>
             </CardContent>
