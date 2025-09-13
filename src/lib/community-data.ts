@@ -28,6 +28,7 @@ export type Club = {
   name: string;
   image: string;
   memberCount: number;
+  members: User[];
 };
 
 const users = {
@@ -38,6 +39,12 @@ const users = {
   scifi: { uid: 'user-scifi-mno', name: "SciFiNerd", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026708d" },
   mikasa: { uid: 'user-mikasa-pqr', name: "MikasaAckerman", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026025e" },
   levi: { uid: 'user-levi-stu', name: "CaptainLevi", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026026f" },
+  zoro: { uid: 'user-zoro-jkl', name: "ZoroTheSwordsman", avatar: "https://i.pravatar.cc/150?u=user-zoro" },
+  nami: { uid: 'user-nami-mno', name: "CatBurglarNami", avatar: "https://i.pravatar.cc/150?u=user-nami" },
+  sanji: { uid: 'user-sanji-pqr', name: "BlackLegSanji", avatar: "https://i.pravatar.cc/150?u=user-sanji" },
+  itadori: { uid: 'user-itadori-stu', name: "YujiItadori", avatar: "https://i.pravatar.cc/150?u=user-itadori" },
+  nobara: { uid: 'user-nobara-vwx', name: "NobaraKugisaki", avatar: "https://i.pravatar.cc/150?u=user-nobara" },
+  armin: { uid: 'user-armin-yza', name: "ArminAlert", avatar: "https://i.pravatar.cc/150?u=user-armin" },
 };
 
 // Timestamps are now numbers (milliseconds since epoch)
@@ -98,7 +105,7 @@ export const mockThreads: Thread[] = [
 ];
 
 export const mockClubs: Club[] = [
-    { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://picsum.photos/seed/jujutsu-club/400/200", memberCount: 12500 },
-    { id: 2, name: "Attack on Titan Survey Corps", image: "https://picsum.photos/seed/aot-club/400/200", memberCount: 23400 },
-    { id: 3, name: "One Piece Straw Hat Crew", image: "https://picsum.photos/seed/onepiece-club/400/200", memberCount: 45800 },
+    { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://picsum.photos/seed/jujutsu-club/400/200", memberCount: 12500, members: [users.gojo, users.itadori, users.nobara, users.scifi] },
+    { id: 2, name: "Attack on Titan Survey Corps", image: "https://picsum.photos/seed/aot-club/400/200", memberCount: 23400, members: [users.eren, users.mikasa, users.levi, users.armin, users.cozy] },
+    { id: 3, name: "One Piece Straw Hat Crew", image: "https://picsum.photos/seed/onepiece-club/400/200", memberCount: 45800, members: [users.luffy, users.zoro, users.nami, users.sanji] },
 ];

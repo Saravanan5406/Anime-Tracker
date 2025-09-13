@@ -15,6 +15,7 @@ import type { User as FirebaseUser } from 'firebase/auth';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
+import { ClubMembersDialog } from '@/components/club-members-dialog';
 
 const USER_THREADS_KEY = 'user-created-threads';
 const LIKED_THREADS_KEY = 'user-liked-threads';
@@ -34,6 +35,9 @@ export default function CommunityPage() {
   const [likedThreads, setLikedThreads] = useState<number[]>([]);
   const [joinedClubs, setJoinedClubs] = useState<number[]>([]);
   const { toast } = useToast();
+  const [selectedClub, setSelectedClub] = useState<Club | null>(null);
+  const [isMembersDialogOpen, setIsMembersDialogOpen] = useState(false);
+
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(currentUser => {
@@ -150,6 +154,12 @@ export default function CommunityPage() {
     });
   };
 
+  const handleViewMembers = (e: React.MouseEvent, club: Club) => {
+    e.preventDefault();
+    setSelectedClub(club);
+    setIsMembersDialogOpen(true);
+  };
+
 
   return (
     <div className="container mx-auto space-y-8 py-8">
@@ -174,7 +184,7 @@ export default function CommunityPage() {
             {clubs.map(club => (
                 <Card key={club.id} className="overflow-hidden group">
                     <div className="relative h-32 w-full">
-                        <Image src={club.image} alt={`${club.name} banner`} layout="fill" objectFit="cover" />
+                        <Image src={club.image} alt={`${club.name} banner`} fill objectFit="cover" />
                         <div className="absolute inset-0 bg-black/50" />
                         <h3 className="absolute bottom-2 left-4 text-xl font-bold text-white">{club.name}</h3>
                     </div>
@@ -184,7 +194,7 @@ export default function CommunityPage() {
                                 <Users className="h-4 w-4" />
                                 <span>{club.memberCount.toLocaleString()} members</span>
                             </div>
-                            <Link href="#" className="font-medium text-primary hover:underline">View Members</Link>
+                            <button onClick={(e) => handleViewMembers(e, club)} className="font-medium text-primary hover:underline">View Members</button>
                         </div>
                     </CardContent>
                     <CardFooter className="p-4">
@@ -256,6 +266,14 @@ export default function CommunityPage() {
           </div>
         </CardContent>
       </Card>
+      
+      {selectedClub && (
+        <ClubMembersDialog 
+            club={selectedClub}
+            isOpen={isMembersDialogOpen}
+            onOpenChange={setIsMembersDialogOpen}
+        />
+      )}
     </div>
   );
 }
