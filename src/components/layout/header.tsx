@@ -9,7 +9,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { Logo } from '@/components/logo';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, useEffect } from 'react';
 import {
   Popover,
   PopoverContent,
@@ -42,11 +42,22 @@ const initialNotifications = [
   }
 ];
 
+const DISMISSED_NOTIFICATIONS_KEY = 'dismissed-notifications';
+
 
 export function Header() {
   const router = useRouter();
   const [notifications, setNotifications] = useState(initialNotifications);
   const [popoverOpen, setPopoverOpen] = useState(false);
+  
+  useEffect(() => {
+    const dismissedIdsString = localStorage.getItem(DISMISSED_NOTIFICATIONS_KEY);
+    if (dismissedIdsString) {
+      const dismissedIds = JSON.parse(dismissedIdsString) as number[];
+      setNotifications(prev => prev.filter(n => !dismissedIds.includes(n.id)));
+    }
+  }, []);
+  
   const unreadCount = notifications.filter(n => !n.read).length;
 
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
@@ -62,6 +73,12 @@ export function Header() {
     const notification = notifications.find(n => n.id === notificationId);
     if (notification) {
       router.push(notification.href);
+      
+      const dismissedIdsString = localStorage.getItem(DISMISSED_NOTIFICATIONS_KEY);
+      const dismissedIds = dismissedIdsString ? JSON.parse(dismissedIdsString) as number[] : [];
+      const newDismissedIds = [...dismissedIds, notificationId];
+      localStorage.setItem(DISMISSED_NOTIFICATIONS_KEY, JSON.stringify(newDismissedIds));
+
       setNotifications(prev => prev.filter(n => n.id !== notificationId));
       if (notifications.length - 1 === 0) {
         setPopoverOpen(false);
