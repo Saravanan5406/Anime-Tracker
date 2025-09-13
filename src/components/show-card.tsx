@@ -25,7 +25,7 @@ export function ShowCard({ show }: ShowCardProps) {
   const progress = totalEpisodes > 0 ? (watchedEpisodes / totalEpisodes) * 100 : 0;
 
   return (
-    <Card className="group overflow-hidden transition-all h-full hover:shadow-lg hover:-translate-y-1">
+    <Card className="group overflow-hidden transition-all h-full hover:shadow-lg hover:-translate-y-1 cursor-pointer">
       <CardHeader className="p-0 relative">
         <Link href={`/watchlist/${show.id}`} className="block">
           <Image
@@ -69,3 +69,4 @@ export function ShowCard({ show }: ShowCardProps) {
     </Card>
   );
 }
+
