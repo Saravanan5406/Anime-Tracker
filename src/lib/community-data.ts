@@ -1,5 +1,6 @@
 
 export type User = {
+  uid: string;
   name: string;
   avatar?: string;
 };
@@ -8,7 +9,7 @@ export type Reply = {
   id: number;
   author: User;
   content: string;
-  timestamp: number; // Changed from string to number
+  timestamp: number;
 };
 
 export type Thread = {
@@ -19,17 +20,17 @@ export type Thread = {
   content: string;
   replies: Reply[];
   likes: number;
-  lastActivity: number; // Changed from string to number
+  lastActivity: number;
 };
 
 const users = {
-  eren: { name: "ErenFan99", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026024d" },
-  gojo: { name: "GojoSatoru", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d" },
-  luffy: { name: "StrawHatLuffy", avatar: "https://i.pravatar.cc/150?u=a04258114e29026702d" },
-  cozy: { name: "CozyVibes", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026706d" },
-  scifi: { name: "SciFiNerd", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026708d" },
-  mikasa: { name: "MikasaAckerman", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026025e" },
-  levi: { name: "CaptainLevi", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026026f" },
+  eren: { uid: 'user-eren-abc', name: "ErenFan99", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026024d" },
+  gojo: { uid: 'user-gojo-def', name: "GojoSatoru", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d" },
+  luffy: { uid: 'user-luffy-ghi', name: "StrawHatLuffy", avatar: "https://i.pravatar.cc/150?u=a04258114e29026702d" },
+  cozy: { uid: 'user-cozy-jkl', name: "CozyVibes", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026706d" },
+  scifi: { uid: 'user-scifi-mno', name: "SciFiNerd", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026708d" },
+  mikasa: { uid: 'user-mikasa-pqr', name: "MikasaAckerman", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026025e" },
+  levi: { uid: 'user-levi-stu', name: "CaptainLevi", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026026f" },
 };
 
 // Timestamps are now numbers (milliseconds since epoch)

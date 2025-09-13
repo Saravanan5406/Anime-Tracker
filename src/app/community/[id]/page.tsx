@@ -1,13 +1,13 @@
 
 'use client';
 
-import { notFound, useParams } from 'next/navigation';
+import { notFound, useParams, useRouter } from 'next/navigation';
 import { mockThreads, type Thread, type Reply } from '@/lib/community-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { MessageSquare, ThumbsUp, ArrowLeft } from 'lucide-react';
+import { MessageSquare, ThumbsUp, ArrowLeft, Trash2 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -28,6 +28,7 @@ function formatRelativeTime(timestamp: number) {
 
 export default function ThreadDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const id = Array.isArray(params.id) ? parseInt(params.id[0], 10) : parseInt(params.id, 10);
 
   const [thread, setThread] = useState<Thread | undefined>(undefined);
@@ -102,6 +103,7 @@ export default function ThreadDetailPage() {
     const newReplyObject: Reply = {
       id: replies.length + Date.now(), // mock id
       author: { 
+        uid: user.uid,
         name: user.displayName || 'Anonymous', 
         avatar: user.photoURL || undefined
       },
@@ -114,6 +116,27 @@ export default function ThreadDetailPage() {
     updateLocalStorage(`thread-${id}-replies`, updatedReplies);
     setNewReply('');
   }
+
+  const handleDeleteThread = () => {
+    if (!thread || !user || user.uid !== thread.author.uid) return;
+
+    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
+    let storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) : [];
+    storedThreads = storedThreads.filter((t: Thread) => t.id !== thread.id);
+    updateLocalStorage(USER_THREADS_KEY, storedThreads);
+    
+    // Also remove associated replies and likes
+    localStorage.removeItem(`thread-${id}-replies`);
+    localStorage.removeItem(`thread-${id}-likes`);
+
+    router.push('/community');
+  };
+
+  const handleDeleteReply = (replyId: number) => {
+    const updatedReplies = replies.filter(reply => reply.id !== replyId);
+    setReplies(updatedReplies);
+    updateLocalStorage(`thread-${id}-replies`, updatedReplies);
+  };
 
   if (!thread) {
     // a notFound() call here causes a static build error. Return loading or skeleton.
@@ -142,9 +165,18 @@ export default function ThreadDetailPage() {
             <AvatarFallback>{thread.author.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-grow">
-            <CardTitle className="text-2xl font-bold font-headline">{thread.title}</CardTitle>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
-              <span>Started by <span className="font-medium text-foreground">{thread.author.name}</span> in <span className="font-medium text-foreground">{thread.category}</span></span>
+            <div className="flex justify-between items-start">
+              <div>
+                <CardTitle className="text-2xl font-bold font-headline">{thread.title}</CardTitle>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
+                  <span>Started by <span className="font-medium text-foreground">{thread.author.name}</span> in <span className="font-medium text-foreground">{thread.category}</span></span>
+                </div>
+              </div>
+              {user && user.uid === thread.author.uid && (
+                <Button variant="ghost" size="icon" onClick={handleDeleteThread}>
+                  <Trash2 className="h-4 w-4 text-red-500" />
+                </Button>
+              )}
             </div>
           </div>
         </CardHeader>
@@ -178,7 +210,14 @@ export default function ThreadDetailPage() {
               <div className="flex-grow">
                  <div className="flex items-baseline justify-between">
                     <p className="font-semibold text-foreground">{reply.author.name}</p>
-                    <p className="text-xs text-muted-foreground">{formatRelativeTime(reply.timestamp)}</p>
+                    <div className="flex items-center gap-2">
+                      <p className="text-xs text-muted-foreground">{formatRelativeTime(reply.timestamp)}</p>
+                      {user && user.uid === reply.author.uid && (
+                        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => handleDeleteReply(reply.id)}>
+                          <Trash2 className="h-3 w-3 text-red-500" />
+                        </Button>
+                      )}
+                    </div>
                  </div>
                  <p className="text-sm text-foreground/90 mt-1">{reply.content}</p>
               </div>

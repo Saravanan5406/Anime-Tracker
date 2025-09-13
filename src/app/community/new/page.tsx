@@ -38,9 +38,6 @@ export default function NewDiscussionPage() {
     e.preventDefault();
     if (!title.trim() || !content.trim() || !user) return;
 
-    // In a real app, you'd handle form submission here,
-    // like sending the data to a server.
-    // For now, we'll store it in localStorage.
     const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
     const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
 
@@ -50,6 +47,7 @@ export default function NewDiscussionPage() {
       category,
       content,
       author: { 
+        uid: user.uid,
         name: user.displayName || 'Anonymous', 
         avatar: user.photoURL || undefined
       },
