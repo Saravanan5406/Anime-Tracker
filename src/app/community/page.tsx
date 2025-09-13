@@ -1,13 +1,28 @@
 
+'use client';
+
 import Link from 'next/link';
+import { useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { MessageSquare, Pencil, ThumbsUp } from "lucide-react";
-import { mockThreads } from '@/lib/community-data';
+import { mockThreads, type Thread } from '@/lib/community-data';
+
+const USER_THREADS_KEY = 'user-created-threads';
 
 export default function CommunityPage() {
+  const [threads, setThreads] = useState<Thread[]>([]);
+
+  useEffect(() => {
+    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
+    const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
+    // Combine mock threads and user-created threads, with user-created ones on top
+    const allThreads = [...storedThreads.reverse(), ...mockThreads];
+    setThreads(allThreads);
+  }, []);
+
   return (
     <div className="container mx-auto space-y-8 py-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -31,7 +46,7 @@ export default function CommunityPage() {
         </CardHeader>
         <CardContent className="p-0">
           <div className="flex flex-col">
-            {mockThreads.map((thread, index) => (
+            {threads.map((thread, index) => (
               <div key={thread.id}>
                 <Link href={`/community/${thread.id}`} className="block hover:bg-muted/50 transition-colors">
                   <div className="flex items-start p-4">
@@ -62,7 +77,7 @@ export default function CommunityPage() {
                     </div>
                   </div>
                 </Link>
-                {index < mockThreads.length - 1 && <Separator />}
+                {index < threads.length - 1 && <Separator />}
               </div>
             ))}
           </div>

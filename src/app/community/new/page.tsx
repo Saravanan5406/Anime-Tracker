@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,15 +9,41 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useRouter } from 'next/navigation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import type { Thread } from '@/lib/community-data';
+
+const USER_THREADS_KEY = 'user-created-threads';
 
 export default function NewDiscussionPage() {
   const router = useRouter();
+  const [title, setTitle] = useState('');
+  const [category, setCategory] = useState('General Discussion');
+  const [content, setContent] = useState('');
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!title.trim() || !content.trim()) return;
+
     // In a real app, you'd handle form submission here,
     // like sending the data to a server.
-    // For now, we'll just navigate back to the community page.
+    // For now, we'll store it in localStorage.
+    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
+    const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
+
+    const newThread: Thread = {
+      id: Date.now(), // Use timestamp for a unique ID
+      title,
+      category,
+      content,
+      author: { name: 'CurrentUser', avatar: 'https://i.pravatar.cc/150?u=currentUser' },
+      replies: [],
+      likes: 0,
+      lastActivity: 'Just now',
+    };
+
+    const updatedThreads = [...storedThreads, newThread];
+    localStorage.setItem(USER_THREADS_KEY, JSON.stringify(updatedThreads));
+
     router.push('/community');
   };
 
@@ -40,11 +67,21 @@ export default function NewDiscussionPage() {
           <CardContent className="space-y-6">
             <div className="grid w-full gap-2">
               <Label htmlFor="title">Discussion Title</Label>
-              <Input id="title" placeholder="e.g., 'What if Gojo never got sealed?'" required />
+              <Input 
+                id="title" 
+                placeholder="e.g., 'What if Gojo never got sealed?'" 
+                required 
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              />
             </div>
             <div className="grid w-full max-w-sm items-center gap-1.5">
               <Label htmlFor="category">Category</Label>
-              <Select name="category" defaultValue="General Discussion">
+              <Select 
+                name="category" 
+                defaultValue={category}
+                onValueChange={setCategory}
+              >
                 <SelectTrigger id="category">
                   <SelectValue placeholder="Select a category" />
                 </SelectTrigger>
@@ -64,6 +101,8 @@ export default function NewDiscussionPage() {
                 placeholder="Write your detailed thoughts here..."
                 className="min-h-[200px]"
                 required
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
               />
             </div>
           </CardContent>

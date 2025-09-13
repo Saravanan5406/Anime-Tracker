@@ -2,27 +2,46 @@
 'use client';
 
 import { notFound, useParams } from 'next/navigation';
-import { mockThreads, type Reply } from '@/lib/community-data';
+import { mockThreads, type Thread, type Reply } from '@/lib/community-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { MessageSquare, ThumbsUp } from 'lucide-react';
+import { MessageSquare, ThumbsUp, ArrowLeft } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+
+const USER_THREADS_KEY = 'user-created-threads';
+
 
 export default function ThreadDetailPage() {
   const params = useParams();
   const id = Array.isArray(params.id) ? parseInt(params.id[0], 10) : parseInt(params.id, 10);
-  
-  const thread = mockThreads.find((t) => t.id === id);
-  const [replies, setReplies] = useState<Reply[]>(thread?.replies || []);
+
+  const [thread, setThread] = useState<Thread | undefined>(undefined);
+  const [replies, setReplies] = useState<Reply[]>([]);
   const [newReply, setNewReply] = useState('');
 
+  useEffect(() => {
+    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
+    const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
+    const allThreads = [...storedThreads, ...mockThreads];
+    
+    const foundThread = allThreads.find((t) => t.id === id);
+    if (foundThread) {
+      setThread(foundThread);
+      setReplies(foundThread.replies || []);
+    }
+  }, [id]);
+
   if (!thread) {
-    notFound();
+    // a notFound() call here causes a static build error. Return loading or skeleton.
+    return (
+        <div className="container mx-auto max-w-4xl space-y-8 py-8 text-center">
+            <p>Loading thread...</p>
+        </div>
+    );
   }
   
   const handleReplySubmit = (e: React.FormEvent) => {
@@ -30,7 +49,7 @@ export default function ThreadDetailPage() {
     if (!newReply.trim()) return;
 
     const newReplyObject: Reply = {
-      id: replies.length + 100, // mock id
+      id: replies.length + Date.now(), // mock id
       author: { name: 'CurrentUser', avatar: 'https://i.pravatar.cc/150?u=currentUser' },
       content: newReply,
       timestamp: 'Just now',
@@ -38,6 +57,9 @@ export default function ThreadDetailPage() {
 
     setReplies(prevReplies => [...prevReplies, newReplyObject]);
     setNewReply('');
+    
+    // Note: In a real app, you'd persist this reply to your backend and update localStorage if needed.
+    // For this demo, the reply is only stored in the component's state and is lost on refresh.
   }
 
   return (
@@ -101,6 +123,9 @@ export default function ThreadDetailPage() {
             </CardHeader>
           </Card>
         ))}
+         {replies.length === 0 && (
+            <p className="text-muted-foreground text-center py-4">No replies yet. Be the first to comment!</p>
+        )}
       </div>
 
       <Separator />
