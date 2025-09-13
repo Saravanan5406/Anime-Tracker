@@ -105,10 +105,10 @@ export function Header() {
          <Logo />
       </div>
       <SidebarTrigger className="hidden md:flex" />
-      <div className="flex w-full items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
+      <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
         <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
-            <form onSubmit={handleSearch} className="relative flex-1 md:grow-0">
+            <form onSubmit={handleSearch} className="relative flex-1 sm:flex-initial">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="search"
