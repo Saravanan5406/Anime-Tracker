@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from 'next/navigation';
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Home, Search, Bookmark, Settings, LogOut, Loader, Shield, BarChart, Share2, Clapperboard } from "lucide-react";
+import { Home, Search, Bookmark, Settings, LogOut, Loader, Shield, BarChart, Share2, Clapperboard, Upload } from "lucide-react";
 import Link from "next/link";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, signOut, updateProfile, updateEmail } from "firebase/auth";
@@ -18,6 +18,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 export default function AccountPage() {
   const { theme, toggleTheme } = useTheme();
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -94,6 +95,29 @@ export default function AccountPage() {
       console.error("Error signing out:", error);
     }
   };
+  
+  const handleAvatarClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0] && user) {
+      // In a real app, you would upload the file to a storage service (like Firebase Storage)
+      // and get a download URL. For this demo, we'll use a placeholder image.
+      const newPhotoURL = `https://picsum.photos/seed/${Date.now()}/200`;
+
+      try {
+        await updateProfile(user, { photoURL: newPhotoURL });
+        await auth.currentUser?.reload();
+        setUser(auth.currentUser); // This will update the state and re-render with the new avatar
+        router.refresh(); // Force a refresh to update header component
+      } catch (error) {
+        console.error("Error updating profile picture:", error);
+        alert("Failed to update profile picture. Please try again.");
+      }
+    }
+  };
+
 
   if (loading || !user) {
     return (
@@ -118,10 +142,25 @@ export default function AccountPage() {
             <CardContent>
               <form className="space-y-6" onSubmit={handleProfileUpdate}>
                 <div className="flex items-center space-x-4">
-                  <Avatar className="h-16 w-16">
-                    <AvatarImage src={user?.photoURL || undefined} alt={name} />
-                    <AvatarFallback>{name.charAt(0)}</AvatarFallback>
-                  </Avatar>
+                   <div className="relative group">
+                    <Avatar className="h-20 w-20 cursor-pointer">
+                      <AvatarImage src={user?.photoURL || undefined} alt={name} />
+                      <AvatarFallback>{name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div 
+                      className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                      onClick={handleAvatarClick}
+                    >
+                      <Upload className="h-6 w-6 text-white" />
+                    </div>
+                    <input 
+                      type="file" 
+                      ref={fileInputRef} 
+                      onChange={handleFileChange}
+                      className="hidden"
+                      accept="image/png, image/jpeg"
+                    />
+                  </div>
                   <div className="w-full">
                     <Label htmlFor="name">Name</Label>
                     <Input
@@ -211,5 +250,3 @@ export default function AccountPage() {
     </div>
   );
 }
-
-    
