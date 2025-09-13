@@ -9,7 +9,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { Logo } from '@/components/logo';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import {
   Popover,
   PopoverContent,
@@ -18,8 +18,36 @@ import {
 import { Separator } from '@/components/ui/separator';
 
 
+const initialNotifications = [
+  {
+    id: 1,
+    title: 'New Episode: Spy x Family',
+    description: 'Season 1, Episode 6 "The Friendship Scheme" is now available.',
+    href: '/watchlist/21',
+    read: false,
+  },
+  {
+    id: 2,
+    title: 'AI Recommendation',
+    description: 'Based on your watchlist, you might like "Mob Psycho 100".',
+    href: '/watchlist/26',
+    read: false,
+  },
+  {
+    id: 3,
+    title: 'New Show Added',
+    description: '"Haikyuu!!" has been added to the library.',
+    href: '/watchlist/27',
+    read: false,
+  }
+];
+
+
 export function Header() {
   const router = useRouter();
+  const [notifications, setNotifications] = useState(initialNotifications);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  const unreadCount = notifications.filter(n => !n.read).length;
 
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,6 +57,18 @@ export function Header() {
       router.push(`/search?q=${encodeURIComponent(query)}`);
     }
   };
+  
+  const handleNotificationClick = (notificationId: number) => {
+    const notification = notifications.find(n => n.id === notificationId);
+    if (notification) {
+      router.push(notification.href);
+      setNotifications(prev => prev.filter(n => n.id !== notificationId));
+      if (notifications.length - 1 === 0) {
+        setPopoverOpen(false);
+      }
+    }
+  };
+
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur sm:px-6">
@@ -47,10 +87,16 @@ export function Header() {
             />
         </form>
         <ThemeToggle />
-        <Popover>
+        <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="relative">
               <Bell className="h-5 w-5" />
+              {unreadCount > 0 && (
+                 <span className="absolute top-0 right-0 flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+                  </span>
+              )}
               <span className="sr-only">Notifications</span>
             </Button>
           </PopoverTrigger>
@@ -58,45 +104,39 @@ export function Header() {
             <div className="grid gap-4">
               <div className="space-y-2">
                 <h4 className="font-medium leading-none">Notifications</h4>
-                <p className="text-sm text-muted-foreground">
-                  You have 3 unread messages.
-                </p>
+                {unreadCount > 0 ? (
+                   <p className="text-sm text-muted-foreground">
+                    You have {unreadCount} unread messages.
+                  </p>
+                ) : (
+                   <p className="text-sm text-muted-foreground">
+                    You have no new messages.
+                  </p>
+                )}
               </div>
               <Separator />
               <div className="grid gap-2">
-                <div className="grid grid-cols-[25px_1fr] items-start pb-4 last:mb-0 last:pb-0">
-                  <span className="flex h-2 w-2 translate-y-1 rounded-full bg-sky-500" />
-                  <div className="grid gap-1">
-                    <p className="text-sm font-medium">
-                      New Episode: Spy x Family
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      Season 1, Episode 6 "The Friendship Scheme" is now available.
-                    </p>
-                  </div>
-                </div>
-                <div className="grid grid-cols-[25px_1fr] items-start pb-4 last:mb-0 last:pb-0">
-                  <span className="flex h-2 w-2 translate-y-1 rounded-full bg-sky-500" />
-                  <div className="grid gap-1">
-                    <p className="text-sm font-medium">
-                      AI Recommendation
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      Based on your watchlist, you might like "Mob Psycho 100".
-                    </p>
-                  </div>
-                </div>
-                <div className="grid grid-cols-[25px_1fr] items-start pb-4 last:mb-0 last:pb-0">
-                   <span className="flex h-2 w-2 translate-y-1 rounded-full bg-sky-500" />
-                  <div className="grid gap-1">
-                    <p className="text-sm font-medium">
-                       New Show Added
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                       "Haikyuu!!" has been added to the library.
-                    </p>
-                  </div>
-                </div>
+                 {notifications.length > 0 ? (
+                    notifications.map((notification) => (
+                      <div
+                        key={notification.id}
+                        className="grid grid-cols-[25px_1fr] items-start pb-4 last:mb-0 last:pb-0 cursor-pointer hover:bg-accent/50 -mx-2 px-2 py-1 rounded-md"
+                        onClick={() => handleNotificationClick(notification.id)}
+                      >
+                        <span className="flex h-2 w-2 translate-y-1 rounded-full bg-sky-500" />
+                        <div className="grid gap-1">
+                          <p className="text-sm font-medium">
+                           {notification.title}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {notification.description}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                ) : (
+                    <p className="text-sm text-muted-foreground text-center py-4">All caught up!</p>
+                )}
               </div>
             </div>
           </PopoverContent>
