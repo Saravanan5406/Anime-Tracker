@@ -72,7 +72,7 @@ export const mockShows: Show[] = [
     id: '3',
     title: 'Café by the Sea',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/3/300/450',
+    coverImage: 'https://thumbs.dreamstime.com/b/tropical-beach-cafe-anime-couple-young-anime-couple-enjoys-relaxing-afternoon-beachside-cafe-overlooking-tranquil-ocean-365007137.jpg',
     status: 'On Hold',
     genre: ['Slice of Life', 'Romance'],
     releaseYear: 2024,
