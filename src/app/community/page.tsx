@@ -12,8 +12,10 @@ import { mockThreads, type Thread } from '@/lib/community-data';
 import { formatDistanceToNow } from 'date-fns';
 import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
+import { cn } from '@/lib/utils';
 
 const USER_THREADS_KEY = 'user-created-threads';
+const LIKED_THREADS_KEY = 'user-liked-threads';
 
 function formatRelativeTime(timestamp: number) {
     if (isNaN(timestamp)) {
@@ -25,6 +27,7 @@ function formatRelativeTime(timestamp: number) {
 export default function CommunityPage() {
   const [threads, setThreads] = useState<Thread[]>([]);
   const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [likedThreads, setLikedThreads] = useState<number[]>([]);
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(currentUser => {
@@ -34,44 +37,80 @@ export default function CommunityPage() {
   }, []);
 
   useEffect(() => {
+    // Load threads
     const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
     const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
-    
-    // Combine mock threads and user-created threads
     const allThreads = [...storedThreads, ...mockThreads];
 
-    // Update like counts from localStorage
+    // Load liked status for the user
+    const likedThreadsString = localStorage.getItem(LIKED_THREADS_KEY);
+    const userLikedThreads = likedThreadsString ? JSON.parse(likedThreadsString) as number[] : [];
+    setLikedThreads(userLikedThreads);
+
+    // Update like counts from localStorage for each thread
     const updatedThreads = allThreads.map(thread => {
         const storedReplies = localStorage.getItem(`thread-${thread.id}-replies`);
         const replies = storedReplies ? JSON.parse(storedReplies) : thread.replies;
+        
         const storedLikes = localStorage.getItem(`thread-${thread.id}-likes`);
-        if (storedLikes) {
-            return { ...thread, likes: JSON.parse(storedLikes), replies };
-        }
-        return { ...thread, replies };
-    }).sort((a, b) => b.lastActivity - a.lastActivity); // Sort by most recent activity
+        const likes = storedLikes ? JSON.parse(storedLikes) : thread.likes;
+        
+        return { ...thread, likes, replies };
+    }).sort((a, b) => b.lastActivity - a.lastActivity);
 
     setThreads(updatedThreads);
   }, []);
+  
+  const updateLocalStorage = (key: string, data: any) => {
+    localStorage.setItem(key, JSON.stringify(data));
+  };
+
 
   const handleDeleteThread = (threadId: number) => {
-    // In a real app, this would be an API call.
-    // For now, we update localStorage and state.
-    
-    // Remove from component state
     const updatedThreads = threads.filter(t => t.id !== threadId);
     setThreads(updatedThreads);
 
-    // Remove from localStorage if it's a user-created thread
     const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
     if (storedThreadsString) {
         let storedThreads = JSON.parse(storedThreadsString) as Thread[];
         const newStoredThreads = storedThreads.filter(t => t.id !== threadId);
         if (newStoredThreads.length < storedThreads.length) {
           localStorage.setItem(USER_THREADS_KEY, JSON.stringify(newStoredThreads));
+          localStorage.removeItem(`thread-${threadId}-replies`);
+          localStorage.removeItem(`thread-${threadId}-likes`);
         }
     }
   };
+
+  const handleLike = (threadId: number) => {
+    if (!user) return; // Prevent liking if not logged in
+
+    const isLiked = likedThreads.includes(threadId);
+    let newLikedThreads;
+    
+    // Update thread like count in state
+    const updatedThreads = threads.map(thread => {
+      if (thread.id === threadId) {
+        const newLikes = isLiked ? thread.likes - 1 : thread.likes + 1;
+        updateLocalStorage(`thread-${thread.id}-likes`, newLikes);
+        return { ...thread, likes: newLikes };
+      }
+      return thread;
+    });
+    setThreads(updatedThreads);
+
+    if (isLiked) {
+      // Unlike
+      newLikedThreads = likedThreads.filter(id => id !== threadId);
+    } else {
+      // Like
+      newLikedThreads = [...likedThreads, threadId];
+    }
+
+    setLikedThreads(newLikedThreads);
+    updateLocalStorage(LIKED_THREADS_KEY, newLikedThreads);
+  };
+
 
   return (
     <div className="container mx-auto space-y-8 py-8">
@@ -104,7 +143,7 @@ export default function CommunityPage() {
                       <AvatarFallback>{thread.author.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div className="flex-grow">
-                     <Link href={`/community/${thread.id}`} className="block hover:bg-muted/50 transition-colors -m-4 p-4">
+                     <Link href={`/community/${thread.id}`} className="block hover:bg-muted/50 transition-colors -m-4 p-4 rounded-md">
                       <p className="font-semibold text-foreground hover:underline">
                         {thread.title}
                       </p>
@@ -113,15 +152,21 @@ export default function CommunityPage() {
                       </div>
                       </Link>
                     </div>
-                    <div className="hidden md:flex items-center gap-6 text-sm text-muted-foreground ml-4 shrink-0">
+                    <div className="hidden md:flex items-center gap-4 text-sm text-muted-foreground ml-4 shrink-0">
                       <div className="flex items-center gap-2">
                           <MessageSquare className="h-4 w-4" />
                           <span>{thread.replies.length}</span>
                       </div>
-                        <div className="flex items-center gap-2">
-                          <ThumbsUp className="h-4 w-4" />
+                       <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        onClick={() => handleLike(thread.id)} 
+                        disabled={!user}
+                        className="flex items-center gap-2"
+                      >
+                          <ThumbsUp className={cn("h-4 w-4", likedThreads.includes(thread.id) && "fill-current text-primary")} />
                           <span>{thread.likes}</span>
-                      </div>
+                      </Button>
                       <div className="w-24 text-right">
                           <span>{formatRelativeTime(thread.lastActivity)}</span>
                       </div>
@@ -130,7 +175,7 @@ export default function CommunityPage() {
                         <Button 
                             variant="ghost" 
                             size="icon" 
-                            className="ml-4 shrink-0"
+                            className="ml-2 shrink-0"
                             onClick={() => handleDeleteThread(thread.id)}
                         >
                             <Trash2 className="h-4 w-4 text-red-500" />
