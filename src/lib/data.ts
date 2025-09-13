@@ -181,7 +181,7 @@ export const mockShows: Show[] = [
     id: '10',
     title: 'Demon Slayer: Kimetsu no Yaiba',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/infinity-castle/300/450',
+    coverImage: 'https://demonslayer-anime.com/risshihen/assets/img/top/img_main_pc.jpg',
     status: 'Watching',
     rating: 8.8,
     genre: ['Action', 'Fantasy', 'Adventure', 'Dark Fantasy'],
@@ -1388,6 +1388,7 @@ export const mockShows: Show[] = [
     ]
   }
 ];
+
 
 
 
