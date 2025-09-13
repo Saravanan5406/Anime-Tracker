@@ -11,8 +11,10 @@ import { MessageSquare, ThumbsUp, ArrowLeft } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { cn } from '@/lib/utils';
 
 const USER_THREADS_KEY = 'user-created-threads';
+const LIKED_THREADS_KEY = 'user-liked-threads';
 
 
 export default function ThreadDetailPage() {
@@ -22,9 +24,11 @@ export default function ThreadDetailPage() {
   const [thread, setThread] = useState<Thread | undefined>(undefined);
   const [replies, setReplies] = useState<Reply[]>([]);
   const [likes, setLikes] = useState(0);
+  const [isLiked, setIsLiked] = useState(false);
   const [newReply, setNewReply] = useState('');
 
   useEffect(() => {
+    // Load all threads from mock data and localStorage
     const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
     const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
     const allThreads = [...storedThreads, ...mockThreads];
@@ -32,12 +36,18 @@ export default function ThreadDetailPage() {
     const foundThread = allThreads.find((t) => t.id === id);
     if (foundThread) {
       setThread(foundThread);
+      
       // Load replies and likes from localStorage if they exist, otherwise use initial data
       const storedReplies = localStorage.getItem(`thread-${id}-replies`);
-      const storedLikes = localStorage.getItem(`thread-${id}-likes`);
-
       setReplies(storedReplies ? JSON.parse(storedReplies) : (foundThread.replies || []));
+      
+      const storedLikes = localStorage.getItem(`thread-${id}-likes`);
       setLikes(storedLikes ? JSON.parse(storedLikes) : (foundThread.likes || 0));
+
+      // Check if the user has liked this thread
+      const likedThreadsString = localStorage.getItem(LIKED_THREADS_KEY);
+      const likedThreads = likedThreadsString ? JSON.parse(likedThreadsString) as number[] : [];
+      setIsLiked(likedThreads.includes(id));
     }
   }, [id]);
   
@@ -47,8 +57,24 @@ export default function ThreadDetailPage() {
 
 
   const handleLike = () => {
-    const newLikes = likes + 1;
+    let newLikes;
+    const likedThreadsString = localStorage.getItem(LIKED_THREADS_KEY);
+    const likedThreads = likedThreadsString ? JSON.parse(likedThreadsString) as number[] : [];
+
+    if (isLiked) {
+      // Unlike the post
+      newLikes = likes - 1;
+      const updatedLikedThreads = likedThreads.filter(threadId => threadId !== id);
+      updateLocalStorage(LIKED_THREADS_KEY, updatedLikedThreads);
+    } else {
+      // Like the post
+      newLikes = likes + 1;
+      const updatedLikedThreads = [...likedThreads, id];
+      updateLocalStorage(LIKED_THREADS_KEY, updatedLikedThreads);
+    }
+    
     setLikes(newLikes);
+    setIsLiked(!isLiked);
     updateLocalStorage(`thread-${id}-likes`, newLikes);
   };
 
@@ -106,7 +132,7 @@ export default function ThreadDetailPage() {
           <p className="text-foreground/90 leading-relaxed whitespace-pre-wrap">{thread.content}</p>
           <div className="flex items-center gap-4 text-sm text-muted-foreground mt-6 pt-4 border-t">
             <Button variant="ghost" size="sm" onClick={handleLike}>
-              <ThumbsUp className="mr-2 h-4 w-4" />
+              <ThumbsUp className={cn("mr-2 h-4 w-4", isLiked && "fill-current text-primary")} />
               {likes} Likes
             </Button>
             <div className="flex items-center gap-2">
