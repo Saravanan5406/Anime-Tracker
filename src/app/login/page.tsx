@@ -57,13 +57,6 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
-          <Alert>
-              <Info className="h-4 w-4" />
-              <AlertTitle>Demo Environment</AlertTitle>
-              <AlertDescription>
-                Google Sign-In is for demonstration purposes only and is not enabled in this environment. Please use email and password.
-              </AlertDescription>
-          </Alert>
           {error && (
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
