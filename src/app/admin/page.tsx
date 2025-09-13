@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Cloud, FileText, Film, LayoutDashboard, LogOut, Menu, Search, Settings, Users } from "lucide-react"
+import { Cloud, FileText, Film, LayoutDashboard, LogOut, Menu, Search, Settings, Users, X } from "lucide-react"
+import Link from "next/link"
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 
 const initialActivities = [
     {
@@ -47,50 +49,67 @@ export default function AdminDashboardPage() {
         activity.action.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
+  const AdminNav = () => (
+    <>
+      <div className="mb-10 flex items-center gap-2">
+        <div className="h-8 w-8 rounded-full bg-blue-600"></div>
+        <h1 className="text-xl font-bold text-white">Admin Panel</h1>
+      </div>
+      <nav className="flex flex-col gap-2">
+        <a className="flex items-center gap-3 rounded-md bg-blue-600 px-4 py-2.5 font-semibold text-white" href="#">
+          <LayoutDashboard className="h-5 w-5" />
+          <span>Dashboard</span>
+        </a>
+        <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
+          <Users className="h-5 w-5" />
+          <span>Users</span>
+        </a>
+        <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
+          <Film className="h-5 w-5" />
+          <span>Content</span>
+        </a>
+        <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
+          <Settings className="h-5 w-5" />
+          <span>Settings</span>
+        </a>
+        <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
+          <FileText className="h-5 w-5" />
+          <span>Logs</span>
+        </a>
+      </nav>
+      <div className="mt-auto">
+        <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
+          <LogOut className="h-5 w-5" />
+          <span>Logout</span>
+        </a>
+      </div>
+    </>
+  );
+
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-gray-100 text-gray-800 dark:bg-[#1f2937] dark:text-gray-200">
       <div className="flex flex-1">
         <aside className="hidden w-64 flex-col shrink-0 border-r border-gray-700 bg-[#111827] p-6 text-white lg:flex">
-          <div className="mb-10 flex items-center gap-2">
-            <div className="h-8 w-8 rounded-full bg-blue-600"></div>
-            <h1 className="text-xl font-bold text-white">Admin Panel</h1>
-          </div>
-          <nav className="flex flex-col gap-2">
-            <a className="flex items-center gap-3 rounded-md bg-blue-600 px-4 py-2.5 font-semibold text-white" href="#">
-              <LayoutDashboard className="h-5 w-5" />
-              <span>Dashboard</span>
-            </a>
-            <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
-              <Users className="h-5 w-5" />
-              <span>Users</span>
-            </a>
-            <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
-              <Film className="h-5 w-5" />
-              <span>Content</span>
-            </a>
-            <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
-              <Settings className="h-5 w-5" />
-              <span>Settings</span>
-            </a>
-            <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
-              <FileText className="h-5 w-5" />
-              <span>Logs</span>
-            </a>
-          </nav>
-          <div className="mt-auto">
-            <a className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700" href="#">
-              <LogOut className="h-5 w-5" />
-              <span>Logout</span>
-            </a>
-          </div>
+         <AdminNav />
         </aside>
         <main className="flex-1 bg-gray-100 p-6 dark:bg-[#1f2937] lg:p-10">
           <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
             <div className="flex items-center gap-4">
-              <Button variant="outline" size="icon" className="lg:hidden bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
-                <Menu className="h-6 w-6 text-gray-800 dark:text-white" />
-              </Button>
+              <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="outline" size="icon" className="lg:hidden bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
+                        <Menu className="h-6 w-6 text-gray-800 dark:text-white" />
+                         <span className="sr-only">Open menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="bg-[#111827] text-white p-6 border-r-0">
+                   <div className="flex h-full flex-col">
+                     <AdminNav />
+                   </div>
+                </SheetContent>
+              </Sheet>
+
               <div className="relative">
                 <Input
                   className="w-full rounded-md border-gray-300 bg-white py-2 pl-10 pr-4 text-gray-900 transition-colors duration-200 focus:border-blue-600 focus:ring-blue-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
@@ -185,4 +204,6 @@ export default function AdminDashboardPage() {
     </div>
   )
 }
+    
+
     
