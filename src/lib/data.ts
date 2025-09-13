@@ -516,8 +516,60 @@ export const mockShows: Show[] = [
           { episodeNumber: 1, title: "I'm Luffy! The Man Who's Gonna Be King of the Pirates!", watched: true },
           { episodeNumber: 2, title: "Enter the Great Swordsman! Pirate Hunter Roronoa Zoro!", watched: true },
           { episodeNumber: 3, title: "Morgan versus Luffy! Who's this Mysterious Pretty Girl?", watched: true },
+          { episodeNumber: 4, title: "Luffy's Past! The Red-Haired Shanks Appears!", watched: false },
+          { episodeNumber: 5, title: "A Terrifying Mysterious Power! Captain Buggy, the Clown Pirate!", watched: false },
+          { episodeNumber: 6, title: "A Desperate Situation! Beast Tamer Mohji vs. Luffy!", watched: false },
+          { episodeNumber: 7, title: "Grand Duel! Zoro the Swordsman vs. Cabaji the Acrobat!", watched: false },
+          { episodeNumber: 8, title: "Who is the Victor? Devil Fruit Power Showdown!", watched: false },
+          { episodeNumber: 9, title: "The Honorable Liar? Captain Usopp!", watched: false },
+          { episodeNumber: 10, title: "The Weirdest Guy Ever! Jango the Hypnotist!", watched: false }
         ]
-      }
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+          { episodeNumber: 11, title: "Reveal the Conspiracy! The Pirate Butler, Captain Kuro!", watched: false },
+          { episodeNumber: 12, title: "Clash! The Black Cat Pirate-Gang, Battle on the Slope!", watched: false },
+          { episodeNumber: 13, title: "The Terrifying Duo! Meowban Brothers vs. Zoro!", watched: false },
+          { episodeNumber: 14, title: "Luffy's Revival! Kaya's Desperate Resistance!", watched: false },
+          { episodeNumber: 15, title: "Defeat Kuro! Usopp's Tear-Filled Determination!", watched: false },
+          { episodeNumber: 16, title: "Protect Kaya! The Usopp Pirates' Great Efforts!", watched: false },
+          { episodeNumber: 17, title: "Completely Infuriated! Kuro's Big Plan!", watched: false },
+          { episodeNumber: 18, title: "You Are a Weird Creature! Gaimon and His Bizarre Friends!", watched: false },
+          { episodeNumber: 19, title: "The Three-Sword Style's Past! Zoro's and Kuina's Vow!", watched: false },
+          { episodeNumber: 20, title: "The Famous Cook! Sanji of the Floating Restaurant!", watched: false }
+        ]
+      },
+      {
+        seasonNumber: 3,
+        episodes: [
+          { episodeNumber: 21, title: "An Unwelcome Guest! Sanji's Food and Ghin's Debt!", watched: false },
+          { episodeNumber: 22, title: "The Strongest Pirate Fleet! Commodore Don Krieg!", watched: false },
+          { episodeNumber: 23, title: "Protect the Baratie! The Great Pirate, Red Foot Zeff!", watched: false },
+          { episodeNumber: 24, title: "Mihawk 'Hawk-Eyes'! Zoro the Swordsman Falls into the Sea!", watched: false },
+          { episodeNumber: 25, title: "The Deadly Foot Technique Bursts Forth! Sanji vs. the Invincible Pearl!", watched: false },
+          { episodeNumber: 26, title: "Zeff and Sanji's Dream! The Illusory All Blue!", watched: false },
+          { episodeNumber: 27, title: "The Coldhearted Devil-Man. Ghin, the Pirate Fleet Battle Commander.", watched: false },
+          { episodeNumber: 28, title: "I Won't Die! Fierce Battle, Luffy vs. Krieg!", watched: false },
+          { episodeNumber: 29, title: "The Conclusion of the Deadly Battle! A Spear of Blind Determination!", watched: false },
+          { episodeNumber: 30, title: "Set Sail! The Seafaring Cook Sets Off with Luffy!", watched: false }
+        ]
+      },
+      {
+        seasonNumber: 4,
+        episodes: [
+          { episodeNumber: 31, title: "The Most Wicked Man of the East Blue! Arlong of the Fish-Man Pirates!", watched: false },
+          { episodeNumber: 32, title: "The Witch of Cocoyasi Village! Arlong's Female Officer!", watched: false },
+          { episodeNumber: 33, title: "Usopp's Dead?! Luffy, Still Haven't Landed?", watched: false },
+          { episodeNumber: 34, title: "Reunited! Usopp Tells Nami's True Story!", watched: false },
+          { episodeNumber: 35, title: "The Hidden Past! Female Fighter Bellemere!", watched: false },
+          { episodeNumber: 36, title: "Survive! Bellemere the Mother and Nami's Bond!", watched: false },
+          { episodeNumber: 37, title: "Luffy Stands Up! The End of a Broken Promise!", watched: false },
+          { episodeNumber: 38, title: "Luffy in Big Trouble! Fish-Men vs. the Luffy Pirates!", watched: false },
+          { episodeNumber: 39, title: "Luffy Submerged! Zoro vs. Hatchan the Octopus!", watched: false },
+          { episodeNumber: 40, title: "Proud, Tall Warriors! Dramatic Battle of Sanji and Usopp!", watched: false }
+        ]
+      },
     ]
   },
   {
