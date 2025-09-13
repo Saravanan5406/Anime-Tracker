@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
   Tabs,
   TabsContent,
@@ -11,6 +12,8 @@ import {
 import { mockShows } from '@/lib/data';
 import type { WatchlistStatus, Show } from '@/lib/types';
 import { ShowCard } from '@/components/show-card';
+import { Button } from '@/components/ui/button';
+import { PlusCircle } from 'lucide-react';
 
 const watchlistStatuses: WatchlistStatus[] = [
   'Watching',
@@ -39,7 +42,15 @@ export default function WatchlistPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight font-headline">My Watchlist</h1>
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <h1 className="text-3xl font-bold tracking-tight font-headline">My Watchlist</h1>
+        <Button asChild>
+          <Link href="/watchlist/add">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add Custom Show
+          </Link>
+        </Button>
+      </div>
       <Tabs defaultValue="Watching" className="w-full">
         <TabsList className="grid w-full grid-cols-2 sm:w-auto sm:grid-cols-5">
             {watchlistStatuses.map((status) => (
