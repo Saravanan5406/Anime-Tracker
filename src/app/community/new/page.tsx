@@ -51,7 +51,7 @@ export default function NewDiscussionPage() {
       content,
       author: { 
         name: user.displayName || 'Anonymous', 
-        avatar: user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}`
+        avatar: user.photoURL || undefined
       },
       replies: [],
       likes: 0,

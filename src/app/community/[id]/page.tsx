@@ -96,7 +96,7 @@ export default function ThreadDetailPage() {
       id: replies.length + Date.now(), // mock id
       author: { 
         name: user.displayName || 'Anonymous', 
-        avatar: user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}` 
+        avatar: user.photoURL || undefined
       },
       content: newReply,
       timestamp: 'Just now',
@@ -191,7 +191,7 @@ export default function ThreadDetailPage() {
           <Card>
             <CardContent className="pt-6">
                 <Textarea 
-                  placeholder="Write your reply here..." 
+                  placeholder={user ? "Write your reply here..." : "Please log in to reply."}
                   className="min-h-[120px]"
                   value={newReply}
                   onChange={(e) => setNewReply(e.target.value)}
@@ -200,7 +200,7 @@ export default function ThreadDetailPage() {
                 />
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={!user}>Post Reply</Button>
+              <Button type="submit" disabled={!user || !newReply.trim()}>Post Reply</Button>
             </CardFooter>
           </Card>
         </form>

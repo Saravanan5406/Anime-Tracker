@@ -1,7 +1,7 @@
 
 export type User = {
   name: string;
-  avatar: string;
+  avatar?: string;
 };
 
 export type Reply = {
