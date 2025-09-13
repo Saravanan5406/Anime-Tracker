@@ -180,6 +180,16 @@
       "description": "Cover for Made in Abyss",
       "imageUrl": "https://picsum.photos/seed/30/300/450",
       "imageHint": "abyss exploration"
-    }
+    },
+    { "id": "show-31", "description": "Cover for Breaking Bad", "imageUrl": "https://picsum.photos/seed/31/300/450", "imageHint": "chemistry teacher" },
+    { "id": "show-32", "description": "Cover for Game of Thrones", "imageUrl": "https://picsum.photos/seed/32/300/450", "imageHint": "iron throne" },
+    { "id": "show-33", "description": "Cover for Stranger Things", "imageUrl": "https://picsum.photos/seed/33/300/450", "imageHint": "upside down" },
+    { "id": "show-34", "description": "Cover for The Office (US)", "imageUrl": "https://picsum.photos/seed/34/300/450", "imageHint": "office comedy" },
+    { "id": "show-35", "description": "Cover for Friends", "imageUrl": "https://picsum.photos/seed/35/300/450", "imageHint": "new york friends" },
+    { "id": "show-36", "description": "Cover for Arcane", "imageUrl": "https://picsum.photos/seed/36/300/450", "imageHint": "piltover zaun" },
+    { "id": "show-37", "description": "Cover for The Witcher", "imageUrl": "https://picsum.photos/seed/37/300/450", "imageHint": "monster hunter" },
+    { "id": "show-38", "description": "Cover for Black Mirror", "imageUrl": "https://picsum.photos/seed/38/300/450", "imageHint": "dark technology" },
+    { "id": "show-39", "description": "Cover for Avatar: The Last Airbender", "imageUrl": "https://picsum.photos/seed/39/300/450", "imageHint": "elemental bending" },
+    { "id": "show-40", "description": "Cover for Chernobyl", "imageUrl": "https://picsum.photos/seed/40/300/450", "imageHint": "nuclear disaster" }
   ]
 }

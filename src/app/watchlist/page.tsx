@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState, useEffect } from 'react';
 import {
   Tabs,
   TabsContent,
@@ -5,7 +9,7 @@ import {
   TabsTrigger,
 } from '@/components/ui/tabs';
 import { mockShows } from '@/lib/data';
-import type { WatchlistStatus } from '@/lib/types';
+import type { WatchlistStatus, Show } from '@/lib/types';
 import { ShowCard } from '@/components/show-card';
 
 const watchlistStatuses: WatchlistStatus[] = [
@@ -16,7 +20,23 @@ const watchlistStatuses: WatchlistStatus[] = [
   'Plan to Watch',
 ];
 
+const WATCHLIST_KEY = 'user-watchlist-shows';
+
 export default function WatchlistPage() {
+  const [shows, setShows] = useState<Show[]>([]);
+
+  useEffect(() => {
+    // On component mount, check if there's a watchlist in localStorage
+    const storedShowsString = localStorage.getItem(WATCHLIST_KEY);
+    if (storedShowsString) {
+      setShows(JSON.parse(storedShowsString));
+    } else {
+      // If not, initialize it with the mock data
+      localStorage.setItem(WATCHLIST_KEY, JSON.stringify(mockShows));
+      setShows(mockShows);
+    }
+  }, []);
+
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold tracking-tight font-headline">My Watchlist</h1>
@@ -28,12 +48,12 @@ export default function WatchlistPage() {
         </TabsList>
 
         {watchlistStatuses.map((status) => {
-          const shows = mockShows.filter((show) => show.status === status);
+          const filteredShows = shows.filter((show) => show.status === status);
           return (
             <TabsContent key={status} value={status}>
-              {shows.length > 0 ? (
+              {filteredShows.length > 0 ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
-                  {shows.map((show) => (
+                  {filteredShows.map((show) => (
                     <ShowCard key={show.id} show={show} />
                   ))}
                 </div>
@@ -50,5 +70,3 @@ export default function WatchlistPage() {
     </div>
   );
 }
-
-    

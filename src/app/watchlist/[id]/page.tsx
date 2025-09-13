@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { mockShows } from '@/lib/data';
@@ -13,23 +13,44 @@ import { Separator } from '@/components/ui/separator';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { EpisodeItem } from '@/components/episode-item';
 import type { Show, Season, Episode } from '@/lib/types';
-import { use } from 'react';
+import { useToast } from '@/hooks/use-toast';
+
+const WATCHLIST_KEY = 'user-watchlist-shows';
 
 export default function ShowDetailPage() {
   const params = useParams();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
-  const initialShow = mockShows.find((s) => s.id === id);
-  const [show, setShow] = useState<Show | undefined>(initialShow);
+  
+  const [show, setShow] = useState<Show | undefined>(undefined);
+  const [allShows, setAllShows] = useState<Show[]>([]);
+  const { toast } = useToast();
 
+  useEffect(() => {
+    // Initialize shows from localStorage or mock data
+    const storedShowsString = localStorage.getItem(WATCHLIST_KEY);
+    const shows = storedShowsString ? JSON.parse(storedShowsString) : mockShows;
+    setAllShows(shows);
+    const foundShow = shows.find((s: Show) => s.id === id);
+    setShow(foundShow);
+  }, [id]);
+  
   if (!show) {
-    notFound();
+    // This will render a loading state until the useEffect hook populates the show
+    return <div className="container mx-auto py-8 text-center">Loading show details...</div>;
   }
+  
+  const updateShowInStorage = (updatedShow: Show) => {
+      const newShows = allShows.map(s => s.id === updatedShow.id ? updatedShow : s);
+      localStorage.setItem(WATCHLIST_KEY, JSON.stringify(newShows));
+      setAllShows(newShows);
+      setShow(updatedShow);
+  };
+
 
   const handleEpisodeToggle = (seasonNumber: number, episodeNumber: number, watched: boolean) => {
-    setShow(prevShow => {
-      if (!prevShow) return;
+     if (!show) return;
 
-      const newSeasons = prevShow.seasons.map(season => {
+      const newSeasons = show.seasons.map(season => {
         if (season.seasonNumber === seasonNumber) {
           const newEpisodes = season.episodes.map(episode => {
             if (episode.episodeNumber === episodeNumber) {
@@ -42,9 +63,20 @@ export default function ShowDetailPage() {
         return season;
       });
 
-      return { ...prevShow, seasons: newSeasons };
+      const updatedShow = { ...show, seasons: newSeasons };
+      updateShowInStorage(updatedShow);
+  };
+  
+  const handleAddToWatchlist = () => {
+    if (!show) return;
+    const updatedShow = { ...show, status: 'Watching' as const };
+    updateShowInStorage(updatedShow);
+    toast({
+      title: 'Added to Watchlist!',
+      description: `"${show.title}" is now in your 'Watching' list.`,
     });
   };
+
 
   const totalEpisodes = show.seasons.reduce((acc, season) => acc + season.episodes.length, 0);
   const watchedEpisodes = show.seasons.reduce((acc, season) => acc + season.episodes.filter(e => e.watched).length, 0);
@@ -102,9 +134,11 @@ export default function ShowDetailPage() {
             </div>
 
             <div className="flex flex-wrap gap-3 mt-6">
-                <Button>
-                    <Plus className="mr-2 h-4 w-4" /> Add to Watchlist
-                </Button>
+                 {show.status === 'Plan to Watch' && (
+                    <Button onClick={handleAddToWatchlist}>
+                      <Plus className="mr-2 h-4 w-4" /> Add to Watchlist
+                    </Button>
+                  )}
                 {show.streamingLink && (
                     <Button asChild variant="secondary">
                         <a href={show.streamingLink} target="_blank" rel="noopener noreferrer">
