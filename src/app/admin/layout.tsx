@@ -1,0 +1,104 @@
+
+'use client';
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { FileText, Film, Home, LayoutDashboard, LogOut, Menu, Search, Settings, Users } from "lucide-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+
+const AdminNav = () => {
+    const pathname = usePathname();
+    const navItems = [
+      { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+      { href: '/admin/users', label: 'Users', icon: Users },
+      { href: '/admin/content', label: 'Content', icon: Film },
+      { href: '/admin/settings', label: 'Settings', icon: Settings },
+      { href: '/admin/logs', label: 'Logs', icon: FileText },
+    ];
+  
+    return (
+      <>
+        <div className="mb-10 flex items-center gap-2">
+          <div className="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center">
+            <Home className="h-5 w-5 text-white" />
+          </div>
+          <h1 className="text-xl font-bold text-white">Admin Panel</h1>
+        </div>
+        <nav className="flex flex-col gap-2">
+          {navItems.map(item => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className={cn(
+                "flex items-center gap-3 rounded-md px-4 py-2.5 font-medium transition-colors",
+                pathname === item.href
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-300 hover:bg-gray-700"
+              )}
+            >
+              <item.icon className="h-5 w-5" />
+              <span>{item.label}</span>
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-auto">
+          <Link href="/" className="flex items-center gap-3 rounded-md px-4 py-2.5 font-medium text-gray-300 hover:bg-gray-700">
+            <LogOut className="h-5 w-5" />
+            <span>Logout</span>
+          </Link>
+        </div>
+      </>
+    );
+};
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+    const [searchQuery, setSearchQuery] = useState('');
+
+    return (
+        <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
+            <div className="flex flex-1">
+                <aside className="hidden w-64 flex-col shrink-0 border-r border-gray-700 bg-gray-800 p-6 text-white lg:flex">
+                    <AdminNav />
+                </aside>
+                <main className="flex-1 bg-gray-100 p-6 dark:bg-gray-900 lg:p-10">
+                    <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+                        <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" size="icon" className="lg:hidden bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
+                                    <Menu className="h-6 w-6 text-gray-800 dark:text-white" />
+                                    <span className="sr-only">Open menu</span>
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent side="left" className="bg-gray-800 text-white p-6 border-r-0">
+                                <SheetHeader>
+                                    <SheetTitle className="sr-only">Admin Menu</SheetTitle>
+                                    <SheetDescription className="sr-only">
+                                        Navigation panel for the admin dashboard.
+                                    </SheetDescription>
+                                </SheetHeader>
+                                <div className="flex h-full flex-col">
+                                    <AdminNav />
+                                </div>
+                            </SheetContent>
+                        </Sheet>
+                        <div className="relative flex-1 max-w-xs ml-auto">
+                            <Input
+                                className="w-full rounded-md border-gray-300 bg-white py-2 pl-10 pr-4 text-gray-900 transition-colors duration-200 focus:border-blue-600 focus:ring-blue-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
+                                placeholder="Global search..."
+                                type="search"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                            <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                        </div>
+                    </header>
+                    {children}
+                </main>
+            </div>
+        </div>
+    )
+}
