@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Cloud, FileText, Film, LayoutDashboard, LogOut, Menu, Search, Settings, Users, X } from "lucide-react"
 import Link from "next/link"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 
 const initialActivities = [
     {
@@ -104,6 +104,12 @@ export default function AdminDashboardPage() {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="bg-[#111827] text-white p-6 border-r-0">
+                  <SheetHeader>
+                    <SheetTitle className="sr-only">Admin Menu</SheetTitle>
+                    <SheetDescription className="sr-only">
+                      Navigation panel for the admin dashboard.
+                    </SheetDescription>
+                  </SheetHeader>
                    <div className="flex h-full flex-col">
                      <AdminNav />
                    </div>
