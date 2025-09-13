@@ -1337,7 +1337,19 @@ export const mockShows: Show[] = [
     releaseYear: 2022,
     synopsis: "A sleuthing, supernaturally infused mystery charting Wednesday Addams' years as a student at Nevermore Academy. Wednesday's attempts to master her emerging psychic ability, thwart a monstrous killing spree that has terrorized the local town, and solve the supernatural mystery that embroiled her parents 25 years ago — all while navigating her new and very tangled relationships at Nevermore.",
     seasons: [
-      { seasonNumber: 1, episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `S1E${i + 1}`, watched: false }))},
+      { 
+        seasonNumber: 1, 
+        episodes: [
+            { episodeNumber: 1, title: "Wednesday's Child Is Full of Woe", watched: false },
+            { episodeNumber: 2, title: "Woe Is the Loneliest Number", watched: false },
+            { episodeNumber: 3, title: "Friend or Woe", watched: false },
+            { episodeNumber: 4, title: "Woe What a Night", watched: false },
+            { episodeNumber: 5, title: "You Reap What You Woe", watched: false },
+            { episodeNumber: 6, title: "Quid Pro Woe", watched: false },
+            { episodeNumber: 7, title: "If You Don't Woe Me by Now", watched: false },
+            { episodeNumber: 8, title: "A Murder of Woes", watched: false }
+        ]
+      },
     ]
   }
 ];
