@@ -19,7 +19,7 @@ export default function CommunityPage() {
     const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
     const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
     // Combine mock threads and user-created threads, with user-created ones on top
-    const allThreads = [...storedThreads.reverse(), ...mockThreads];
+    const allThreads = [...storedThreads, ...mockThreads];
     setThreads(allThreads);
   }, []);
 

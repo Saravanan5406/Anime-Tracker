@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useRouter } from 'next/navigation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Thread } from '@/lib/community-data';
+import { auth } from '@/lib/firebase';
+import type { User } from 'firebase/auth';
 
 const USER_THREADS_KEY = 'user-created-threads';
 
@@ -18,11 +20,23 @@ export default function NewDiscussionPage() {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('General Discussion');
   const [content, setContent] = useState('');
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged(currentUser => {
+      setUser(currentUser);
+      if (!currentUser) {
+        // Optionally redirect to login if not authenticated
+        // router.push('/login');
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !content.trim()) return;
+    if (!title.trim() || !content.trim() || !user) return;
 
     // In a real app, you'd handle form submission here,
     // like sending the data to a server.
@@ -35,13 +49,16 @@ export default function NewDiscussionPage() {
       title,
       category,
       content,
-      author: { name: 'CurrentUser', avatar: 'https://i.pravatar.cc/150?u=currentUser' },
+      author: { 
+        name: user.displayName || 'Anonymous', 
+        avatar: user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}`
+      },
       replies: [],
       likes: 0,
       lastActivity: 'Just now',
     };
 
-    const updatedThreads = [...storedThreads, newThread];
+    const updatedThreads = [newThread, ...storedThreads];
     localStorage.setItem(USER_THREADS_KEY, JSON.stringify(updatedThreads));
 
     router.push('/community');
@@ -73,6 +90,7 @@ export default function NewDiscussionPage() {
                 required 
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
+                disabled={!user}
               />
             </div>
             <div className="grid w-full max-w-sm items-center gap-1.5">
@@ -81,6 +99,7 @@ export default function NewDiscussionPage() {
                 name="category" 
                 defaultValue={category}
                 onValueChange={setCategory}
+                disabled={!user}
               >
                 <SelectTrigger id="category">
                   <SelectValue placeholder="Select a category" />
@@ -98,16 +117,17 @@ export default function NewDiscussionPage() {
               <Label htmlFor="content">Your Post</Label>
               <Textarea
                 id="content"
-                placeholder="Write your detailed thoughts here..."
+                placeholder={user ? "Write your detailed thoughts here..." : "Please log in to post."}
                 className="min-h-[200px]"
                 required
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
+                disabled={!user}
               />
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit">Post Discussion</Button>
+            <Button type="submit" disabled={!user}>Post Discussion</Button>
           </CardFooter>
         </Card>
       </form>

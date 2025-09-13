@@ -12,6 +12,8 @@ import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { auth } from '@/lib/firebase';
+import type { User as FirebaseUser } from 'firebase/auth';
 
 const USER_THREADS_KEY = 'user-created-threads';
 const LIKED_THREADS_KEY = 'user-liked-threads';
@@ -26,6 +28,14 @@ export default function ThreadDetailPage() {
   const [likes, setLikes] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
   const [newReply, setNewReply] = useState('');
+  const [user, setUser] = useState<FirebaseUser | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged(currentUser => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
 
   useEffect(() => {
     // Load all threads from mock data and localStorage
@@ -80,11 +90,14 @@ export default function ThreadDetailPage() {
 
   const handleReplySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newReply.trim()) return;
+    if (!newReply.trim() || !user) return;
 
     const newReplyObject: Reply = {
       id: replies.length + Date.now(), // mock id
-      author: { name: 'CurrentUser', avatar: 'https://i.pravatar.cc/150?u=currentUser' },
+      author: { 
+        name: user.displayName || 'Anonymous', 
+        avatar: user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}` 
+      },
       content: newReply,
       timestamp: 'Just now',
     };
@@ -183,10 +196,11 @@ export default function ThreadDetailPage() {
                   value={newReply}
                   onChange={(e) => setNewReply(e.target.value)}
                   required
+                  disabled={!user}
                 />
             </CardContent>
             <CardFooter>
-              <Button type="submit">Post Reply</Button>
+              <Button type="submit" disabled={!user}>Post Reply</Button>
             </CardFooter>
           </Card>
         </form>
