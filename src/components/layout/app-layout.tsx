@@ -6,7 +6,7 @@ import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { Header } from '@/components/layout/header';
 
-const NO_LAYOUT_ROUTES = ['/login', '/signup', '/'];
+const NO_LAYOUT_ROUTES = ['/'];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,7 +14,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const showLayout = !NO_LAYOUT_ROUTES.includes(pathname);
 
   if (!showLayout) {
-    return <>{children}</>;
+    if (pathname === '/') {
+       return <>{children}</>
+    }
+  }
+
+  // Auth pages (login, signup, etc.) have their own layout
+  if (['/login', '/signup', '/forgot-password'].includes(pathname)) {
+    return (
+       <div className="flex-1 flex flex-col min-h-screen">
+          <main className="flex-1 flex flex-col items-center justify-center">{children}</main>
+        </div>
+    )
   }
 
   return (

@@ -1,7 +1,11 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
 import Link from 'next/link';
+import { useTheme } from '@/components/theme-provider';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function LandingPage() {
   return (
@@ -12,8 +16,9 @@ export default function LandingPage() {
       ></div>
       <div className="absolute inset-0 bg-black/60"></div>
 
-      <header className="relative z-10 p-4 flex justify-start items-center">
+      <header className="relative z-10 p-4 flex justify-between items-center">
         <Logo />
+        <ThemeToggle />
       </header>
 
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center p-4 text-center">
