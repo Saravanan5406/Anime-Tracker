@@ -26,11 +26,33 @@ export default function ShowDetailPage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Initialize shows from localStorage or mock data
+    // On component mount, check if there's a watchlist in localStorage
     const storedShowsString = localStorage.getItem(WATCHLIST_KEY);
-    const shows = storedShowsString ? JSON.parse(storedShowsString) : mockShows;
-    setAllShows(shows);
-    const foundShow = shows.find((s: Show) => s.id === id);
+    let showsFromStorage: Show[] = [];
+    if (storedShowsString) {
+      showsFromStorage = JSON.parse(storedShowsString);
+    }
+
+    // Create a combined list, giving priority to shows from storage
+    const combinedShows = [...mockShows];
+    const storageShowIds = new Set(showsFromStorage.map(s => s.id));
+
+    showsFromStorage.forEach(storedShow => {
+      const index = combinedShows.findIndex(ms => ms.id === storedShow.id);
+      if (index !== -1) {
+        combinedShows[index] = storedShow;
+      }
+    });
+
+    // Find shows in mockShows that aren't in storage and add them.
+    mockShows.forEach(mockShow => {
+      if (!storageShowIds.has(mockShow.id)) {
+        showsFromStorage.push(mockShow);
+      }
+    });
+    
+    setAllShows(showsFromStorage);
+    const foundShow = showsFromStorage.find((s: Show) => s.id === id);
     setShow(foundShow);
   }, [id]);
   
