@@ -14,6 +14,7 @@ import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
 
 const USER_THREADS_KEY = 'user-created-threads';
 const LIKED_THREADS_KEY = 'user-liked-threads';
@@ -30,6 +31,7 @@ export default function CommunityPage() {
   const [clubs, setClubs] = useState<Club[]>(mockClubs);
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [likedThreads, setLikedThreads] = useState<number[]>([]);
+  const { toast } = useToast();
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(currentUser => {
@@ -118,6 +120,13 @@ export default function CommunityPage() {
     setLikedThreads(newLikedThreads);
     updateLocalStorage(LIKED_THREADS_KEY, newLikedThreads);
   };
+  
+   const handleJoinClub = (clubName: string) => {
+    toast({
+      title: "Successfully Joined!",
+      description: `You are now a member of the ${clubName}.`,
+    });
+  };
 
 
   return (
@@ -157,7 +166,7 @@ export default function CommunityPage() {
                         </div>
                     </CardContent>
                     <CardFooter className="p-4">
-                         <Button className="w-full">Join Club</Button>
+                         <Button className="w-full" onClick={() => handleJoinClub(club.name)}>Join Club</Button>
                     </CardFooter>
                 </Card>
             ))}
