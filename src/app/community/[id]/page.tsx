@@ -20,6 +20,9 @@ const USER_THREADS_KEY = 'user-created-threads';
 const LIKED_THREADS_KEY = 'user-liked-threads';
 
 function formatRelativeTime(timestamp: number) {
+    if (isNaN(timestamp)) {
+        return '';
+    }
     return formatDistanceToNow(new Date(timestamp), { addSuffix: true });
 }
 
