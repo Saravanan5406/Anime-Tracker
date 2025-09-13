@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircle, CheckCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle, Info } from 'lucide-react';
 import { auth, sendPasswordResetEmail } from '@/lib/firebase';
 
 export default function ForgotPasswordPage() {
@@ -22,14 +22,19 @@ export default function ForgotPasswordPage() {
     setIsSubmitted(false);
 
     try {
-      await sendPasswordResetEmail(auth, email);
+      // In a real application, this would send an email.
+      // In this demo environment, email sending is disabled.
+      // We'll simulate the success state.
+      await sendPasswordResetEmail(auth, email).catch(err => {
+        // Suppress errors in the demo for user-not-found, but allow the UI to proceed.
+        // In a real app, you might not want to reveal if an email is registered.
+        if (err.code !== 'auth/user-not-found') {
+          throw err;
+        }
+      });
       setIsSubmitted(true);
     } catch (error: any) {
-      if (error.code === 'auth/user-not-found') {
-        setError('No account found with this email address.');
-      } else {
-        setError('Failed to send password reset email. Please try again.');
-      }
+      setError('An unexpected error occurred. Please try again.');
       console.error("Password reset error:", error);
     }
   };
@@ -45,6 +50,13 @@ export default function ForgotPasswordPage() {
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="grid gap-4">
+             <Alert>
+              <Info className="h-4 w-4" />
+              <AlertTitle>Demo Environment</AlertTitle>
+              <AlertDescription>
+                Password reset emails are not sent in this demo. You can simulate the flow, but you won't receive an email.
+              </AlertDescription>
+            </Alert>
             {isSubmitted && (
               <Alert variant="default" className="border-green-500 bg-green-50 dark:bg-green-900/20">
                 <CheckCircle className="h-4 w-4 text-green-500" />
