@@ -1,4 +1,5 @@
 
+
 import {
   Tv,
   Search,
@@ -36,7 +37,7 @@ export function AppSidebar() {
           </SidebarMenuItem>
            <SidebarMenuItem>
              <SidebarMenuButton asChild tooltip="Search">
-              <Link href="#">
+              <Link href="/search">
                 <Search />
                 <span>Search</span>
               </Link>
