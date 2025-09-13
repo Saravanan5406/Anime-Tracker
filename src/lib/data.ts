@@ -1350,6 +1350,19 @@ export const mockShows: Show[] = [
             { episodeNumber: 8, title: "A Murder of Woes", watched: false }
         ]
       },
+      { 
+        seasonNumber: 2, 
+        episodes: [
+            { episodeNumber: 1, title: "Season 2, Episode 1", watched: false },
+            { episodeNumber: 2, title: "Season 2, Episode 2", watched: false },
+            { episodeNumber: 3, title: "Season 2, Episode 3", watched: false },
+            { episodeNumber: 4, title: "Season 2, Episode 4", watched: false },
+            { episodeNumber: 5, title: "Season 2, Episode 5", watched: false },
+            { episodeNumber: 6, title: "Season 2, Episode 6", watched: false },
+            { episodeNumber: 7, title: "Season 2, Episode 7", watched: false },
+            { episodeNumber: 8, title: "Season 2, Episode 8", watched: false }
+        ]
+      },
     ]
   }
 ];
