@@ -1325,5 +1325,19 @@ export const mockShows: Show[] = [
     seasons: [
       { seasonNumber: 1, episodes: Array.from({ length: 5 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: true }))},
     ]
+  },
+  {
+    id: '41',
+    title: 'Wednesday',
+    type: 'TV Show',
+    coverImage: 'https://picsum.photos/seed/41/300/450',
+    status: 'Plan to Watch',
+    rating: 8.1,
+    genre: ['Comedy', 'Crime', 'Fantasy'],
+    releaseYear: 2022,
+    synopsis: "A sleuthing, supernaturally infused mystery charting Wednesday Addams' years as a student at Nevermore Academy. Wednesday's attempts to master her emerging psychic ability, thwart a monstrous killing spree that has terrorized the local town, and solve the supernatural mystery that embroiled her parents 25 years ago — all while navigating her new and very tangled relationships at Nevermore.",
+    seasons: [
+      { seasonNumber: 1, episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `S1E${i + 1}`, watched: false }))},
+    ]
   }
 ];

@@ -190,6 +190,7 @@
     { "id": "show-37", "description": "Cover for The Witcher", "imageUrl": "https://picsum.photos/seed/37/300/450", "imageHint": "monster hunter" },
     { "id": "show-38", "description": "Cover for Black Mirror", "imageUrl": "https://picsum.photos/seed/38/300/450", "imageHint": "dark technology" },
     { "id": "show-39", "description": "Cover for Avatar: The Last Airbender", "imageUrl": "https://picsum.photos/seed/39/300/450", "imageHint": "elemental bending" },
-    { "id": "show-40", "description": "Cover for Chernobyl", "imageUrl": "https://picsum.photos/seed/40/300/450", "imageHint": "nuclear disaster" }
+    { "id": "show-40", "description": "Cover for Chernobyl", "imageUrl": "https://picsum.photos/seed/40/300/450", "imageHint": "nuclear disaster" },
+    { "id": "show-41", "description": "Cover for Wednesday", "imageUrl": "https://picsum.photos/seed/41/300/450", "imageHint": "gothic student" }
   ]
 }
