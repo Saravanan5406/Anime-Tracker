@@ -436,9 +436,9 @@ export const mockShows: Show[] = [
                 { episodeNumber: 15, title: "Sway", watched: false },
                 { episodeNumber: 16, title: "Sway, Part 2", watched: false },
                 { episodeNumber: 17, title: "Thunderclap", watched: false },
-                { episodeNumber: 18, title: "Right and Wrong", watched: false },
-                { episodeNumber: 19, title: "Right and Wrong, Part 2", watched: false },
-                { episodeNumber: 20, title: "Right and Wrong, Part 3", watched: false },
+                { episodeNumber: 18, "title": "Right and Wrong", watched: false },
+                { episodeNumber: 19, "title": "Right and Wrong, Part 2", watched: false },
+                { episodeNumber: 20, "title": "Right and Wrong, Part 3", watched: false },
                 { episodeNumber: 21, "title": "Metamorphosis", watched: false },
                 { episodeNumber: 22, "title": "Metamorphosis, Part 2", watched: false },
                 { episodeNumber: 23, "title": "Shibuya Incident - Gate, Close", watched: false }
@@ -1353,14 +1353,14 @@ export const mockShows: Show[] = [
       { 
         seasonNumber: 2, 
         episodes: [
-            { episodeNumber: 1, title: "Season 2, Episode 1", watched: false },
-            { episodeNumber: 2, title: "Season 2, Episode 2", watched: false },
-            { episodeNumber: 3, title: "Season 2, Episode 3", watched: false },
-            { episodeNumber: 4, title: "Season 2, Episode 4", watched: false },
-            { episodeNumber: 5, title: "Season 2, Episode 5", watched: false },
-            { episodeNumber: 6, title: "Season 2, Episode 6", watched: false },
-            { episodeNumber: 7, title: "Season 2, Episode 7", watched: false },
-            { episodeNumber: 8, title: "Season 2, Episode 8", watched: false }
+            { episodeNumber: 1, title: "Here We Woe Again", watched: false },
+            { episodeNumber: 2, title: "A Woe in the Family", watched: false },
+            { episodeNumber: 3, title: "Woe-cation", watched: false },
+            { episodeNumber: 4, title: "The Woe of the Worlds", watched: false },
+            { episodeNumber: 5, title: "Woe-ver and Out", watched: false },
+            { episodeNumber: 6, "title": "I Know Woe You Did Last Summer", watched: false },
+            { episodeNumber: 7, title: "A Woe from the Past", watched: false },
+            { episodeNumber: 8, title: "The End of Woe", watched: false }
         ]
       },
     ]
