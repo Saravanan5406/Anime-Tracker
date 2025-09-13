@@ -55,11 +55,17 @@ export default function CommunityPage() {
         const storedLikes = localStorage.getItem(`thread-${thread.id}-likes`);
         const likes = storedLikes ? JSON.parse(storedLikes) : thread.likes;
         
-        return { ...thread, likes, replies };
+        const author = thread.author;
+        if (user && thread.author.uid === user.uid) {
+            author.name = user.displayName || 'Anonymous';
+            author.avatar = user.photoURL || undefined;
+        }
+
+        return { ...thread, likes, replies, author };
     }).sort((a, b) => b.lastActivity - a.lastActivity);
 
     setThreads(updatedThreads);
-  }, []);
+  }, [user]);
   
   const updateLocalStorage = (key: string, data: any) => {
     localStorage.setItem(key, JSON.stringify(data));
