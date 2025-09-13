@@ -696,7 +696,7 @@ export const mockShows: Show[] = [
     id: '17',
     title: 'My Hero Academia',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/17/300/450',
+    coverImage: 'https://m.media-amazon.com/images/S/pv-target-images/2d91f2d189f181e31a98bd6573977619ed1e0b8425905b8ba2df17ad6b4ccb07.jpg',
     status: 'Watching',
     rating: 8.3,
     genre: ['Action', 'Adventure', 'Superhero'],
@@ -1394,5 +1394,7 @@ export const mockShows: Show[] = [
 
 
 
+
+    
 
     

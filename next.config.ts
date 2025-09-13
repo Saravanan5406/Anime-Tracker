@@ -52,11 +52,19 @@ const nextConfig: NextConfig = {
         hostname: 'occ-0-8407-116.1.nflxso.net',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'm.media-amazon.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
 };
 
 export default nextConfig;
+
+    
 
     
