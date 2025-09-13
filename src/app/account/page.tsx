@@ -80,8 +80,6 @@ export default function AccountPage() {
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0] && user) {
-      // In a real app, you would upload the file to a storage service (like Firebase Storage)
-      // and get a download URL. For this demo, we'll use a placeholder image.
       const newPhotoURL = `https://picsum.photos/seed/${Date.now()}/200`;
 
       try {
