@@ -106,7 +106,9 @@ export function Header() {
       </div>
       <SidebarTrigger className="hidden md:flex" />
       <div className="flex w-full items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
-        <form onSubmit={handleSearch} className="relative ml-auto flex-1 md:grow-0">
+        <div className="relative ml-auto flex-1 md:grow-0"></div>
+        <ThemeToggle />
+        <form onSubmit={handleSearch} className="relative flex-1 md:grow-0">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
@@ -115,7 +117,6 @@ export function Header() {
               className="w-full rounded-lg bg-secondary pl-8 md:w-[200px] lg:w-[336px]"
             />
         </form>
-        <ThemeToggle />
         <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
           <PopoverTrigger asChild>
             <Button variant="ghost" size="icon" className="relative">
