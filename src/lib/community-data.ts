@@ -105,7 +105,7 @@ export const mockThreads: Thread[] = [
 ];
 
 export const mockClubs: Club[] = [
-    { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCoWv_H-nTGf3hFpTRv10VpTz3P_mD6E0g_GjCg6hKz2A3o4i5bYp2fM_Wd4G9T_k7R5l9p4Q_f_XvX_w_wX5l9Q_Y_zXw", memberCount: 12500, members: [users.gojo, users.itadori, users.nobara, users.scifi] },
-    { id: 2, name: "Attack on Titan Survey Corps", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDfYb_u1kH1f1p_m_cZ3_tX_s8Z_wX_w_w_wX_wX_w_w_wX_wX_w_wX_wX_wX_wX_wX_w_w_wX_wX_wX_wX_wX_w_w", memberCount: 23400, members: [users.eren, users.mikasa, users.levi, users.armin, users.cozy] },
-    { id: 3, name: "One Piece Straw Hat Crew", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDfYb_u1kH1f1p_m_cZ3_tX_s8Z_wX_w_w_wX_wX_w_wX_wX_w_w_wX_wX_wX_wX_wX_w_wX_wX_w_wX_wX_wX_w_w", memberCount: 45800, members: [users.luffy, users.zoro, users.nami, users.sanji] },
+    { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAFwwA7d-5jTMaQpM6S0kG24u1W2R3iZSKuD65-Ggq10WlqWw=s1500-c-no", memberCount: 12500, members: [users.gojo, users.itadori, users.nobara, users.scifi] },
+    { id: 2, name: "Attack on Titan Survey Corps", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB2eY1y-8kP_yO5M5M4-tG25s-p9-p8_sW2bM5Q3rXo1R4qWw=s1500-c-no", memberCount: 23400, members: [users.eren, users.mikasa, users.levi, users.armin, users.cozy] },
+    { id: 3, name: "One Piece Straw Hat Crew", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB3M8M2b8m3e2-y6w1y_k4z4g-z3sX-x-s_w6Q-y_w-r_w=s1500-c-no", memberCount: 45800, members: [users.luffy, users.zoro, users.nami, users.sanji] },
 ];
