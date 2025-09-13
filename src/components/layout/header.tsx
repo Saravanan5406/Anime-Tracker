@@ -16,6 +16,9 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Separator } from '@/components/ui/separator';
+import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 
 const initialNotifications = [
@@ -49,7 +52,15 @@ export function Header() {
   const router = useRouter();
   const [notifications, setNotifications] = useState(initialNotifications);
   const [popoverOpen, setPopoverOpen] = useState(false);
+  const [user, setUser] = useState<FirebaseUser | null>(null);
   
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
   useEffect(() => {
     const dismissedIdsString = localStorage.getItem(DISMISSED_NOTIFICATIONS_KEY);
     if (dismissedIdsString) {
@@ -160,7 +171,14 @@ export function Header() {
         </Popover>
         <Button variant="ghost" size="icon" asChild>
           <Link href="/account">
-            <User className="h-5 w-5" />
+            {user ? (
+               <Avatar className="h-8 w-8">
+                  <AvatarImage src={user.photoURL || undefined} alt={user.displayName || ""} />
+                  <AvatarFallback>{user.displayName?.charAt(0) || 'U'}</AvatarFallback>
+                </Avatar>
+            ) : (
+              <User className="h-5 w-5" />
+            )}
             <span className="sr-only">Profile</span>
           </Link>
         </Button>
