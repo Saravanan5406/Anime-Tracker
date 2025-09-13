@@ -588,7 +588,7 @@ export const mockShows: Show[] = [
     id: '15',
     title: 'One Piece',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/15/300/450',
+    coverImage: 'https://occ-0-8407-116.1.nflxso.net/dnm/api/v6/Z-WHgqd_TeJxSuha8aZ5WpyLcX8/AAAABfjFlp2knrovoWG6xA8-iLLO-4bb86YMqJWGhtNWKCdwcuTkYfrLxLi-Rd83YMp4KpzpBvv3_32kFtMclVF8rKCh2v9CZ9DVLc4S.jpg?r=4d8',
     status: 'Watching',
     rating: 8.9,
     genre: ['Action', 'Adventure', 'Fantasy'],
@@ -1393,3 +1393,6 @@ export const mockShows: Show[] = [
 
 
 
+
+
+    
