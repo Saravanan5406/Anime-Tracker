@@ -27,8 +27,6 @@ export default function AccountPage() {
   const [email, setEmail] = useState("");
 
   const [tempName, setTempName] = useState("");
-  const [tempEmail, setTempEmail] = useState("");
-  const [tempPassword, setTempPassword] = useState("");
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -40,7 +38,6 @@ export default function AccountPage() {
         setName(displayName);
         setTempName(displayName);
         setEmail(userEmail);
-        setTempEmail(userEmail);
 
       } else {
         router.push('/login');
@@ -61,25 +58,6 @@ export default function AccountPage() {
         await auth.currentUser?.reload();
         setUser(auth.currentUser);
         router.refresh();
-      }
-
-      if (tempEmail !== email) {
-        try {
-          await updateEmail(user, tempEmail);
-          setEmail(tempEmail);
-        } catch (error) {
-          console.error("Error updating email. Please re-authenticate.", error);
-          alert("To change your email, please sign out and sign back in, as it requires recent authentication.");
-        }
-      }
-
-      if (tempPassword) {
-         try {
-           alert("Password updates are not fully supported in this demo. This requires re-authentication.");
-         } catch(error) {
-            console.error("Error updating password.", error);
-            alert("To change your password, please sign out and sign back in, as it requires recent authentication.");
-         }
       }
 
     } catch (error) {
@@ -186,27 +164,7 @@ export default function AccountPage() {
                      />
                   </div>
                 </div>
-                <div>
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    className="mt-1"
-                    value={tempEmail}
-                     onChange={(e) => setTempEmail(e.target.value)}
-                  />
-                </div>
-                 <div>
-                  <Label htmlFor="password">New Password</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    className="mt-1"
-                    placeholder="Enter a new password"
-                    value={tempPassword}
-                    onChange={(e) => setTempPassword(e.target.value)}
-                  />
-                </div>
+                
                 <div className="flex gap-2">
                   <Button type="submit">
                     Update Profile
