@@ -1,4 +1,7 @@
 
+'use client';
+
+import { useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -6,7 +9,44 @@ import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Cloud, FileText, Film, LayoutDashboard, LogOut, Menu, Search, Settings, Users } from "lucide-react"
 
+const initialActivities = [
+    {
+        user: { name: 'User A', avatarFallback: 'A' },
+        action: "Updated content 'The Midnight Sun'",
+        timestamp: '2024-01-15 10:30 AM',
+    },
+    {
+        user: { name: 'User B', avatarFallback: 'B' },
+        action: "Added new user 'User C'",
+        timestamp: '2024-01-15 09:45 AM',
+    },
+    {
+        user: { name: 'User D', avatarFallback: 'D' },
+        action: 'Modified settings',
+        timestamp: '2024-01-15 08:20 AM',
+    },
+    {
+        user: { name: 'User E', avatarFallback: 'E' },
+        action: 'Viewed user logs',
+        timestamp: '2024-01-15 07:15 AM',
+    },
+    {
+        user: { name: 'User F', avatarFallback: 'F' },
+        action: "Uploaded content 'The Crimson Moon'",
+        timestamp: '2024-01-15 06:00 AM',
+    },
+];
+
+
 export default function AdminDashboardPage() {
+    const [searchQuery, setSearchQuery] = useState('');
+    const [activities] = useState(initialActivities);
+    
+    const filteredActivities = activities.filter(activity =>
+        activity.user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        activity.action.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-gray-100 text-gray-800 dark:bg-[#1f2937] dark:text-gray-200">
       <div className="flex flex-1">
@@ -56,6 +96,8 @@ export default function AdminDashboardPage() {
                   className="w-full rounded-md border-gray-300 bg-white py-2 pl-10 pr-4 text-gray-900 transition-colors duration-200 focus:border-blue-600 focus:ring-blue-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
                   placeholder="Search..."
                   type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                 />
                 <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
               </div>
@@ -111,66 +153,28 @@ export default function AdminDashboardPage() {
                         </TableRow>
                         </TableHeader>
                         <TableBody className="divide-y divide-gray-200 dark:divide-gray-700">
-                        <TableRow>
-                            <TableCell className="px-6 py-4 whitespace-nowrap">
-                            <div className="flex items-center gap-3">
-                                <Avatar>
-                                <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">A</AvatarFallback>
-                                </Avatar>
-                                <span className="font-medium text-gray-900 dark:text-white">User A</span>
-                            </div>
-                            </TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Updated content 'The Midnight Sun'</TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">2024-01-15 10:30 AM</TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell className="px-6 py-4 whitespace-nowrap">
-                            <div className="flex items-center gap-3">
-                               <Avatar>
-                                <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">B</AvatarFallback>
-                                </Avatar>
-                                <span className="font-medium text-gray-900 dark:text-white">User B</span>
-                            </div>
-                            </TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Added new user 'User C'</TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">2024-01-15 09:45 AM</TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell className="px-6 py-4 whitespace-nowrap">
-                            <div className="flex items-center gap-3">
-                                <Avatar>
-                                <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">D</AvatarFallback>
-                                </Avatar>
-                                <span className="font-medium text-gray-900 dark:text-white">User D</span>
-                            </div>
-                            </TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Modified settings</TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">2024-01-15 08:20 AM</TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell className="px-6 py-4 whitespace-nowrap">
-                            <div className="flex items-center gap-3">
-                                <Avatar>
-                                <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">E</AvatarFallback>
-                                </Avatar>
-                                <span className="font-medium text-gray-900 dark:text-white">User E</span>
-                            </div>
-                            </TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Viewed user logs</TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">2024-01-15 07:15 AM</TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell className="px-6 py-4 whitespace-nowrap">
-                            <div className="flex items-center gap-3">
-                                <Avatar>
-                                <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">F</AvatarFallback>
-                                </Avatar>
-                                <span className="font-medium text-gray-900 dark:text-white">User F</span>
-                            </div>
-                            </TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Uploaded content 'The Crimson Moon'</TableCell>
-                            <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">2024-01-15 06:00 AM</TableCell>
-                        </TableRow>
+                        {filteredActivities.length > 0 ? (
+                                filteredActivities.map((activity, index) => (
+                                    <TableRow key={index}>
+                                        <TableCell className="px-6 py-4 whitespace-nowrap">
+                                        <div className="flex items-center gap-3">
+                                            <Avatar>
+                                            <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">{activity.user.avatarFallback}</AvatarFallback>
+                                            </Avatar>
+                                            <span className="font-medium text-gray-900 dark:text-white">{activity.user.name}</span>
+                                        </div>
+                                        </TableCell>
+                                        <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">{activity.action}</TableCell>
+                                        <TableCell className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">{activity.timestamp}</TableCell>
+                                    </TableRow>
+                                ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell colSpan={3} className="px-6 py-10 text-center text-gray-500 dark:text-gray-400">
+                                        No activity found for "{searchQuery}".
+                                    </TableCell>
+                                </TableRow>
+                            )}
                         </TableBody>
                     </Table>
                 </div>
