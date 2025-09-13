@@ -12,11 +12,8 @@ export default function LandingPage() {
       ></div>
       <div className="absolute inset-0 bg-black/60"></div>
 
-      <header className="relative z-10 p-4 flex justify-between items-center">
+      <header className="relative z-10 p-4 flex justify-start items-center">
         <Logo />
-        <Button asChild variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-black">
-          <Link href="/login">Sign In</Link>
-        </Button>
       </header>
 
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center p-4 text-center">
