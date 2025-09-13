@@ -14,10 +14,14 @@ import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
+import { formatDistanceToNow } from 'date-fns';
 
 const USER_THREADS_KEY = 'user-created-threads';
 const LIKED_THREADS_KEY = 'user-liked-threads';
 
+function formatRelativeTime(timestamp: number) {
+    return formatDistanceToNow(new Date(timestamp), { addSuffix: true });
+}
 
 export default function ThreadDetailPage() {
   const params = useParams();
@@ -99,7 +103,7 @@ export default function ThreadDetailPage() {
         avatar: user.photoURL || undefined
       },
       content: newReply,
-      timestamp: 'Just now',
+      timestamp: Date.now(),
     };
 
     const updatedReplies = [...replies, newReplyObject];
@@ -152,7 +156,7 @@ export default function ThreadDetailPage() {
               <MessageSquare className="h-4 w-4" />
               <span>{replies.length} Replies</span>
             </div>
-             <span className="ml-auto">{thread.lastActivity}</span>
+             <span className="ml-auto">{formatRelativeTime(thread.lastActivity)}</span>
           </div>
         </CardContent>
       </Card>
@@ -171,7 +175,7 @@ export default function ThreadDetailPage() {
               <div className="flex-grow">
                  <div className="flex items-baseline justify-between">
                     <p className="font-semibold text-foreground">{reply.author.name}</p>
-                    <p className="text-xs text-muted-foreground">{reply.timestamp}</p>
+                    <p className="text-xs text-muted-foreground">{formatRelativeTime(reply.timestamp)}</p>
                  </div>
                  <p className="text-sm text-foreground/90 mt-1">{reply.content}</p>
               </div>

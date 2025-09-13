@@ -9,8 +9,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { MessageSquare, Pencil, ThumbsUp } from "lucide-react";
 import { mockThreads, type Thread } from '@/lib/community-data';
+import { formatDistanceToNow } from 'date-fns';
 
 const USER_THREADS_KEY = 'user-created-threads';
+
+function formatRelativeTime(timestamp: number) {
+    return formatDistanceToNow(new Date(timestamp), { addSuffix: true });
+}
 
 export default function CommunityPage() {
   const [threads, setThreads] = useState<Thread[]>([]);
@@ -18,9 +23,20 @@ export default function CommunityPage() {
   useEffect(() => {
     const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
     const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
-    // Combine mock threads and user-created threads, with user-created ones on top
+    
+    // Combine mock threads and user-created threads
     const allThreads = [...storedThreads, ...mockThreads];
-    setThreads(allThreads);
+
+    // Update like counts from localStorage
+    const updatedThreads = allThreads.map(thread => {
+        const storedLikes = localStorage.getItem(`thread-${thread.id}-likes`);
+        if (storedLikes) {
+            return { ...thread, likes: JSON.parse(storedLikes) };
+        }
+        return thread;
+    }).sort((a, b) => b.lastActivity - a.lastActivity); // Sort by most recent activity
+
+    setThreads(updatedThreads);
   }, []);
 
   return (
@@ -72,7 +88,7 @@ export default function CommunityPage() {
                           <span>{thread.likes}</span>
                       </div>
                       <div className="w-24 text-right">
-                          <span>{thread.lastActivity}</span>
+                          <span>{formatRelativeTime(thread.lastActivity)}</span>
                       </div>
                     </div>
                   </div>

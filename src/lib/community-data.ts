@@ -8,7 +8,7 @@ export type Reply = {
   id: number;
   author: User;
   content: string;
-  timestamp: string;
+  timestamp: number; // Changed from string to number
 };
 
 export type Thread = {
@@ -19,7 +19,7 @@ export type Thread = {
   content: string;
   replies: Reply[];
   likes: number;
-  lastActivity: string;
+  lastActivity: number; // Changed from string to number
 };
 
 const users = {
@@ -32,6 +32,7 @@ const users = {
   levi: { name: "CaptainLevi", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026026f" },
 };
 
+// Timestamps are now numbers (milliseconds since epoch)
 export const mockThreads: Thread[] = [
   {
     id: 1,
@@ -40,10 +41,10 @@ export const mockThreads: Thread[] = [
     category: "Attack on Titan",
     content: "With the manga finished, I'm curious how the anime will adapt the final arc. What are everyone's hopes and predictions? No manga spoilers beyond what the anime has already shown, please!",
     likes: 120,
-    lastActivity: "2 hours ago",
+    lastActivity: Date.now() - 2 * 60 * 60 * 1000, // 2 hours ago
     replies: [
-      { id: 1, author: users.mikasa, content: "I just hope my favorite characters get a peaceful ending, but I know that's asking for too much in this series.", timestamp: "1 hour ago" },
-      { id: 2, author: users.levi, content: "It's all about the mission. Personal feelings don't matter. The ending will be what it needs to be.", timestamp: "30 minutes ago" },
+      { id: 1, author: users.mikasa, content: "I just hope my favorite characters get a peaceful ending, but I know that's asking for too much in this series.", timestamp: Date.now() - 1 * 60 * 60 * 1000 },
+      { id: 2, author: users.levi, content: "It's all about the mission. Personal feelings don't matter. The ending will be what it needs to be.", timestamp: Date.now() - 30 * 60 * 1000 },
     ],
   },
   {
@@ -53,7 +54,7 @@ export const mockThreads: Thread[] = [
     category: "Jujutsu Kaisen",
     content: "Let's be real, Satoru Gojo is the GOAT. His powers are insane, his personality is top-tier, and he's just effortlessly cool. Anyone disagree? (You're wrong, but I'll hear you out).",
     likes: 350,
-    lastActivity: "5 hours ago",
+    lastActivity: Date.now() - 5 * 60 * 60 * 1000, // 5 hours ago
     replies: [],
   },
   {
@@ -63,7 +64,7 @@ export const mockThreads: Thread[] = [
     category: "One Piece",
     content: "Wano has been incredible! The animation, the fights, the story... it's peak One Piece for me. What do you all think? How does it stack up against Enies Lobby or Marineford?",
     likes: 540,
-    lastActivity: "1 day ago",
+    lastActivity: Date.now() - 1 * 24 * 60 * 60 * 1000, // 1 day ago
     replies: [],
   },
   {
@@ -73,7 +74,7 @@ export const mockThreads: Thread[] = [
     category: "General Discussion",
     content: "I need some recommendations for a cozy, relaxing slice-of-life anime. Something like 'Natsume's Book of Friends' or 'Flying Witch'. What are your go-to comfort shows?",
     likes: 210,
-    lastActivity: "3 days ago",
+    lastActivity: Date.now() - 3 * 24 * 60 * 60 * 1000, // 3 days ago
     replies: [],
   },
   {
@@ -83,7 +84,7 @@ export const mockThreads: Thread[] = [
     category: "Cyber-Odyssey",
     content: "In episode 6 of Cyber-Odyssey, the protagonist mentions something that seems to contradict the events of episode 2. Is this a plot hole, or do you think it's a clever hint at something bigger? Let's discuss.",
     likes: 75,
-    lastActivity: "4 days ago",
+    lastActivity: Date.now() - 4 * 24 * 60 * 60 * 1000, // 4 days ago
     replies: [],
   },
 ];

@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Thread } from '@/lib/community-data';
 import { auth } from '@/lib/firebase';
-import type { User } from 'firebase/auth';
+import type { User as FirebaseUser } from 'firebase/auth';
 
 const USER_THREADS_KEY = 'user-created-threads';
 
@@ -20,7 +20,7 @@ export default function NewDiscussionPage() {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('General Discussion');
   const [content, setContent] = useState('');
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<FirebaseUser | null>(null);
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(currentUser => {
@@ -55,7 +55,7 @@ export default function NewDiscussionPage() {
       },
       replies: [],
       likes: 0,
-      lastActivity: 'Just now',
+      lastActivity: Date.now(),
     };
 
     const updatedThreads = [newThread, ...storedThreads];
