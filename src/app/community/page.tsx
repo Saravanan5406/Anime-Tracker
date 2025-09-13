@@ -12,7 +12,7 @@ import { mockThreads, type Thread, mockClubs, type Club } from '@/lib/community-
 import { formatDistanceToNow } from 'date-fns';
 import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
-import { cn } from '@/lib/utils';
+import { cn, getInitials } from '@/lib/utils';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { ClubMembersDialog } from '@/components/club-members-dialog';
@@ -218,7 +218,7 @@ export default function CommunityPage() {
                 <div className="flex items-center p-4">
                     <Avatar className="h-10 w-10 border mr-4">
                       <AvatarImage src={thread.author.avatar} alt={thread.author.name} />
-                      <AvatarFallback>{thread.author.name.charAt(0)}</AvatarFallback>
+                      <AvatarFallback>{getInitials(thread.author.name)}</AvatarFallback>
                     </Avatar>
                     <div className="flex-grow">
                      <Link href={`/community/${thread.id}`} className="block hover:bg-muted/50 transition-colors -m-4 p-4 rounded-md">

@@ -19,6 +19,7 @@ import { Separator } from '@/components/ui/separator';
 import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { getInitials } from '@/lib/utils';
 
 
 const initialNotifications = [
@@ -174,7 +175,7 @@ export function Header() {
             {user ? (
                <Avatar className="h-8 w-8">
                   <AvatarImage src={user.photoURL || undefined} alt={user.displayName || ""} />
-                  <AvatarFallback>{user.displayName?.charAt(0) || 'U'}</AvatarFallback>
+                  <AvatarFallback>{getInitials(user.displayName || 'U')}</AvatarFallback>
                 </Avatar>
             ) : (
               <User className="h-5 w-5" />

@@ -14,6 +14,7 @@ import Link from "next/link";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, signOut, updateProfile, updateEmail } from "firebase/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getInitials } from "@/lib/utils";
 
 export default function AccountPage() {
   const { theme, toggleTheme } = useTheme();
@@ -135,7 +136,7 @@ export default function AccountPage() {
                    <div className="relative group">
                     <Avatar className="h-20 w-20 cursor-pointer">
                       <AvatarImage src={user?.photoURL || undefined} alt={name} />
-                      <AvatarFallback>{name.charAt(0)}</AvatarFallback>
+                      <AvatarFallback>{getInitials(name)}</AvatarFallback>
                     </Avatar>
                     <div 
                       className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity"

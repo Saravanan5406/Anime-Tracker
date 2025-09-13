@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Cloud, Film, Users } from "lucide-react"
+import { getInitials } from "@/lib/utils";
 
 const initialActivities = [
     {
@@ -96,7 +97,7 @@ export default function AdminDashboardPage() {
                             <TableCell className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center gap-3">
                                 <Avatar>
-                                <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">{activity.user.avatarFallback}</AvatarFallback>
+                                <AvatarFallback className="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">{getInitials(activity.user.name)}</AvatarFallback>
                                 </Avatar>
                                 <span className="font-medium text-gray-900 dark:text-white">{activity.user.name}</span>
                             </div>

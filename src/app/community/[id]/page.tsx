@@ -11,7 +11,7 @@ import { MessageSquare, ThumbsUp, ArrowLeft, Trash2 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { cn } from '@/lib/utils';
+import { cn, getInitials } from '@/lib/utils';
 import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
 import { formatDistanceToNow } from 'date-fns';
@@ -162,7 +162,7 @@ export default function ThreadDetailPage() {
         <CardHeader className="flex flex-row items-start gap-4 space-y-0">
           <Avatar className="h-12 w-12 border">
             <AvatarImage src={thread.author.avatar} alt={thread.author.name} />
-            <AvatarFallback>{thread.author.name.charAt(0)}</AvatarFallback>
+            <AvatarFallback>{getInitials(thread.author.name)}</AvatarFallback>
           </Avatar>
           <div className="flex-grow">
             <div className="flex justify-between items-start">
@@ -205,7 +205,7 @@ export default function ThreadDetailPage() {
             <CardHeader className="flex flex-row items-start gap-4 space-y-0 pb-3">
                <Avatar className="h-10 w-10 border">
                 <AvatarImage src={reply.author.avatar} alt={reply.author.name} />
-                <AvatarFallback>{reply.author.name.charAt(0)}</AvatarFallback>
+                <AvatarFallback>{getInitials(reply.author.name)}</AvatarFallback>
               </Avatar>
               <div className="flex-grow">
                  <div className="flex items-baseline justify-between">

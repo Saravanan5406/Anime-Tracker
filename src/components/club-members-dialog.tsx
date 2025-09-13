@@ -12,6 +12,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import type { Club } from '@/lib/community-data';
+import { getInitials } from '@/lib/utils';
 
 interface ClubMembersDialogProps {
   club: Club;
@@ -49,7 +50,7 @@ export function ClubMembersDialog({ club, isOpen, onOpenChange }: ClubMembersDia
             <div key={member.uid} className="flex items-center gap-4">
               <Avatar>
                 <AvatarImage src={member.avatar} alt={member.name} />
-                <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
+                <AvatarFallback>{getInitials(member.name)}</AvatarFallback>
               </Avatar>
               <span className="font-medium">{member.name}</span>
             </div>
