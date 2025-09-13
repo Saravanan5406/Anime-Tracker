@@ -28,31 +28,39 @@ export default function ShowDetailPage() {
   useEffect(() => {
     // On component mount, check if there's a watchlist in localStorage
     const storedShowsString = localStorage.getItem(WATCHLIST_KEY);
-    let showsFromStorage: Show[] = [];
-    if (storedShowsString) {
-      showsFromStorage = JSON.parse(storedShowsString);
+    let storedShows: Show[] = storedShowsString ? JSON.parse(storedShowsString) : [];
+
+    // Create a map of the latest shows from mockData for easy lookup
+    const mockShowsMap = new Map(mockShows.map(s => [s.id, s]));
+
+    // If there's stored data, merge it with the latest mock data
+    if (storedShows.length > 0) {
+        // Update stored shows with the latest info from mockShows (like new images)
+        storedShows = storedShows.map(storedShow => {
+            const latestShowData = mockShowsMap.get(storedShow.id);
+            if (latestShowData) {
+                // Preserve user-specific data like 'status' and 'seasons' progress
+                return { ...latestShowData, status: storedShow.status, seasons: storedShow.seasons };
+            }
+            return storedShow;
+        });
+
+        // Add any new shows from mockShows that are not in storage
+        mockShows.forEach(mockShow => {
+            if (!storedShows.some(s => s.id === mockShow.id)) {
+                storedShows.push(mockShow);
+            }
+        });
+    } else {
+        // If no storage, use mockShows directly
+        storedShows = mockShows;
     }
 
-    // Create a combined list, giving priority to shows from storage
-    const combinedShows = [...mockShows];
-    const storageShowIds = new Set(showsFromStorage.map(s => s.id));
-
-    showsFromStorage.forEach(storedShow => {
-      const index = combinedShows.findIndex(ms => ms.id === storedShow.id);
-      if (index !== -1) {
-        combinedShows[index] = storedShow;
-      }
-    });
-
-    // Find shows in mockShows that aren't in storage and add them.
-    mockShows.forEach(mockShow => {
-      if (!storageShowIds.has(mockShow.id)) {
-        showsFromStorage.push(mockShow);
-      }
-    });
+    // Save the potentially updated list back to storage
+    localStorage.setItem(WATCHLIST_KEY, JSON.stringify(storedShows));
     
-    setAllShows(showsFromStorage);
-    const foundShow = showsFromStorage.find((s: Show) => s.id === id);
+    setAllShows(storedShows);
+    const foundShow = storedShows.find((s: Show) => s.id === id);
     setShow(foundShow);
   }, [id]);
   
