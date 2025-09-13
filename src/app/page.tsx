@@ -25,7 +25,7 @@ export default function LandingPage() {
             Your Ultimate Anime & TV Series Hub
           </h1>
           <p className="max-w-2xl text-lg text-gray-200 md:text-xl">
-            Track your favorite shows, discover new ones, and join a community of enthusiasts.
+            Track your favorite shows, discover new ones, and engage in discussions with other fans through our new community features.
           </p>
           <Button asChild size="lg" className="mt-8 bg-blue-600 hover:bg-blue-700 text-white transition-transform duration-300 hover:scale-105 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg">
             <Link href="/home">
@@ -41,4 +41,3 @@ export default function LandingPage() {
     </div>
   );
 }
-    
