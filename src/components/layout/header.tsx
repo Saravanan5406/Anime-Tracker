@@ -10,6 +10,13 @@ import { Logo } from '@/components/logo';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { Separator } from '@/components/ui/separator';
+
 
 export function Header() {
   const router = useRouter();
@@ -40,10 +47,60 @@ export function Header() {
             />
         </form>
         <ThemeToggle />
-        <Button variant="ghost" size="icon">
-          <Bell className="h-5 w-5" />
-          <span className="sr-only">Notifications</span>
-        </Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Bell className="h-5 w-5" />
+              <span className="sr-only">Notifications</span>
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-80">
+            <div className="grid gap-4">
+              <div className="space-y-2">
+                <h4 className="font-medium leading-none">Notifications</h4>
+                <p className="text-sm text-muted-foreground">
+                  You have 3 unread messages.
+                </p>
+              </div>
+              <Separator />
+              <div className="grid gap-2">
+                <div className="grid grid-cols-[25px_1fr] items-start pb-4 last:mb-0 last:pb-0">
+                  <span className="flex h-2 w-2 translate-y-1 rounded-full bg-sky-500" />
+                  <div className="grid gap-1">
+                    <p className="text-sm font-medium">
+                      New Episode: Spy x Family
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      Season 1, Episode 6 "The Friendship Scheme" is now available.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-[25px_1fr] items-start pb-4 last:mb-0 last:pb-0">
+                  <span className="flex h-2 w-2 translate-y-1 rounded-full bg-sky-500" />
+                  <div className="grid gap-1">
+                    <p className="text-sm font-medium">
+                      AI Recommendation
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      Based on your watchlist, you might like "Mob Psycho 100".
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-[25px_1fr] items-start pb-4 last:mb-0 last:pb-0">
+                   <span className="flex h-2 w-2 translate-y-1 rounded-full bg-sky-500" />
+                  <div className="grid gap-1">
+                    <p className="text-sm font-medium">
+                       New Show Added
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                       "Haikyuu!!" has been added to the library.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </PopoverContent>
+        </Popover>
         <Button variant="ghost" size="icon" asChild>
           <Link href="/account">
             <User className="h-5 w-5" />
