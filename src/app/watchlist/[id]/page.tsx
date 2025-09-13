@@ -33,34 +33,49 @@ export default function ShowDetailPage() {
     // Create a map of the latest shows from mockData for easy lookup
     const mockShowsMap = new Map(mockShows.map(s => [s.id, s]));
 
+    let showsToStore: Show[];
+
     // If there's stored data, merge it with the latest mock data
     if (storedShows.length > 0) {
-        // Update stored shows with the latest info from mockShows (like new images)
-        storedShows = storedShows.map(storedShow => {
+        // Update stored shows with the latest info from mockShows (like new images, synopsis, etc.)
+        // while preserving user-specific data like 'status' and episode 'watched' state.
+        const mergedShows = storedShows.map(storedShow => {
             const latestShowData = mockShowsMap.get(storedShow.id);
             if (latestShowData) {
-                // Preserve user-specific data like 'status' and 'seasons' progress
-                return { ...latestShowData, status: storedShow.status, seasons: storedShow.seasons };
+                // Merge seasons and episodes to preserve 'watched' status
+                const mergedSeasons = latestShowData.seasons.map(latestSeason => {
+                    const storedSeason = storedShow.seasons.find(ss => ss.seasonNumber === latestSeason.seasonNumber);
+                    if (storedSeason) {
+                        const mergedEpisodes = latestSeason.episodes.map(latestEpisode => {
+                            const storedEpisode = storedSeason.episodes.find(se => se.episodeNumber === latestEpisode.episodeNumber);
+                            return { ...latestEpisode, watched: storedEpisode?.watched || false };
+                        });
+                        return { ...latestSeason, episodes: mergedEpisodes };
+                    }
+                    return latestSeason; // New season in mock data
+                });
+                return { ...latestShowData, status: storedShow.status, seasons: mergedSeasons };
             }
-            return storedShow;
+            return storedShow; // Should not happen if mockShows is comprehensive
         });
 
-        // Add any new shows from mockShows that are not in storage
+        // Add any brand new shows from mockShows that aren't in storage at all
         mockShows.forEach(mockShow => {
-            if (!storedShows.some(s => s.id === mockShow.id)) {
-                storedShows.push(mockShow);
+            if (!mergedShows.some(s => s.id === mockShow.id)) {
+                mergedShows.push(mockShow);
             }
         });
+        showsToStore = mergedShows;
     } else {
         // If no storage, use mockShows directly
-        storedShows = mockShows;
+        showsToStore = mockShows;
     }
 
     // Save the potentially updated list back to storage
-    localStorage.setItem(WATCHLIST_KEY, JSON.stringify(storedShows));
+    localStorage.setItem(WATCHLIST_KEY, JSON.stringify(showsToStore));
     
-    setAllShows(storedShows);
-    const foundShow = storedShows.find((s: Show) => s.id === id);
+    setAllShows(showsToStore);
+    const foundShow = showsToStore.find((s: Show) => s.id === id);
     setShow(foundShow);
   }, [id]);
   
