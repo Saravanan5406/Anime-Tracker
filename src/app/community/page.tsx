@@ -18,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const USER_THREADS_KEY = 'user-created-threads';
 const LIKED_THREADS_KEY = 'user-liked-threads';
+const JOINED_CLUBS_KEY = 'user-joined-clubs';
 
 function formatRelativeTime(timestamp: number) {
     if (isNaN(timestamp)) {
@@ -31,6 +32,7 @@ export default function CommunityPage() {
   const [clubs, setClubs] = useState<Club[]>(mockClubs);
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [likedThreads, setLikedThreads] = useState<number[]>([]);
+  const [joinedClubs, setJoinedClubs] = useState<number[]>([]);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -50,6 +52,13 @@ export default function CommunityPage() {
     const likedThreadsString = localStorage.getItem(LIKED_THREADS_KEY);
     const userLikedThreads = likedThreadsString ? JSON.parse(likedThreadsString) as number[] : [];
     setLikedThreads(userLikedThreads);
+    
+    // Load joined clubs
+    const joinedClubsString = localStorage.getItem(JOINED_CLUBS_KEY);
+    if (joinedClubsString) {
+        setJoinedClubs(JSON.parse(joinedClubsString));
+    }
+
 
     // Update like counts from localStorage for each thread
     const updatedThreads = allThreads.map(thread => {
@@ -121,7 +130,20 @@ export default function CommunityPage() {
     updateLocalStorage(LIKED_THREADS_KEY, newLikedThreads);
   };
   
-   const handleJoinClub = (clubName: string) => {
+   const handleJoinClub = (clubId: number, clubName: string) => {
+    if (joinedClubs.includes(clubId)) {
+        toast({
+            title: "Already a Member",
+            description: `You are already a member of the ${clubName}.`,
+            variant: 'default',
+        });
+        return;
+    }
+
+    const newJoinedClubs = [...joinedClubs, clubId];
+    setJoinedClubs(newJoinedClubs);
+    updateLocalStorage(JOINED_CLUBS_KEY, newJoinedClubs);
+
     toast({
       title: "Successfully Joined!",
       description: `You are now a member of the ${clubName}.`,
@@ -166,7 +188,9 @@ export default function CommunityPage() {
                         </div>
                     </CardContent>
                     <CardFooter className="p-4">
-                         <Button className="w-full" onClick={() => handleJoinClub(club.name)}>Join Club</Button>
+                         <Button className="w-full" onClick={() => handleJoinClub(club.id, club.name)} disabled={joinedClubs.includes(club.id)}>
+                            {joinedClubs.includes(club.id) ? 'Joined' : 'Join Club'}
+                        </Button>
                     </CardFooter>
                 </Card>
             ))}
