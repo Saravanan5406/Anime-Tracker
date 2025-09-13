@@ -22,7 +22,7 @@ export const mockShows: Show[] = [
       {
         seasonNumber: 2,
         episodes: [
-          ...Array.from({ length: 12 }, (_, i) => ({ episodeNumber: i + 13, title: `Episode ${i + 13}`, watched: false })),
+          ...Array.from({ length: 12 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: false })),
         ],
       },
     ],
@@ -460,24 +460,88 @@ export const mockShows: Show[] = [
     seasons: [
       {
         seasonNumber: 1,
-        episodes: [
-          { episodeNumber: 1, title: "Homecoming", watched: false },
-          { episodeNumber: 2, title: "The Akatsuki Makes Its Move", watched: false },
-          { episodeNumber: 3, title: "The Results of Training", watched: false },
-          { episodeNumber: 4, title: "The Jinchuriki of the Sand", watched: false },
-          { episodeNumber: 5, title: "The Kazekage Stands Tall", watched: false },
-        ]
+        episodes: Array.from({ length: 32 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: false })),
       },
       {
         seasonNumber: 2,
-        episodes: [
-          { episodeNumber: 1, title: "Mission Cleared", watched: false },
-          { episodeNumber: 2, title: "Run, Kankuro", watched: false },
-          { episodeNumber: 3, title: "Team Kakashi, Deployed", watched: false },
-          { episodeNumber: 4, title: "The Jinchuriki\'s Tears", watched: false },
-          { episodeNumber: 5, title: "Sealing Jutsu: Nine Phantom Dragons", watched: false },
-        ]
-      }
+        episodes: Array.from({ length: 21 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 33}`, watched: false })),
+      },
+      {
+        seasonNumber: 3,
+        episodes: Array.from({ length: 32 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 54}`, watched: false })),
+      },
+      {
+        seasonNumber: 4,
+        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 89}`, watched: false })),
+      },
+      {
+        seasonNumber: 5,
+        episodes: Array.from({ length: 26 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 113}`, watched: false })),
+      },
+      {
+        seasonNumber: 6,
+        episodes: Array.from({ length: 34 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 144}`, watched: false })),
+      },
+      {
+        seasonNumber: 7,
+        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 176}`, watched: false })),
+      },
+      {
+        seasonNumber: 8,
+        episodes: Array.from({ length: 22 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 200}`, watched: false })),
+      },
+      {
+        seasonNumber: 9,
+        episodes: Array.from({ length: 21 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 222}`, watched: false })),
+      },
+      {
+        seasonNumber: 10,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 243}`, watched: false })),
+      },
+      {
+        seasonNumber: 11,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 276}`, watched: false })),
+      },
+      {
+        seasonNumber: 12,
+        episodes: Array.from({ length: 30 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 296}`, watched: false })),
+      },
+      {
+        seasonNumber: 13,
+        episodes: Array.from({ length: 23 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 321}`, watched: false })),
+      },
+      {
+        seasonNumber: 14,
+        episodes: Array.from({ length: 28 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 349}`, watched: false })),
+      },
+      {
+        seasonNumber: 15,
+        episodes: Array.from({ length: 22 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 373}`, watched: false })),
+      },
+      {
+        seasonNumber: 16,
+        episodes: Array.from({ length: 20 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 394}`, watched: false })),
+      },
+      {
+        seasonNumber: 17,
+        episodes: Array.from({ length: 11 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 414}`, watched: false })),
+      },
+      {
+        seasonNumber: 18,
+        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 427}`, watched: false })),
+      },
+      {
+        seasonNumber: 19,
+        episodes: Array.from({ length: 20 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 451}`, watched: false })),
+      },
+      {
+        seasonNumber: 20,
+        episodes: Array.from({ length: 23 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 471}`, watched: false })),
+      },
+      {
+        seasonNumber: 21,
+        episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 494}`, watched: false })),
+      },
     ]
   },
   {
@@ -512,63 +576,79 @@ export const mockShows: Show[] = [
     seasons: [
       {
         seasonNumber: 1,
-        episodes: [
-          { episodeNumber: 1, title: "I'm Luffy! The Man Who's Gonna Be King of the Pirates!", watched: true },
-          { episodeNumber: 2, title: "Enter the Great Swordsman! Pirate Hunter Roronoa Zoro!", watched: true },
-          { episodeNumber: 3, title: "Morgan versus Luffy! Who's this Mysterious Pretty Girl?", watched: true },
-          { episodeNumber: 4, title: "Luffy's Past! The Red-Haired Shanks Appears!", watched: false },
-          { episodeNumber: 5, title: "A Terrifying Mysterious Power! Captain Buggy, the Clown Pirate!", watched: false },
-          { episodeNumber: 6, title: "A Desperate Situation! Beast Tamer Mohji vs. Luffy!", watched: false },
-          { episodeNumber: 7, title: "Grand Duel! Zoro the Swordsman vs. Cabaji the Acrobat!", watched: false },
-          { episodeNumber: 8, title: "Who is the Victor? Devil Fruit Power Showdown!", watched: false },
-          { episodeNumber: 9, title: "The Honorable Liar? Captain Usopp!", watched: false },
-          { episodeNumber: 10, title: "The Weirdest Guy Ever! Jango the Hypnotist!", watched: false }
-        ]
+        episodes: Array.from({ length: 61 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 1}`, watched: i < 3 })),
       },
       {
         seasonNumber: 2,
-        episodes: [
-          { episodeNumber: 11, title: "Reveal the Conspiracy! The Pirate Butler, Captain Kuro!", watched: false },
-          { episodeNumber: 12, title: "Clash! The Black Cat Pirate-Gang, Battle on the Slope!", watched: false },
-          { episodeNumber: 13, title: "The Terrifying Duo! Meowban Brothers vs. Zoro!", watched: false },
-          { episodeNumber: 14, title: "Luffy's Revival! Kaya's Desperate Resistance!", watched: false },
-          { episodeNumber: 15, title: "Defeat Kuro! Usopp's Tear-Filled Determination!", watched: false },
-          { episodeNumber: 16, title: "Protect Kaya! The Usopp Pirates' Great Efforts!", watched: false },
-          { episodeNumber: 17, title: "Completely Infuriated! Kuro's Big Plan!", watched: false },
-          { episodeNumber: 18, title: "You Are a Weird Creature! Gaimon and His Bizarre Friends!", watched: false },
-          { episodeNumber: 19, title: "The Three-Sword Style's Past! Zoro's and Kuina's Vow!", watched: false },
-          { episodeNumber: 20, title: "The Famous Cook! Sanji of the Floating Restaurant!", watched: false }
-        ]
+        episodes: Array.from({ length: 16 }, (_, i) => ({ episodeNumber: i + 62, title: `Episode ${i + 62}`, watched: false })),
       },
       {
         seasonNumber: 3,
-        episodes: [
-          { episodeNumber: 21, title: "An Unwelcome Guest! Sanji's Food and Ghin's Debt!", watched: false },
-          { episodeNumber: 22, title: "The Strongest Pirate Fleet! Commodore Don Krieg!", watched: false },
-          { episodeNumber: 23, title: "Protect the Baratie! The Great Pirate, Red Foot Zeff!", watched: false },
-          { episodeNumber: 24, title: "Mihawk 'Hawk-Eyes'! Zoro the Swordsman Falls into the Sea!", watched: false },
-          { episodeNumber: 25, title: "The Deadly Foot Technique Bursts Forth! Sanji vs. the Invincible Pearl!", watched: false },
-          { episodeNumber: 26, title: "Zeff and Sanji's Dream! The Illusory All Blue!", watched: false },
-          { episodeNumber: 27, title: "The Coldhearted Devil-Man. Ghin, the Pirate Fleet Battle Commander.", watched: false },
-          { episodeNumber: 28, title: "I Won't Die! Fierce Battle, Luffy vs. Krieg!", watched: false },
-          { episodeNumber: 29, title: "The Conclusion of the Deadly Battle! A Spear of Blind Determination!", watched: false },
-          { episodeNumber: 30, title: "Set Sail! The Seafaring Cook Sets Off with Luffy!", watched: false }
-        ]
+        episodes: Array.from({ length: 15 }, (_, i) => ({ episodeNumber: i + 78, title: `Episode ${i + 78}`, watched: false })),
       },
       {
         seasonNumber: 4,
-        episodes: [
-          { episodeNumber: 31, title: "The Most Wicked Man of the East Blue! Arlong of the Fish-Man Pirates!", watched: false },
-          { episodeNumber: 32, title: "The Witch of Cocoyasi Village! Arlong's Female Officer!", watched: false },
-          { episodeNumber: 33, title: "Usopp's Dead?! Luffy, Still Haven't Landed?", watched: false },
-          { episodeNumber: 34, title: "Reunited! Usopp Tells Nami's True Story!", watched: false },
-          { episodeNumber: 35, title: "The Hidden Past! Female Fighter Bellemere!", watched: false },
-          { episodeNumber: 36, title: "Survive! Bellemere the Mother and Nami's Bond!", watched: false },
-          { episodeNumber: 37, title: "Luffy Stands Up! The End of a Broken Promise!", watched: false },
-          { episodeNumber: 38, title: "Luffy in Big Trouble! Fish-Men vs. the Luffy Pirates!", watched: false },
-          { episodeNumber: 39, title: "Luffy Submerged! Zoro vs. Hatchan the Octopus!", watched: false },
-          { episodeNumber: 40, title: "Proud, Tall Warriors! Dramatic Battle of Sanji and Usopp!", watched: false }
-        ]
+        episodes: Array.from({ length: 38 }, (_, i) => ({ episodeNumber: i + 93, title: `Episode ${i + 93}`, watched: false })),
+      },
+      {
+        seasonNumber: 5,
+        episodes: Array.from({ length: 13 }, (_, i) => ({ episodeNumber: i + 131, title: `Episode ${i + 131}`, watched: false })),
+      },
+      {
+        seasonNumber: 6,
+        episodes: Array.from({ length: 52 }, (_, i) => ({ episodeNumber: i + 144, title: `Episode ${i + 144}`, watched: false })),
+      },
+      {
+        seasonNumber: 7,
+        episodes: Array.from({ length: 14 }, (_, i) => ({ episodeNumber: i + 196, title: `Episode ${i + 196}`, watched: false })),
+      },
+      {
+        seasonNumber: 8,
+        episodes: Array.from({ length: 33 }, (_, i) => ({ episodeNumber: i + 210, title: `Episode ${i + 210}`, watched: false })),
+      },
+      {
+        seasonNumber: 9,
+        episodes: Array.from({ length: 21 }, (_, i) => ({ episodeNumber: i + 229, title: `Episode ${i + 229}`, watched: false })),
+      },
+      {
+        seasonNumber: 10,
+        episodes: Array.from({ length: 119 }, (_, i) => ({ episodeNumber: i + 264, title: `Episode ${i + 264}`, watched: false })),
+      },
+      {
+        seasonNumber: 11,
+        episodes: Array.from({ length: 47 }, (_, i) => ({ episodeNumber: i + 337, title: `Episode ${i + 337}`, watched: false })),
+      },
+      {
+        seasonNumber: 12,
+        episodes: Array.from({ length: 26 }, (_, i) => ({ episodeNumber: i + 385, title: `Episode ${i + 385}`, watched: false })),
+      },
+      {
+        seasonNumber: 13,
+        episodes: Array.from({ length: 60 }, (_, i) => ({ episodeNumber: i + 422, title: `Episode ${i + 422}`, watched: false })),
+      },
+      {
+        seasonNumber: 14,
+        episodes: Array.from({ length: 67 }, (_, i) => ({ episodeNumber: i + 493, title: `Episode ${i + 493}`, watched: false })),
+      },
+      {
+        seasonNumber: 15,
+        episodes: Array.from({ length: 62 }, (_, i) => ({ episodeNumber: i + 579, title: `Episode ${i + 579}`, watched: false })),
+      },
+      {
+        seasonNumber: 16,
+        episodes: Array.from({ length: 118 }, (_, i) => ({ episodeNumber: i + 629, title: `Episode ${i + 629}`, watched: false })),
+      },
+      {
+        seasonNumber: 17,
+        episodes: Array.from({ length: 131 }, (_, i) => ({ episodeNumber: i + 751, title: `Episode ${i + 751}`, watched: false })),
+      },
+      {
+        seasonNumber: 18,
+        episodes: Array.from({ length: 109 }, (_, i) => ({ episodeNumber: i + 892, title: `Episode ${i + 892}`, watched: false })),
+      },
+      {
+        seasonNumber: 19,
+        episodes: Array.from({ length: 145 }, (_, i) => ({ episodeNumber: i + 1005, title: `Episode ${i + 1005}`, watched: false })),
       },
     ]
   },
@@ -610,6 +690,26 @@ export const mockShows: Show[] = [
         seasonNumber: 2,
         episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S2 Episode ${i + 1}`, watched: false })),
       },
+      {
+        seasonNumber: 3,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S3 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 4,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S4 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 5,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S5 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 6,
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S6 Episode ${i + 1}`, watched: false })),
+      },
+      {
+        seasonNumber: 7,
+        episodes: Array.from({ length: 21 }, (_, i) => ({ episodeNumber: i + 1, title: `S7 Episode ${i + 1}`, watched: false })),
+      }
     ],
   },
   {
