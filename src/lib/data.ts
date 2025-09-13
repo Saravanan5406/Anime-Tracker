@@ -401,7 +401,7 @@ export const mockShows: Show[] = [
     id: '12',
     title: 'Jujutsu Kaisen',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/12/300/450',
+    coverImage: 'https://occ-0-8407-114.1.nflxso.net/dnm/api/v6/Z-WHgqd_TeJxSuha8aZ5WpyLcX8/AAAABdPXLFPbfzuRS2NPsXd5HnKXhKTOhpQ8zbyCrN4IbkdEJ2l6BRGHR7eozAepiuVI-JRetwR3lD5Q26D7yfpdMrwjOBzid9bIKIFK.jpg?r=794n',
     status: 'Watching',
     rating: 8.7,
     genre: ['Supernatural', 'Action', 'Dark Fantasy'],
@@ -1388,6 +1388,7 @@ export const mockShows: Show[] = [
     ]
   }
 ];
+
 
 
 

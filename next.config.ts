@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
         hostname: 'demonslayer-anime.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'occ-0-8407-114.1.nflxso.net',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
