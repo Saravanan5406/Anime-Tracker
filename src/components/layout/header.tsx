@@ -106,7 +106,7 @@ export function Header() {
       </div>
       <SidebarTrigger className="hidden md:flex" />
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-1 items-center justify-end gap-2 sm:gap-4">
             <ThemeToggle />
             <form onSubmit={handleSearch} className="relative flex-1 sm:flex-initial">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -117,7 +117,6 @@ export function Header() {
                   className="w-full rounded-lg bg-secondary pl-8 md:w-[200px] lg:w-[336px]"
                 />
             </form>
-        </div>
         <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
           <PopoverTrigger asChild>
             <Button variant="ghost" size="icon" className="relative">
@@ -185,6 +184,7 @@ export function Header() {
             <span className="sr-only">Profile</span>
           </Link>
         </Button>
+      </div>
       </div>
     </header>
   );
