@@ -1378,7 +1378,7 @@ export const mockShows: Show[] = [
     id: '41',
     title: 'Wednesday',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/41/300/450',
+    coverImage: 'https://images.justwatch.com/poster/301078631/s718/wednesday.jpg',
     status: 'Plan to Watch',
     rating: 8.1,
     genre: ['Comedy', 'Crime', 'Fantasy'],
