@@ -136,6 +136,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.hindustantimes.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'wallpapers.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
