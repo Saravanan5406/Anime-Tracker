@@ -70,6 +70,12 @@ const nextConfig: NextConfig = {
         hostname: 'i.ytimg.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'img4.hulu.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
@@ -82,3 +88,6 @@ export default nextConfig;
     
 
 
+
+
+    
