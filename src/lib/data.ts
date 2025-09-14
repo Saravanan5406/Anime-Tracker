@@ -738,7 +738,7 @@ export const mockShows: Show[] = [
     id: '18',
     title: 'Sword Art Online',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/18/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BN2NhYzU2NDEtYzI1NS00MjgzLThjZGUtOTYxNGJkZjZmNDdjXkEyXkFqcGc@._V1_QL75_UY281_CR6,0,190,281_.jpg',
     status: 'Completed',
     rating: 7.2,
     genre: ['Action', 'Adventure', 'Fantasy', 'Sci-Fi'],
@@ -1388,4 +1388,5 @@ export const mockShows: Show[] = [
     ]
   }
 ];
+
 
