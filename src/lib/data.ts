@@ -1128,7 +1128,7 @@ export const mockShows: Show[] = [
     id: '28',
     title: 'Your Lie in April',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/28/300/450',
+    coverImage: 'https://images.justwatch.com/poster/323421255/s718/your-lie-in-april.jpg',
     status: 'Plan to Watch',
     rating: 8.6,
     genre: ['Music', 'Romance', 'Drama'],
