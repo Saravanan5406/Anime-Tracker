@@ -486,83 +486,83 @@ export const mockShows: Show[] = [
       },
       {
         seasonNumber: 2,
-        episodes: Array.from({ length: 21 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 33}`, watched: false })),
+        episodes: Array.from({ length: 21 }, (_, i) => ({ episodeNumber: i + 33, title: `Episode ${i + 33}`, watched: false })),
       },
       {
         seasonNumber: 3,
-        episodes: Array.from({ length: 32 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 54}`, watched: false })),
+        episodes: Array.from({ length: 32 }, (_, i) => ({ episodeNumber: i + 54, title: `Episode ${i + 54}`, watched: false })),
       },
       {
         seasonNumber: 4,
-        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 89}`, watched: false })),
+        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 89, title: `Episode ${i + 89}`, watched: false })),
       },
       {
         seasonNumber: 5,
-        episodes: Array.from({ length: 26 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 113}`, watched: false })),
+        episodes: Array.from({ length: 26 }, (_, i) => ({ episodeNumber: i + 113, title: `Episode ${i + 113}`, watched: false })),
       },
       {
         seasonNumber: 6,
-        episodes: Array.from({ length: 34 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 144}`, watched: false })),
+        episodes: Array.from({ length: 34 }, (_, i) => ({ episodeNumber: i + 144, title: `Episode ${i + 144}`, watched: false })),
       },
       {
         seasonNumber: 7,
-        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 176}`, watched: false })),
+        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 176, title: `Episode ${i + 176}`, watched: false })),
       },
       {
         seasonNumber: 8,
-        episodes: Array.from({ length: 22 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 200}`, watched: false })),
+        episodes: Array.from({ length: 22 }, (_, i) => ({ episodeNumber: i + 200, title: `Episode ${i + 200}`, watched: false })),
       },
       {
         seasonNumber: 9,
-        episodes: Array.from({ length: 21 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 222}`, watched: false })),
+        episodes: Array.from({ length: 21 }, (_, i) => ({ episodeNumber: i + 222, title: `Episode ${i + 222}`, watched: false })),
       },
       {
         seasonNumber: 10,
-        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 243}`, watched: false })),
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 243, title: `Episode ${i + 243}`, watched: false })),
       },
       {
         seasonNumber: 11,
-        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 276}`, watched: false })),
+        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 276, title: `Episode ${i + 276}`, watched: false })),
       },
       {
         seasonNumber: 12,
-        episodes: Array.from({ length: 30 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 296}`, watched: false })),
+        episodes: Array.from({ length: 30 }, (_, i) => ({ episodeNumber: i + 296, title: `Episode ${i + 296}`, watched: false })),
       },
       {
         seasonNumber: 13,
-        episodes: Array.from({ length: 23 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 321}`, watched: false })),
+        episodes: Array.from({ length: 23 }, (_, i) => ({ episodeNumber: i + 321, title: `Episode ${i + 321}`, watched: false })),
       },
       {
         seasonNumber: 14,
-        episodes: Array.from({ length: 28 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 349}`, watched: false })),
+        episodes: Array.from({ length: 28 }, (_, i) => ({ episodeNumber: i + 349, title: `Episode ${i + 349}`, watched: false })),
       },
       {
         seasonNumber: 15,
-        episodes: Array.from({ length: 22 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 373}`, watched: false })),
+        episodes: Array.from({ length: 22 }, (_, i) => ({ episodeNumber: i + 373, title: `Episode ${i + 373}`, watched: false })),
       },
       {
         seasonNumber: 16,
-        episodes: Array.from({ length: 20 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 394}`, watched: false })),
+        episodes: Array.from({ length: 20 }, (_, i) => ({ episodeNumber: i + 394, title: `Episode ${i + 394}`, watched: false })),
       },
       {
         seasonNumber: 17,
-        episodes: Array.from({ length: 11 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 414}`, watched: false })),
+        episodes: Array.from({ length: 11 }, (_, i) => ({ episodeNumber: i + 414, title: `Episode ${i + 414}`, watched: false })),
       },
       {
         seasonNumber: 18,
-        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 427}`, watched: false })),
+        episodes: Array.from({ length: 24 }, (_, i) => ({ episodeNumber: i + 427, title: `Episode ${i + 427}`, watched: false })),
       },
       {
         seasonNumber: 19,
-        episodes: Array.from({ length: 20 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 451}`, watched: false })),
+        episodes: Array.from({ length: 20 }, (_, i) => ({ episodeNumber: i + 451, title: `Episode ${i + 451}`, watched: false })),
       },
       {
         seasonNumber: 20,
-        episodes: Array.from({ length: 23 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 471}`, watched: false })),
+        episodes: Array.from({ length: 23 }, (_, i) => ({ episodeNumber: i + 471, title: `Episode ${i + 471}`, watched: false })),
       },
       {
         seasonNumber: 21,
-        episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `Episode ${i + 494}`, watched: false })),
+        episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 494, title: `Episode ${i + 494}`, watched: false })),
       },
     ]
   },
@@ -1401,6 +1401,8 @@ export const mockShows: Show[] = [
 
 
 
+
+    
 
     
 
