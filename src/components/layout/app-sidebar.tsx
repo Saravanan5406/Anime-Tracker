@@ -5,7 +5,8 @@ import {
   Search,
   Settings,
   Home,
-  Users
+  Users,
+  LayoutDashboard
 } from 'lucide-react';
 import {
   Sidebar,
@@ -57,6 +58,14 @@ export function AppSidebar() {
               <Link href="/community">
                 <Users />
                 <span>Community</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Admin">
+              <Link href="/admin">
+                <LayoutDashboard />
+                <span>Admin</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
