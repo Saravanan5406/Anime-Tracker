@@ -748,7 +748,33 @@ export const mockShows: Show[] = [
     seasons: [
       {
         seasonNumber: 1,
-        episodes: Array.from({ length: 25 }, (_, i) => ({ episodeNumber: i + 1, title: `S1 Episode ${i + 1}`, watched: true })),
+        episodes: [
+            { episodeNumber: 1, title: "The World of Swords", watched: true },
+            { episodeNumber: 2, title: "Beater", watched: true },
+            { episodeNumber: 3, title: "The Red-Nosed Reindeer", watched: true },
+            { episodeNumber: 4, title: "The Black Swordsman", watched: true },
+            { episodeNumber: 5, title: "A Murder in the Safe Zone", watched: true },
+            { episodeNumber: 6, title: "The Ghostly Avenger", watched: true },
+            { episodeNumber: 7, title: "The Warmth of the Heart", watched: true },
+            { episodeNumber: 8, title: "The Sword Dance of Black and White", watched: true },
+            { episodeNumber: 9, title: "The Blue-Eyed Demon", watched: true },
+            { episodeNumber: 10, title: "Crimson Killing Intent", watched: true },
+            { episodeNumber: 11, title: "The Girl of the Morning Dew", watched: true },
+            { episodeNumber: 12, title: "Yui's Heart", watched: true },
+            { episodeNumber: 13, title: "Edge of Hell's Abyss", watched: true },
+            { episodeNumber: 14, title: "The End of the World", watched: true },
+            { episodeNumber: 15, title: "Return", watched: true },
+            { episodeNumber: 16, title: "Land of the Fairies", watched: true },
+            { episodeNumber: 17, title: "The Captive Queen", watched: true },
+            { episodeNumber: 18, title: "To the World Tree", watched: true },
+            { episodeNumber: 19, title: "The Lugru Corridor", watched: true },
+            { episodeNumber: 20, title: "General of the Blazing Flame", watched: true },
+            { episodeNumber: 21, title: "The Truth of Alfheim", watched: true },
+            { episodeNumber: 22, title: "The Grand Quest", watched: true },
+            { episodeNumber: 23, title: "Bonds", watched: true },
+            { episodeNumber: 24, title: "Gilded Hero", watched: true },
+            { episodeNumber: 25, title: "The World Seed", watched: true }
+        ]
       },
     ],
   },
@@ -1388,5 +1414,6 @@ export const mockShows: Show[] = [
     ]
   }
 ];
+
 
 
