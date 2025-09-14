@@ -1449,7 +1449,7 @@ export const mockShows: Show[] = [
     id: '44',
     title: 'Solaris Station',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/44/300/450',
+    coverImage: 'https://resizing.flixster.com/q7aU_ptcYgSj1_APCC6QA_Sl76k=/206x305/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p30452_p_v8_at.jpg',
     status: 'Plan to Watch',
     genre: ['Sci-Fi', 'Drama', 'Psychological'],
     releaseYear: 2024,
