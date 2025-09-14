@@ -901,7 +901,7 @@ export const mockShows: Show[] = [
     id: '23',
     title: 'Vinland Saga',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/23/300/450',
+    coverImage: 'https://images.justwatch.com/poster/306138553/s718/season-1.jpg',
     status: 'Watching',
     rating: 8.8,
     genre: ['Historical', 'Action', 'Adventure', 'Drama'],
