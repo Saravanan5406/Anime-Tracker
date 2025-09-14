@@ -1255,7 +1255,7 @@ export const mockShows: Show[] = [
     id: '34',
     title: 'The Office (US)',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/34/300/450',
+    coverImage: 'https://upload.wikimedia.org/wikipedia/en/5/58/TheOffice_S7_DVD.jpg',
     status: 'Completed',
     rating: 9.0,
     genre: ['Comedy', 'Sitcom'],

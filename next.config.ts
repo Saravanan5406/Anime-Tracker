@@ -112,6 +112,12 @@ const nextConfig: NextConfig = {
         hostname: 'image.api.playstation.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
