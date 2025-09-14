@@ -1277,7 +1277,7 @@ export const mockShows: Show[] = [
     id: '35',
     title: 'Friends',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/35/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BOTU2YmM5ZjctOGVlMC00YTczLTljM2MtYjhlNGI5YWMyZjFkXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg',
     status: 'Completed',
     rating: 8.9,
     genre: ['Comedy', 'Sitcom', 'Romance'],
