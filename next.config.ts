@@ -94,6 +94,12 @@ const nextConfig: NextConfig = {
         hostname: 'resizing.flixster.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images-cdn.ubuy.co.in',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
