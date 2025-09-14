@@ -1199,7 +1199,7 @@ export const mockShows: Show[] = [
     id: '31',
     title: 'Breaking Bad',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/31/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg',
     status: 'Plan to Watch',
     rating: 9.5,
     genre: ['Crime', 'Drama', 'Thriller'],
