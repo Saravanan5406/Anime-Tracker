@@ -1217,7 +1217,7 @@ export const mockShows: Show[] = [
     id: '32',
     title: 'Game of Thrones',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/32/300/450',
+    coverImage: 'https://m.media-amazon.com/images/I/71P+4DslKmL._UF1000,1000_QL80_.jpg',
     status: 'Completed',
     rating: 9.2,
     genre: ['Fantasy', 'Drama', 'Action'],
