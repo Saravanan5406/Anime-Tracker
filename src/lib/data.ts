@@ -1412,6 +1412,54 @@ export const mockShows: Show[] = [
         ]
       },
     ]
+  },
+  {
+    id: '42',
+    title: 'Quantum Echoes',
+    type: 'TV Show',
+    coverImage: 'https://picsum.photos/seed/42/300/450',
+    status: 'Plan to Watch',
+    genre: ['Sci-Fi', 'Mystery', 'Thriller'],
+    releaseYear: 2024,
+    synopsis: 'A team of scientists discovers a way to receive echoes from the future, but the cryptic messages they receive foretell a catastrophic event. They must decipher the warnings and prevent a disaster they only have glimpses of.',
+    seasons: [
+      { 
+        seasonNumber: 1, 
+        episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `Fragment ${i + 1}`, watched: false }))
+      },
+    ]
+  },
+  {
+    id: '43',
+    title: 'The Crimson Crown',
+    type: 'TV Show',
+    coverImage: 'https://picsum.photos/seed/43/300/450',
+    status: 'Plan to Watch',
+    genre: ['Fantasy', 'Political Drama', 'Action'],
+    releaseYear: 2025,
+    synopsis: 'In a realm where magic is tied to bloodlines, a commoner with no noble lineage mysteriously develops powerful abilities, challenging the centuries-old monarchy and igniting a civil war.',
+    seasons: [
+      { 
+        seasonNumber: 1, 
+        episodes: Array.from({ length: 10 }, (_, i) => ({ episodeNumber: i + 1, title: `Decree ${i + 1}`, watched: false }))
+      },
+    ]
+  },
+  {
+    id: '44',
+    title: 'Solaris Station',
+    type: 'TV Show',
+    coverImage: 'https://picsum.photos/seed/44/300/450',
+    status: 'Plan to Watch',
+    genre: ['Sci-Fi', 'Drama', 'Psychological'],
+    releaseYear: 2024,
+    synopsis: 'The small crew of an isolated deep-space station orbiting a mysterious planet begins to experience strange psychological phenomena, forcing them to question their reality and their sanity.',
+    seasons: [
+      { 
+        seasonNumber: 1, 
+        episodes: Array.from({ length: 6 }, (_, i) => ({ episodeNumber: i + 1, title: `Cycle ${i + 1}`, watched: false }))
+      },
+    ]
   }
 ];
 
