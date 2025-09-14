@@ -800,7 +800,7 @@ export const mockShows: Show[] = [
     id: '20',
     title: 'Code Geass: Lelouch of the Rebellion',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/20/300/450',
+    coverImage: 'https://m.media-amazon.com/images/S/pv-target-images/78eb46c24843097e6a78f8cb9aa0818b639ce6a9bf96680be8f6063aa53976e0.jpg',
     status: 'Completed',
     rating: 8.9,
     genre: ['Action', 'Mecha', 'Sci-Fi', 'Military'],
@@ -1419,3 +1419,6 @@ export const mockShows: Show[] = [
 
 
 
+
+
+    
