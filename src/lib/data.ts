@@ -570,7 +570,7 @@ export const mockShows: Show[] = [
     id: '14',
     title: 'Fullmetal Alchemist: Brotherhood',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/14/300/450',
+    coverImage: 'https://images.justwatch.com/poster/81962622/s718/fullmetal-alchemist-brotherhood.jpg',
     status: 'Completed',
     rating: 9.1,
     genre: ['Action', 'Adventure', 'Fantasy', 'Steampunk'],
