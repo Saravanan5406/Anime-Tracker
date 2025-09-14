@@ -1314,7 +1314,7 @@ export const mockShows: Show[] = [
     id: '37',
     title: 'The Witcher',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/37/300/450',
+    coverImage: 'https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p17580215_b_v13_ab.jpg',
     status: 'Watching',
     rating: 8.2,
     genre: ['Action', 'Adventure', 'Fantasy'],
