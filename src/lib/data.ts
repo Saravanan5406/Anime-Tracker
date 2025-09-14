@@ -1145,7 +1145,7 @@ export const mockShows: Show[] = [
     id: '29',
     title: "JoJo's Bizarre Adventure",
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/29/300/450',
+    coverImage: 'https://image.api.playstation.com/cdn/UP0700/CUSA04897_00/9KyMrO6GjTtcrj1lC0aBENsrJroVszez.png',
     status: 'Plan to Watch',
     rating: 8.5,
     genre: ['Action', 'Adventure', 'Supernatural'],

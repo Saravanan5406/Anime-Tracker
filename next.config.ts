@@ -106,6 +106,12 @@ const nextConfig: NextConfig = {
         hostname: 'i.sstatic.net',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'image.api.playstation.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
