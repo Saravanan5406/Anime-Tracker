@@ -1417,7 +1417,7 @@ export const mockShows: Show[] = [
     id: '42',
     title: 'Quantum Echoes',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/42/300/450',
+    coverImage: 'https://img.itch.zone/aW1nLzE3MjExNTM1LnBuZw==/original/yaMoAR.png',
     status: 'Plan to Watch',
     genre: ['Sci-Fi', 'Mystery', 'Thriller'],
     releaseYear: 2024,
