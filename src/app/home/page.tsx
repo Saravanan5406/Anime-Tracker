@@ -29,7 +29,7 @@ export default function HomePage() {
       {featuredAnime && (
         <section className="relative w-full h-[40vh] md:h-[60vh] rounded-xl overflow-hidden">
           <Image
-            src="https://picsum.photos/seed/cyber-bg/1200/800"
+            src={featuredAnime.coverImage}
             alt={`Background for ${featuredAnime.title}`}
             fill
             className="object-cover"
