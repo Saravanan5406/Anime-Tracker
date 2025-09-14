@@ -853,7 +853,7 @@ export const mockShows: Show[] = [
     id: '22',
     title: 'One-Punch Man',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/22/300/450',
+    coverImage: 'https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p12998544_b_v8_ab.jpg',
     status: 'Plan to Watch',
     rating: 8.5,
     genre: ['Action', 'Comedy', 'Superhero', 'Parody'],

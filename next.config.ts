@@ -88,6 +88,12 @@ const nextConfig: NextConfig = {
         hostname: 'd28hgpri8am2if.cloudfront.net',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'resizing.flixster.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
