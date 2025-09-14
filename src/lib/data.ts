@@ -472,7 +472,7 @@ export const mockShows: Show[] = [
     id: '13',
     title: 'Naruto Shippuden',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/13/300/450',
+    coverImage: 'https://images.justwatch.com/poster/244481506/s718/naruto-shippuden.jpg',
     status: 'Plan to Watch',
     rating: 8.7,
     genre: ['Action', 'Adventure', 'Fantasy'],
