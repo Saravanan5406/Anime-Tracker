@@ -1238,7 +1238,7 @@ export const mockShows: Show[] = [
     id: '33',
     title: 'Stranger Things',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/33/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BMjg2NmM0MTEtYWY2Yy00NmFlLTllNTMtMjVkZjEwMGVlNzdjXkEyXkFqcGc@._V1_.jpg',
     status: 'Watching',
     rating: 8.7,
     genre: ['Sci-Fi', 'Horror', 'Drama'],
