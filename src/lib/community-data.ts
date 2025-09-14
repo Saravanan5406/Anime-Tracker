@@ -105,8 +105,9 @@ export const mockThreads: Thread[] = [
 ];
 
 export const mockClubs: Club[] = [
-    { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://picsum.photos/seed/jujutsu/600/400", memberCount: 12500, members: [users.gojo, users.itadori, users.nobara, users.scifi] },
+    { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://www.hindustantimes.com/ht-img/img/2023/04/03/550x309/jujutsu-kaisen-anime-manga-wallpaper_1680515166112_1680515178489_1680515178489.jpg", memberCount: 12500, members: [users.gojo, users.itadori, users.nobara, users.scifi] },
     { id: 2, name: "Attack on Titan Survey Corps", image: "https://picsum.photos/seed/aot/600/400", memberCount: 23400, members: [users.eren, users.mikasa, users.levi, users.armin, users.cozy] },
     { id: 3, name: "One Piece Straw Hat Crew", image: "https://picsum.photos/seed/onepiece/600/400", memberCount: 45800, members: [users.luffy, users.zoro, users.nami, users.sanji] },
 ];
+
 

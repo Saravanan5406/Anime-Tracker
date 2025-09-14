@@ -130,6 +130,12 @@ const nextConfig: NextConfig = {
         hostname: 'images-na.ssl-images-amazon.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.hindustantimes.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
