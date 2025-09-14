@@ -989,7 +989,7 @@ export const mockShows: Show[] = [
     id: '25',
     title: 'Cowboy Bebop',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/25/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BM2VhZjk2MWMtZjc2OC00YzA4LWI0NzAtZGQ1YjVkOTk5YzVlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg',
     status: 'Completed',
     rating: 8.9,
     genre: ['Sci-Fi', 'Action', 'Adventure', 'Space Western'],
