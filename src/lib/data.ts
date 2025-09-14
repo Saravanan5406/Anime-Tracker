@@ -1348,7 +1348,7 @@ export const mockShows: Show[] = [
     id: '39',
     title: 'Avatar: The Last Airbender',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/39/300/450',
+    coverImage: 'https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p186109_b_v8_aa.jpg',
     status: 'Completed',
     rating: 9.3,
     genre: ['Animation', 'Action', 'Adventure', 'Fantasy'],
