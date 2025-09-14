@@ -278,7 +278,7 @@ export const mockShows: Show[] = [
     id: '11',
     title: 'Attack on Titan',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/11/300/450',
+    coverImage: 'https://images.justwatch.com/poster/306747132/s718/attack-on-titan.jpg',
     status: 'Completed',
     rating: 9.1,
     genre: ['Action', 'Dark Fantasy', 'Post-Apocalyptic'],
