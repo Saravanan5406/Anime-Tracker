@@ -1245,10 +1245,10 @@ export const mockShows: Show[] = [
     releaseYear: 2016,
     synopsis: 'When a young boy disappears, his mother, a police chief, and his friends must confront terrifying supernatural forces in order to get him back.',
     seasons: [
-      { seasonNumber: 1, episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `S1E${i + 1}`, watched: true }))},
-      { seasonNumber: 2, episodes: Array.from({ length: 9 }, (_, i) => ({ episodeNumber: i + 1, title: `S2E${i + 1}`, watched: true }))},
-      { seasonNumber: 3, episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `S3E${i + 1}`, watched: true }))},
-      { seasonNumber: 4, episodes: Array.from({ length: 9 }, (_, i) => ({ episodeNumber: i + 1, title: `S4E${i + 1}`, watched: false }))},
+      { seasonNumber: 1, episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `Chapter ${i + 1}: The Vanishing of Will Byers`, watched: true }))},
+      { seasonNumber: 2, episodes: Array.from({ length: 9 }, (_, i) => ({ episodeNumber: i + 1, title: `Chapter ${i + 1}: MADMAX`, watched: true }))},
+      { seasonNumber: 3, episodes: Array.from({ length: 8 }, (_, i) => ({ episodeNumber: i + 1, title: `Chapter ${i + 1}: Suzie, Do You Copy?`, watched: true }))},
+      { seasonNumber: 4, episodes: Array.from({ length: 9 }, (_, i) => ({ episodeNumber: i + 1, title: `Chapter ${i + 1}: The Hellfire Club`, watched: false }))},
     ]
   },
   {
