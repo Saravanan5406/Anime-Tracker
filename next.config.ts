@@ -100,6 +100,12 @@ const nextConfig: NextConfig = {
         hostname: 'images-cdn.ubuy.co.in',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.sstatic.net',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
