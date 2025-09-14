@@ -1034,7 +1034,7 @@ export const mockShows: Show[] = [
     id: '26',
     title: 'Mob Psycho 100',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/26/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BYzU3NDM4ZjgtY2UyMi00YTczLTgyNDEtMjBiMDJlOGUxNjcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg',
     status: 'Plan to Watch',
     rating: 8.6,
     genre: ['Action', 'Comedy', 'Supernatural'],
