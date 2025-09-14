@@ -53,7 +53,7 @@ export const mockShows: Show[] = [
     id: '2',
     title: "The Dragon's Heir",
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/2/300/450',
+    coverImage: 'https://m.media-amazon.com/images/I/61WvdyppfJL._SL500_.jpg',
     status: 'Completed',
     rating: 9,
     genre: ['Fantasy', 'Drama'],
@@ -1398,4 +1398,5 @@ export const mockShows: Show[] = [
     
 
     
+
 
