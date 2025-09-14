@@ -64,6 +64,12 @@ const nextConfig: NextConfig = {
         hostname: 'thumbs.dreamstime.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.ytimg.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
@@ -74,3 +80,4 @@ export default nextConfig;
     
 
     
+

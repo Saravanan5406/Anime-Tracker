@@ -6,7 +6,7 @@ export const mockShows: Show[] = [
     id: '1',
     title: 'Cyber-Odyssey',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/1/300/450',
+    coverImage: 'https://i.ytimg.com/vi/lvC1ovVD71k/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA0e_hZ6IHpDIh68iC-sit__3a19w',
     status: 'Watching',
     genre: ['Sci-Fi', 'Action'],
     releaseYear: 2023,
@@ -997,7 +997,7 @@ export const mockShows: Show[] = [
             { episodeNumber: 21, title: "Boogie Woogie Feng Shui", watched: true },
             { episodeNumber: 22, title: "Cowboy Funk", watched: true },
             { episodeNumber: 23, title: "Brain Scratch", watched: true },
-            { episodeNumber: 24, title: "Hard Luck Woman", watched: true },
+            { episodeNumber: 24, "title": "Hard Luck Woman", watched: true },
             { episodeNumber: 25, title: "The Real Folk Blues, Part 1", watched: true },
             { episodeNumber: 26, title: "The Real Folk Blues, Part 2", watched: true }
         ]
@@ -1398,3 +1398,4 @@ export const mockShows: Show[] = [
     
 
     
+
