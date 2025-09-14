@@ -822,7 +822,7 @@ export const mockShows: Show[] = [
     id: '21',
     title: 'Spy x Family',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/21/300/450',
+    coverImage: 'https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974740765/spy-x-family-the-official-guide-eyes-only-9781974740765_hr.jpg',
     status: 'Watching',
     rating: 8.6,
     genre: ['Comedy', 'Action', 'Slice of Life'],

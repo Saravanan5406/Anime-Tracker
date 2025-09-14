@@ -82,6 +82,12 @@ const nextConfig: NextConfig = {
         hostname: 'realwomenofgaming.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'd28hgpri8am2if.cloudfront.net',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
