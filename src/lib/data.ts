@@ -830,7 +830,7 @@ export const mockShows: Show[] = [
     streamingLink: '#',
     synopsis: 'A spy on an undercover mission gets married and adopts a child as part of his cover. His wife and daughter have secrets of their own: she is a deadly assassin, and his daughter is a telepath. They must live together as a family while hiding their true identities from each other.',
     seasons: [
-      {
+        {
         seasonNumber: 1,
         episodes: [
             { episodeNumber: 1, title: "Operation Strix", watched: true },
@@ -838,13 +838,43 @@ export const mockShows: Show[] = [
             { episodeNumber: 3, title: "Prepare for the Interview", watched: true },
             { episodeNumber: 4, title: "The Prestigious School's Interview", watched: true },
             { episodeNumber: 5, title: "Will They Pass or Fail", watched: true },
-            { episodeNumber: 6, title: "The Friendship Scheme", watched: false },
-            { episodeNumber: 7, title: "The Target's Second Son", watched: false },
-            { episodeNumber: 8, title: "The Counter-Secret Police Cover Operation", watched: false },
-            { episodeNumber: 9, title: "Show Off How in Love You Are", watched: false },
-            { episodeNumber: 10, title: "The Great Dodgeball Plan", watched: false },
-            { episodeNumber: 11, title: "Stella", watched: false },
-            { episodeNumber: 12, title: "Penguin Park", watched: false }
+            { episodeNumber: 6, title: "The Friendship Scheme", watched: true },
+            { episodeNumber: 7, title: "The Target's Second Son", watched: true },
+            { episodeNumber: 8, title: "The Counter-Secret Police Cover Operation", watched: true },
+            { episodeNumber: 9, title: "Show Off How in Love You Are", watched: true },
+            { episodeNumber: 10, title: "The Great Dodgeball Plan", watched: true },
+            { episodeNumber: 11, title: "Stella", watched: true },
+            { episodeNumber: 12, title: "Penguin Park", watched: true },
+            { episodeNumber: 13, title: "Project Apple", watched: false },
+            { episodeNumber: 14, title: "Disarm the Time Bomb", watched: false },
+            { episodeNumber: 15, title: "A New Family Member", watched: false },
+            { episodeNumber: 16, title: "Yor's Kitchen / The Informant's Great Romance Plan", watched: false },
+            { episodeNumber: 17, title: "Carry Out the Griffin Plan / Fullmetal Lady", watched: false },
+            { episodeNumber: 18, title: "Uncle the Private Tutor / Daybreak", watched: false },
+            { episodeNumber: 19, title: "A Revenge Plot Against Desmond / Mama, Becomes the Wind", watched: false },
+            { episodeNumber: 20, title: "Investigate the General Hospital / Decipher the Coded Message", watched: false },
+            { episodeNumber: 21, title: "Nightfall / First Fit of Jealousy", watched: false },
+            { episodeNumber: 22, title: "The Underground Tennis Tournament: The Campbelldon", watched: false },
+            { episodeNumber: 23, title: "The Unwavering Path", watched: false },
+            { episodeNumber: 24, title: "The Role of a Mother and Wife / Shopping with Friends", watched: false },
+            { episodeNumber: 25, title: "First Contact", watched: false }
+        ]
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+            { episodeNumber: 1, title: "Follow Mama and Papa", watched: false },
+            { episodeNumber: 2, title: "Bond's Strategy to Stay Alive / Damian's Field Trip", watched: false },
+            { episodeNumber: 3, title: "Mission and Family / The Elegant Bondman", watched: false },
+            { episodeNumber: 4, title: "The Pastry of Knowledge / The Informant's Great Romance Plan II", watched: false },
+            { episodeNumber: 5, "title": "Plan to Cross the Border", watched: false },
+            { episodeNumber: 6, "title": "The Fearsome Luxury Cruise Ship", watched: false },
+            { episodeNumber: 7, "title": "Who Is This Mission For?", watched: false },
+            { episodeNumber: 8, "title": "The Symphony Upon the Ship", watched: false },
+            { episodeNumber: 9, "title": "The Hand That Connects to the Future", watched: false },
+            { episodeNumber: 10, "title": "Enjoy the Resort to the Fullest / Bragging About Vacation", watched: false },
+            { episodeNumber: 11, "title": "Berlint in Love / Nightfall's Daily Life", watched: false },
+            { episodeNumber: 12, "title": "Part of the Family", watched: false }
         ]
       }
     ]
@@ -936,6 +966,35 @@ export const mockShows: Show[] = [
             { episodeNumber: 22, title: "Lone Wolf", watched: false },
             { episodeNumber: 23, title: "Miscalculation", watched: false },
             { episodeNumber: 24, title: "End of the Prologue", watched: false }
+        ]
+      },
+      {
+        seasonNumber: 2,
+        episodes: [
+            { episodeNumber: 1, title: "Slave", watched: false },
+            { episodeNumber: 2, title: "Einar's Story", watched: false },
+            { episodeNumber: 3, title: "Snake", watched: false },
+            { episodeNumber: 4, title: "Awakening", watched: false },
+            { episodeNumber: 5, title: "The Path of Blood", watched: false },
+            { episodeNumber: 6, title: "I Want a Horse", watched: false },
+            { episodeNumber: 7, title: "Iron and Wood", watched: false },
+            { episodeNumber: 8, "title": "An Empty Man", watched: false },
+            { episodeNumber: 9, "title": "Oath", watched: false },
+            { episodeNumber: 10, "title": "Cursed Head", watched: false },
+            { episodeNumber: 11, "title": "The King and the Sword", watched: false },
+            { episodeNumber: 12, "title": "For the Love That Was Lost", watched: false },
+            { episodeNumber: 13, "title": "Dark Clouds", watched: false },
+            { episodeNumber: 14, "title": "Freedom", watched: false },
+            { episodeNumber: 15, "title": "Storm", watched: false },
+            { episodeNumber: 16, "title": "Cause", watched: false },
+            { episodeNumber: 17, "title": "Way Home", watched: false },
+            { episodeNumber: 18, "title": "The First Measure", watched: false },
+            { episodeNumber: 19, "title": "War at Ketil's Farm", watched: false },
+            { episodeNumber: 20, "title": "Pain", watched: false },
+            { episodeNumber: 21, "title": "The Courage", watched: false },
+            { episodeNumber: 22, "title": "The King's Rebellion", watched: false },
+            { episodeNumber: 23, "title": "Two Paths", watched: false },
+            { episodeNumber: 24, "title": "Homeland", watched: false }
         ]
       }
     ]
@@ -1199,7 +1258,7 @@ export const mockShows: Show[] = [
     id: '31',
     title: 'Breaking Bad',
     type: 'TV Show',
-    coverImage: 'https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BZjI1YjZiMDUtZTI3MC00YTA5LWIzMmMtZmQ0NTZiYWM4NTYwXkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg',
     status: 'Plan to Watch',
     rating: 9.5,
     genre: ['Crime', 'Drama', 'Thriller'],
@@ -1468,5 +1527,7 @@ export const mockShows: Show[] = [
 
 
 
+
+    
 
     
