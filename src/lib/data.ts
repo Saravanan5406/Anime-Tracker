@@ -1330,7 +1330,7 @@ export const mockShows: Show[] = [
     id: '38',
     title: 'Black Mirror',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/38/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BODcxMWI2NDMtYTc3NC00OTZjLWFmNmUtM2NmY2I1ODkxYzczXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg',
     status: 'On Hold',
     rating: 8.8,
     genre: ['Sci-Fi', 'Drama', 'Thriller'],
