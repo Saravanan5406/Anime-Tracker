@@ -782,7 +782,7 @@ export const mockShows: Show[] = [
     id: '19',
     title: 'Hunter x Hunter (2011)',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/19/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BYzYxOTlkYzctNGY2MC00MjNjLWIxOWMtY2QwYjcxZWIwMmEwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg',
     status: 'Plan to Watch',
     rating: 9.0,
     genre: ['Action', 'Adventure', 'Fantasy'],
@@ -1414,6 +1414,7 @@ export const mockShows: Show[] = [
     ]
   }
 ];
+
 
 
 
