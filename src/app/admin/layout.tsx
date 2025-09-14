@@ -22,12 +22,12 @@ const AdminNav = () => {
   
     return (
       <>
-        <div className="mb-10 flex items-center gap-2">
+        <Link href="/home" className="mb-10 flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
           <div className="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center">
             <Home className="h-5 w-5 text-white" />
           </div>
-          <h1 className="text-xl font-bold text-white">Admin Panel</h1>
-        </div>
+          <h1 className="text-xl font-bold">Admin Panel</h1>
+        </Link>
         <nav className="flex flex-col gap-2">
           {navItems.map(item => (
             <Link
