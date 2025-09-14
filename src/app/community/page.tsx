@@ -134,24 +134,28 @@ export default function CommunityPage() {
     updateLocalStorage(LIKED_THREADS_KEY, newLikedThreads);
   };
   
-   const handleJoinClub = (clubId: number, clubName: string) => {
-    if (joinedClubs.includes(clubId)) {
+   const handleToggleClubMembership = (clubId: number, clubName: string) => {
+    const isJoined = joinedClubs.includes(clubId);
+    let newJoinedClubs;
+
+    if (isJoined) {
+        // Unfollow
+        newJoinedClubs = joinedClubs.filter(id => id !== clubId);
         toast({
-            title: "Already a Member",
-            description: `You are already a member of the ${clubName}.`,
-            variant: 'default',
+            title: "Unfollowed Club",
+            description: `You are no longer a member of ${clubName}.`,
         });
-        return;
+    } else {
+        // Join
+        newJoinedClubs = [...joinedClubs, clubId];
+        toast({
+            title: "Successfully Joined!",
+            description: `You are now a member of ${clubName}.`,
+        });
     }
 
-    const newJoinedClubs = [...joinedClubs, clubId];
     setJoinedClubs(newJoinedClubs);
     updateLocalStorage(JOINED_CLUBS_KEY, newJoinedClubs);
-
-    toast({
-      title: "Successfully Joined!",
-      description: `You are now a member of the ${clubName}.`,
-    });
   };
 
   const handleViewMembers = (e: React.MouseEvent, club: Club) => {
@@ -198,8 +202,12 @@ export default function CommunityPage() {
                         </div>
                     </CardContent>
                     <CardFooter className="p-4">
-                         <Button className="w-full" onClick={() => handleJoinClub(club.id, club.name)} disabled={joinedClubs.includes(club.id)}>
-                            {joinedClubs.includes(club.id) ? 'Joined' : 'Join Club'}
+                         <Button 
+                            className="w-full" 
+                            onClick={() => handleToggleClubMembership(club.id, club.name)}
+                            variant={joinedClubs.includes(club.id) ? 'secondary' : 'default'}
+                         >
+                            {joinedClubs.includes(club.id) ? 'Unfollow' : 'Join Club'}
                         </Button>
                     </CardFooter>
                 </Card>
