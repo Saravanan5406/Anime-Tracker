@@ -109,7 +109,7 @@ export const mockShows: Show[] = [
     id: '5',
     title: 'Galactic Goofballs',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/5/300/450',
+    coverImage: 'https://picsum.photos/seed/goofballs/300/450',
     status: 'Plan to Watch',
     genre: ['Comedy', 'Sci-Fi'],
     releaseYear: 2021,
