@@ -678,7 +678,7 @@ export const mockShows: Show[] = [
     id: '16',
     title: 'Steins;Gate',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/16/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BZjI1YjZiMDUtZTI3MC00YTA5LWIzMmMtZmQ0NTZiYWM4NTYwXkEyXkFqcGc@._V1_.jpg',
     status: 'Plan to Watch',
     rating: 9.1,
     genre: ['Sci-Fi', 'Thriller', 'Psychological'],
@@ -1388,3 +1388,4 @@ export const mockShows: Show[] = [
     ]
   }
 ];
+
