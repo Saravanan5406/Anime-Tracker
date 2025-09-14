@@ -1300,7 +1300,7 @@ export const mockShows: Show[] = [
     id: '36',
     title: 'Arcane',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/36/300/450',
+    coverImage: 'https://m.media-amazon.com/images/M/MV5BYmU5OWM5ZTAtNjUzOC00NmUyLTgyOWMtMjlkNjdlMDAzMzU1XkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_FMjpg_UX1000_.jpg',
     status: 'Plan to Watch',
     rating: 9.0,
     genre: ['Animation', 'Action', 'Sci-Fi', 'Steampunk'],
