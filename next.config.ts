@@ -76,6 +76,12 @@ const nextConfig: NextConfig = {
         hostname: 'img4.hulu.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.justwatch.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
@@ -89,5 +95,7 @@ export default nextConfig;
 
 
 
+
+    
 
     

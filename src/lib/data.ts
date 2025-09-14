@@ -90,7 +90,7 @@ export const mockShows: Show[] = [
     id: '4',
     title: 'Shadow Detective',
     type: 'TV Show',
-    coverImage: 'https://i.ytimg.com/vi/Obk5R45-aUE/maxresdefault.jpg',
+    coverImage: 'https://images.justwatch.com/poster/304171300/s718/season-1.jpg',
     status: 'Dropped',
     genre: ['Crime', 'Thriller'],
     releaseYear: 2023,
@@ -1401,5 +1401,7 @@ export const mockShows: Show[] = [
 
 
 
+
+    
 
     
