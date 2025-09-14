@@ -1364,7 +1364,7 @@ export const mockShows: Show[] = [
     id: '40',
     title: 'Chernobyl',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/40/300/450',
+    coverImage: 'https://resizing.flixster.com/o66DBowUV16A1lfuWxnEacaYraA=/fit-in/705x460/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p16686729_b_h8_ad.jpg',
     status: 'Completed',
     rating: 9.4,
     genre: ['Drama', 'History', 'Thriller'],
