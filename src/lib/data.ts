@@ -1433,7 +1433,7 @@ export const mockShows: Show[] = [
     id: '43',
     title: 'The Crimson Crown',
     type: 'TV Show',
-    coverImage: 'https://picsum.photos/seed/43/300/450',
+    coverImage: 'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1345041697i/8069828.jpg',
     status: 'Plan to Watch',
     genre: ['Fantasy', 'Political Drama', 'Action'],
     releaseYear: 2025,

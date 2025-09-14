@@ -124,6 +124,12 @@ const nextConfig: NextConfig = {
         hostname: 'img.itch.zone',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images-na.ssl-images-amazon.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
