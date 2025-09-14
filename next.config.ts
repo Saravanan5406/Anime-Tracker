@@ -42,13 +42,13 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https' ,
         hostname: 'occ-0-8407-114.1.nflxso.net',
         port: '',
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https' ,
         hostname: 'occ-0-8407-116.1.nflxso.net',
         port: '',
         pathname: '/**',
@@ -73,13 +73,13 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'img4.hulu.com',
+        hostname: 'images.justwatch.com',
         port: '',
         pathname: '/**',
       },
       {
         protocol: 'https',
-        hostname: 'images.justwatch.com',
+        hostname: 'realwomenofgaming.com',
         port: '',
         pathname: '/**',
       }
@@ -88,14 +88,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
-    
-
-    
-
-
-
-
-    
-
-    

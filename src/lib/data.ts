@@ -125,7 +125,7 @@ export const mockShows: Show[] = [
     id: '9',
     title: 'Death Note',
     type: 'Anime',
-    coverImage: 'https://picsum.photos/seed/9/300/450',
+    coverImage: 'https://realwomenofgaming.com/wp-content/uploads/2019/12/death-note-2.jpg',
     status: 'Completed',
     rating: 8.9,
     genre: ['Mystery', 'Supernatural', 'Thriller', 'Psychological'],
@@ -1388,22 +1388,3 @@ export const mockShows: Show[] = [
     ]
   }
 ];
-
-
-
-
-
-
-
-    
-
-    
-
-
-
-
-    
-
-    
-
-    
