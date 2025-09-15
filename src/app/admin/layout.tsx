@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -9,6 +10,9 @@ import { FileText, Film, Home, LayoutDashboard, LogOut, Menu, Search, Settings, 
 import Link from "next/link"
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { auth } from "@/lib/firebase";
+import { Loader } from 'lucide-react';
+
 
 type NavItem = {
     href: string;
@@ -64,6 +68,34 @@ const AdminNav = () => {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
     const [searchQuery, setSearchQuery] = useState('');
+    const [user, setUser] = useState<any>(null);
+    const [loading, setLoading] = useState(true);
+    const router = useRouter();
+    
+    useEffect(() => {
+        const unsubscribe = auth.onAuthStateChanged((currentUser) => {
+            if (currentUser) {
+                setUser(currentUser);
+            } else {
+                router.push('/login');
+            }
+            setLoading(false);
+        });
+        return () => unsubscribe();
+    }, [router]);
+    
+    if (loading) {
+        return (
+            <div className="flex justify-center items-center h-screen">
+                <Loader className="h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
+    
+    if (!user) {
+        return null;
+    }
+
 
     return (
         <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
