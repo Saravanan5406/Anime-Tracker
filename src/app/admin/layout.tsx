@@ -5,20 +5,27 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { FileText, Film, Home, LayoutDashboard, LogOut, Menu, Search, Settings, Users } from "lucide-react"
+import { FileText, Film, Home, LayoutDashboard, LogOut, Menu, Search, Settings, Users, type LucideIcon } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
+type NavItem = {
+    href: string;
+    label: string;
+    icon: LucideIcon;
+};
+
+const navItems: NavItem[] = [
+  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/users', label: 'Users', icon: Users },
+  { href: '/admin/content', label: 'Content', icon: Film },
+  { href: '/admin/settings', label: 'Settings', icon: Settings },
+  { href: '/admin/logs', label: 'Logs', icon: FileText },
+];
+
 const AdminNav = () => {
     const pathname = usePathname();
-    const navItems = [
-      { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-      { href: '/admin/users', label: 'Users', icon: Users },
-      { href: '/admin/content', label: 'Content', icon: Film },
-      { href: '/admin/settings', label: 'Settings', icon: Settings },
-      { href: '/admin/logs', label: 'Logs', icon: FileText },
-    ];
   
     return (
       <>
