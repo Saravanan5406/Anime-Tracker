@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { MessageSquare, Pencil, ThumbsUp, Trash2, Users } from "lucide-react";
-import { mockThreads, type Thread, mockClubs, type Club } from '@/lib/community-data';
+import type { Thread, Club } from '@/lib/community-data';
 import { formatDistanceToNow } from 'date-fns';
 import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
@@ -16,8 +16,7 @@ import { cn, getInitials } from '@/lib/utils';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { ClubMembersDialog } from '@/components/club-members-dialog';
-
-const JOINED_CLUBS_KEY = 'user-joined-clubs';
+import { getThreads, deleteThread, toggleLikeThread, getClubs, toggleClubMembership, getJoinedClubIds } from '@/lib/firebase-service';
 
 function formatRelativeTime(timestamp: number) {
     if (isNaN(timestamp)) {
@@ -28,94 +27,145 @@ function formatRelativeTime(timestamp: number) {
 
 export default function CommunityPage() {
   const [threads, setThreads] = useState<Thread[]>([]);
-  const [clubs, setClubs] = useState<Club[]>(mockClubs);
+  const [clubs, setClubs] = useState<Club[]>([]);
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [likedThreads, setLikedThreads] = useState<string[]>([]);
-  const [joinedClubs, setJoinedClubs] = useState<number[]>([]);
+  const [joinedClubs, setJoinedClubs] = useState<string[]>([]);
   const { toast } = useToast();
   const [selectedClub, setSelectedClub] = useState<Club | null>(null);
   const [isMembersDialogOpen, setIsMembersDialogOpen] = useState(false);
-
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(currentUser => {
       setUser(currentUser);
+       if (currentUser) {
+        getJoinedClubIds(currentUser.uid).then(setJoinedClubs);
+      }
     });
     return () => unsubscribe();
   }, []);
-
-  useEffect(() => {
-    // Load joined clubs from localStorage
-    const joinedClubsString = localStorage.getItem(JOINED_CLUBS_KEY);
-    if (joinedClubsString) {
-        setJoinedClubs(JSON.parse(joinedClubsString));
-    }
-  }, [user]);
   
-  const updateLocalStorage = (key: string, data: any) => {
-    localStorage.setItem(key, JSON.stringify(data));
+  useEffect(() => {
+    async function fetchData() {
+        setLoading(true);
+        const [threadsData, clubsData] = await Promise.all([getThreads(), getClubs()]);
+        setThreads(threadsData);
+        setClubs(clubsData);
+        
+        // Extract liked threads for the current user
+        if (user) {
+            const userLikedThreads = threadsData.filter(t => t.likedBy?.includes(user.uid)).map(t => t.id);
+            setLikedThreads(userLikedThreads);
+        }
+        setLoading(false);
+    }
+    fetchData();
+  }, [user]);
+
+
+  const handleDeleteThread = async (threadId: string) => {
+    const threadToDelete = threads.find(t => t.id === threadId);
+    if (!threadToDelete || !user || user.uid !== threadToDelete.author.uid) return;
+
+    try {
+        await deleteThread(threadId);
+        setThreads(prev => prev.filter(t => t.id !== threadId));
+        toast({
+            title: "Discussion Deleted",
+            description: "Your post has been successfully removed.",
+        });
+    } catch (error) {
+        console.error("Error deleting thread:", error);
+        toast({
+            title: "Error",
+            description: "Could not delete the discussion. Please try again.",
+            variant: "destructive",
+        });
+    }
   };
 
-
-  const handleDeleteThread = (threadId: string) => {
-    const updatedThreads = threads.filter(t => t.id !== threadId);
-    setThreads(updatedThreads);
-
-    // In a real app, you would also delete this from your database
-  };
-
-  const handleLike = (threadId: string) => {
-    if (!user) return; // Prevent liking if not logged in
+  const handleLike = async (threadId: string) => {
+    if (!user) {
+         toast({
+            title: "Authentication Required",
+            description: "You must be logged in to like a post.",
+            variant: "destructive",
+        });
+        return;
+    };
 
     const isLiked = likedThreads.includes(threadId);
-    let newLikedThreads;
     
-    // Update thread like count in state
-    const updatedThreads = threads.map(thread => {
-      if (thread.id === threadId) {
-        const newLikes = isLiked ? thread.likes - 1 : thread.likes + 1;
-        // In a real app, update this in the database
-        return { ...thread, likes: newLikes };
-      }
-      return thread;
-    });
-    setThreads(updatedThreads);
+    // Optimistic UI update
+    setLikedThreads(prev => isLiked ? prev.filter(id => id !== threadId) : [...prev, threadId]);
+    setThreads(prevThreads => prevThreads.map(thread => 
+        thread.id === threadId 
+            ? { ...thread, likes: thread.likes + (isLiked ? -1 : 1) } 
+            : thread
+    ));
 
-    if (isLiked) {
-      // Unlike
-      newLikedThreads = likedThreads.filter(id => id !== threadId);
-    } else {
-      // Like
-      newLikedThreads = [...likedThreads, threadId];
+    try {
+        await toggleLikeThread(threadId, user.uid);
+    } catch (error) {
+        // Revert UI on error
+        setLikedThreads(prev => isLiked ? [...prev, threadId] : prev.filter(id => id !== threadId));
+        setThreads(prevThreads => prevThreads.map(thread => 
+            thread.id === threadId 
+                ? { ...thread, likes: thread.likes + (isLiked ? 1 : -1) } 
+                : thread
+        ));
+        toast({
+            title: "Error",
+            description: "Could not update like status. Please try again.",
+            variant: "destructive",
+        });
     }
-
-    setLikedThreads(newLikedThreads);
-    // In a real app, you'd save this to user preferences in the DB
   };
   
-   const handleToggleClubMembership = (clubId: number, clubName: string) => {
-    const isJoined = joinedClubs.includes(clubId);
-    let newJoinedClubs;
-
-    if (isJoined) {
-        // Unfollow
-        newJoinedClubs = joinedClubs.filter(id => id !== clubId);
+   const handleToggleClubMembership = async (clubId: string, clubName: string) => {
+    if (!user) {
         toast({
-            title: "Unfollowed Club",
-            description: `You are no longer a member of ${clubName}.`,
+            title: "Please log in",
+            description: "You need to be logged in to join a club.",
+            variant: "destructive"
         });
-    } else {
-        // Join
-        newJoinedClubs = [...joinedClubs, clubId];
-        toast({
-            title: "Successfully Joined!",
-            description: `You are now a member of ${clubName}.`,
-        });
+        return;
     }
 
-    setJoinedClubs(newJoinedClubs);
-    updateLocalStorage(JOINED_CLUBS_KEY, newJoinedClubs);
+    const isJoined = joinedClubs.includes(clubId);
+
+    // Optimistic UI update
+    setJoinedClubs(prev => isJoined ? prev.filter(id => id !== clubId) : [...prev, clubId]);
+     setClubs(prevClubs => prevClubs.map(club => 
+        club.id === clubId 
+            ? { ...club, memberCount: club.memberCount + (isJoined ? -1 : 1) } 
+            : club
+    ));
+
+
+    try {
+        const joined = await toggleClubMembership(clubId, user.uid);
+        toast({
+            title: joined ? "Successfully Joined!" : "Unfollowed Club",
+            description: joined ? `You are now a member of ${clubName}.` : `You are no longer a member of ${clubName}.`,
+        });
+    } catch (error) {
+         // Revert UI on error
+        setJoinedClubs(prev => isJoined ? [...prev, clubId] : prev.filter(id => id !== clubId));
+        setClubs(prevClubs => prevClubs.map(club => 
+            club.id === clubId 
+                ? { ...club, memberCount: club.memberCount + (isJoined ? 1 : -1) } 
+                : club
+        ));
+        toast({
+            title: "Error",
+            description: "Could not update your membership. Please try again.",
+            variant: "destructive"
+        });
+    }
   };
+
 
   const handleViewMembers = (e: React.MouseEvent, club: Club) => {
     e.preventDefault();
@@ -123,6 +173,14 @@ export default function CommunityPage() {
     setIsMembersDialogOpen(true);
   };
 
+
+  if (loading) {
+    return (
+      <div className="container mx-auto space-y-8 py-8 text-center">
+        <p>Loading community hub...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto space-y-8 py-8">
@@ -165,6 +223,7 @@ export default function CommunityPage() {
                             className="w-full" 
                             onClick={() => handleToggleClubMembership(club.id, club.name)}
                             variant={joinedClubs.includes(club.id) ? 'secondary' : 'default'}
+                            disabled={!user}
                          >
                             {joinedClubs.includes(club.id) ? 'Unfollow' : 'Join Club'}
                         </Button>
@@ -180,7 +239,8 @@ export default function CommunityPage() {
         </CardHeader>
         <CardContent className="p-0">
           <div className="flex flex-col">
-            {threads.map((thread, index) => (
+            {threads.length > 0 ? (
+              threads.map((thread, index) => (
               <div key={thread.id}>
                 <div className="flex items-center p-4">
                     <Avatar className="h-10 w-10 border mr-4">
@@ -200,7 +260,7 @@ export default function CommunityPage() {
                     <div className="hidden md:flex items-center gap-4 text-sm text-muted-foreground ml-4 shrink-0">
                       <div className="flex items-center gap-2">
                           <MessageSquare className="h-4 w-4" />
-                          <span>{thread.replies.length}</span>
+                          <span>{thread.repliesCount || 0}</span>
                       </div>
                        <Button 
                         variant="ghost" 
@@ -229,7 +289,13 @@ export default function CommunityPage() {
                   </div>
                 {index < threads.length - 1 && <Separator />}
               </div>
-            ))}
+            ))
+            ) : (
+                <div className="text-center text-muted-foreground py-10">
+                    <p>No discussions have been started yet.</p>
+                    <Button variant="link" asChild><Link href="/community/new">Be the first to start one!</Link></Button>
+                </div>
+            )}
           </div>
         </CardContent>
       </Card>

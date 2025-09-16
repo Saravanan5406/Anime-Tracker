@@ -22,10 +22,11 @@ export type Thread = {
   likes: number;
   lastActivity: number;
   likedBy?: string[]; // Array of user UIDs who liked the thread
+  repliesCount?: number;
 };
 
 export type Club = {
-  id: number;
+  id: string; // Firestore document ID
   name: string;
   image: string;
   memberCount: number;
@@ -52,8 +53,5 @@ const users = {
 // This mock data is now for reference, the app will use Firestore
 export const mockThreads: Thread[] = [];
 
-export const mockClubs: Club[] = [
-    { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://www.hindustantimes.com/ht-img/img/2023/04/03/550x309/jujutsu-kaisen-anime-manga-wallpaper_1680515166112_1680515178489_1680515178489.jpg", memberCount: 12500, members: [users.gojo, users.itadori, users.nobara, users.scifi] },
-    { id: 2, name: "Attack on Titan Survey Corps", image: "https://wallpapers.com/images/featured/attack-on-titan-pictures-uk5xzd7go5nb00sj.jpg", memberCount: 23400, members: [users.eren, users.mikasa, users.levi, users.armin, users.cozy] },
-    { id: 3, name: "One Piece Straw Hat Crew", image: "https://static.toiimg.com/thumb/msid-122851849,width-1280,height-720,resizemode-4/122851849.jpg", memberCount: 45800, members: [users.luffy, users.zoro, users.nami, users.sanji] },
-];
+// This data will now be fetched from Firestore.
+export const mockClubs: Club[] = [];
