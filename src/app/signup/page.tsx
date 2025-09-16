@@ -29,6 +29,11 @@ export default function SignupPage() {
       setError('Passwords do not match.');
       return;
     }
+    
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters long.');
+      return;
+    }
 
     createUserWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
@@ -37,7 +42,10 @@ export default function SignupPage() {
       .catch((error) => {
         if (error.code === 'auth/email-already-in-use') {
           setError('An account with this email already exists.');
-        } else {
+        } else if (error.code === 'auth/weak-password') {
+          setError('Password must be at least 6 characters long.');
+        }
+        else {
           setError('Failed to create an account. Please try again.');
         }
         console.error("Signup error:", error);
