@@ -1,8 +1,7 @@
 
 'use client';
 
-import { notFound, useParams, useRouter } from 'next/navigation';
-import { mockThreads, type Thread, type Reply } from '@/lib/community-data';
+import { useParams, useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -15,9 +14,8 @@ import { cn, getInitials } from '@/lib/utils';
 import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
 import { formatDistanceToNow } from 'date-fns';
+import type { Thread, Reply } from '@/lib/community-data';
 
-const USER_THREADS_KEY = 'user-created-threads';
-const LIKED_THREADS_KEY = 'user-liked-threads';
 
 function formatRelativeTime(timestamp: number) {
     if (isNaN(timestamp)) {
@@ -29,7 +27,7 @@ function formatRelativeTime(timestamp: number) {
 export default function ThreadDetailPage() {
   const params = useParams();
   const router = useRouter();
-  const id = Array.isArray(params.id) ? parseInt(params.id[0], 10) : parseInt(params.id, 10);
+  const id = params.id as string;
 
   const [thread, setThread] = useState<Thread | undefined>(undefined);
   const [replies, setReplies] = useState<Reply[]>([]);
@@ -46,96 +44,32 @@ export default function ThreadDetailPage() {
   }, []);
 
   useEffect(() => {
-    // Load all threads from mock data and localStorage
-    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
-    const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
-    const allThreads = [...storedThreads, ...mockThreads];
-    
-    const foundThread = allThreads.find((t) => t.id === id);
-    if (foundThread) {
-      setThread(foundThread);
-      
-      // Load replies and likes from localStorage if they exist, otherwise use initial data
-      const storedReplies = localStorage.getItem(`thread-${id}-replies`);
-      setReplies(storedReplies ? JSON.parse(storedReplies) : (foundThread.replies || []));
-      
-      const storedLikes = localStorage.getItem(`thread-${id}-likes`);
-      setLikes(storedLikes ? JSON.parse(storedLikes) : (foundThread.likes || 0));
-
-      // Check if the user has liked this thread
-      const likedThreadsString = localStorage.getItem(LIKED_THREADS_KEY);
-      const likedThreads = likedThreadsString ? JSON.parse(likedThreadsString) as number[] : [];
-      setIsLiked(likedThreads.includes(id));
-    }
+    // In a real app, you would fetch the thread and its replies from Firestore
+    // For now, this component will not function correctly until data fetching is implemented
   }, [id]);
   
-  const updateLocalStorage = (key: string, data: any) => {
-    localStorage.setItem(key, JSON.stringify(data));
-  };
-
 
   const handleLike = () => {
-    let newLikes;
-    const likedThreadsString = localStorage.getItem(LIKED_THREADS_KEY);
-    const likedThreads = likedThreadsString ? JSON.parse(likedThreadsString) as number[] : [];
-
-    if (isLiked) {
-      // Unlike the post
-      newLikes = likes - 1;
-      const updatedLikedThreads = likedThreads.filter(threadId => threadId !== id);
-      updateLocalStorage(LIKED_THREADS_KEY, updatedLikedThreads);
-    } else {
-      // Like the post
-      newLikes = likes + 1;
-      const updatedLikedThreads = [...likedThreads, id];
-      updateLocalStorage(LIKED_THREADS_KEY, updatedLikedThreads);
-    }
-    
-    setLikes(newLikes);
-    setIsLiked(!isLiked);
-    updateLocalStorage(`thread-${id}-likes`, newLikes);
+    // In a real app, update likes in Firestore
   };
 
   const handleReplySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newReply.trim() || !user) return;
-
-    const newReplyObject: Reply = {
-      id: replies.length + Date.now(), // mock id
-      author: { 
-        uid: user.uid,
-        name: user.displayName || 'Anonymous', 
-        avatar: user.photoURL || undefined
-      },
-      content: newReply,
-      timestamp: Date.now(),
-    };
-
-    const updatedReplies = [...replies, newReplyObject];
-    setReplies(updatedReplies);
-    updateLocalStorage(`thread-${id}-replies`, updatedReplies);
+    
+    // In a real app, add the reply to Firestore
     setNewReply('');
   }
 
   const handleDeleteThread = () => {
     if (!thread || !user || user.uid !== thread.author.uid) return;
 
-    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
-    let storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) : [];
-    storedThreads = storedThreads.filter((t: Thread) => t.id !== thread.id);
-    updateLocalStorage(USER_THREADS_KEY, storedThreads);
-    
-    // Also remove associated replies and likes
-    localStorage.removeItem(`thread-${id}-replies`);
-    localStorage.removeItem(`thread-${id}-likes`);
-
+    // In a real app, delete the thread from Firestore
     router.push('/community');
   };
 
-  const handleDeleteReply = (replyId: number) => {
-    const updatedReplies = replies.filter(reply => reply.id !== replyId);
-    setReplies(updatedReplies);
-    updateLocalStorage(`thread-${id}-replies`, updatedReplies);
+  const handleDeleteReply = (replyId: string) => {
+    // In a real app, delete the reply from Firestore
   };
 
   if (!thread) {
@@ -213,7 +147,7 @@ export default function ThreadDetailPage() {
                     <div className="flex items-center gap-2">
                       <p className="text-xs text-muted-foreground">{formatRelativeTime(reply.timestamp)}</p>
                       {user && user.uid === reply.author.uid && (
-                        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => handleDeleteReply(reply.id)}>
+                        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => handleDeleteReply(reply.id as string)}>
                           <Trash2 className="h-3 w-3 text-red-500" />
                         </Button>
                       )}

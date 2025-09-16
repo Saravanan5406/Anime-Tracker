@@ -13,8 +13,6 @@ import type { Thread } from '@/lib/community-data';
 import { auth } from '@/lib/firebase';
 import type { User as FirebaseUser } from 'firebase/auth';
 
-const USER_THREADS_KEY = 'user-created-threads';
-
 export default function NewDiscussionPage() {
   const router = useRouter();
   const [title, setTitle] = useState('');
@@ -38,11 +36,8 @@ export default function NewDiscussionPage() {
     e.preventDefault();
     if (!title.trim() || !content.trim() || !user) return;
 
-    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
-    const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
-
-    const newThread: Thread = {
-      id: Date.now(), // Use timestamp for a unique ID
+    // In a real app, you would save this to Firestore
+    console.log({
       title,
       category,
       content,
@@ -54,10 +49,7 @@ export default function NewDiscussionPage() {
       replies: [],
       likes: 0,
       lastActivity: Date.now(),
-    };
-
-    const updatedThreads = [newThread, ...storedThreads];
-    localStorage.setItem(USER_THREADS_KEY, JSON.stringify(updatedThreads));
+    });
 
     router.push('/community');
   };

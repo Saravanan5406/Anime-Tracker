@@ -17,8 +17,6 @@ import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { ClubMembersDialog } from '@/components/club-members-dialog';
 
-const USER_THREADS_KEY = 'user-created-threads';
-const LIKED_THREADS_KEY = 'user-liked-threads';
 const JOINED_CLUBS_KEY = 'user-joined-clubs';
 
 function formatRelativeTime(timestamp: number) {
@@ -32,7 +30,7 @@ export default function CommunityPage() {
   const [threads, setThreads] = useState<Thread[]>([]);
   const [clubs, setClubs] = useState<Club[]>(mockClubs);
   const [user, setUser] = useState<FirebaseUser | null>(null);
-  const [likedThreads, setLikedThreads] = useState<number[]>([]);
+  const [likedThreads, setLikedThreads] = useState<string[]>([]);
   const [joinedClubs, setJoinedClubs] = useState<number[]>([]);
   const { toast } = useToast();
   const [selectedClub, setSelectedClub] = useState<Club | null>(null);
@@ -47,41 +45,11 @@ export default function CommunityPage() {
   }, []);
 
   useEffect(() => {
-    // Load threads
-    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
-    const storedThreads = storedThreadsString ? JSON.parse(storedThreadsString) as Thread[] : [];
-    const allThreads = [...storedThreads, ...mockThreads];
-
-    // Load liked status for the user
-    const likedThreadsString = localStorage.getItem(LIKED_THREADS_KEY);
-    const userLikedThreads = likedThreadsString ? JSON.parse(likedThreadsString) as number[] : [];
-    setLikedThreads(userLikedThreads);
-    
-    // Load joined clubs
+    // Load joined clubs from localStorage
     const joinedClubsString = localStorage.getItem(JOINED_CLUBS_KEY);
     if (joinedClubsString) {
         setJoinedClubs(JSON.parse(joinedClubsString));
     }
-
-
-    // Update like counts from localStorage for each thread
-    const updatedThreads = allThreads.map(thread => {
-        const storedReplies = localStorage.getItem(`thread-${thread.id}-replies`);
-        const replies = storedReplies ? JSON.parse(storedReplies) : thread.replies;
-        
-        const storedLikes = localStorage.getItem(`thread-${thread.id}-likes`);
-        const likes = storedLikes ? JSON.parse(storedLikes) : thread.likes;
-        
-        const author = thread.author;
-        if (user && thread.author.uid === user.uid) {
-            author.name = user.displayName || 'Anonymous';
-            author.avatar = user.photoURL || undefined;
-        }
-
-        return { ...thread, likes, replies, author };
-    }).sort((a, b) => b.lastActivity - a.lastActivity);
-
-    setThreads(updatedThreads);
   }, [user]);
   
   const updateLocalStorage = (key: string, data: any) => {
@@ -89,23 +57,14 @@ export default function CommunityPage() {
   };
 
 
-  const handleDeleteThread = (threadId: number) => {
+  const handleDeleteThread = (threadId: string) => {
     const updatedThreads = threads.filter(t => t.id !== threadId);
     setThreads(updatedThreads);
 
-    const storedThreadsString = localStorage.getItem(USER_THREADS_KEY);
-    if (storedThreadsString) {
-        let storedThreads = JSON.parse(storedThreadsString) as Thread[];
-        const newStoredThreads = storedThreads.filter(t => t.id !== threadId);
-        if (newStoredThreads.length < storedThreads.length) {
-          localStorage.setItem(USER_THREADS_KEY, JSON.stringify(newStoredThreads));
-          localStorage.removeItem(`thread-${threadId}-replies`);
-          localStorage.removeItem(`thread-${threadId}-likes`);
-        }
-    }
+    // In a real app, you would also delete this from your database
   };
 
-  const handleLike = (threadId: number) => {
+  const handleLike = (threadId: string) => {
     if (!user) return; // Prevent liking if not logged in
 
     const isLiked = likedThreads.includes(threadId);
@@ -115,7 +74,7 @@ export default function CommunityPage() {
     const updatedThreads = threads.map(thread => {
       if (thread.id === threadId) {
         const newLikes = isLiked ? thread.likes - 1 : thread.likes + 1;
-        updateLocalStorage(`thread-${thread.id}-likes`, newLikes);
+        // In a real app, update this in the database
         return { ...thread, likes: newLikes };
       }
       return thread;
@@ -131,7 +90,7 @@ export default function CommunityPage() {
     }
 
     setLikedThreads(newLikedThreads);
-    updateLocalStorage(LIKED_THREADS_KEY, newLikedThreads);
+    // In a real app, you'd save this to user preferences in the DB
   };
   
    const handleToggleClubMembership = (clubId: number, clubName: string) => {
@@ -246,11 +205,11 @@ export default function CommunityPage() {
                        <Button 
                         variant="ghost" 
                         size="sm" 
-                        onClick={() => handleLike(thread.id)} 
+                        onClick={() => handleLike(thread.id as string)} 
                         disabled={!user}
                         className="flex items-center gap-2"
                       >
-                          <ThumbsUp className={cn("h-4 w-4", likedThreads.includes(thread.id) && "fill-current text-primary")} />
+                          <ThumbsUp className={cn("h-4 w-4", likedThreads.includes(thread.id as string) && "fill-current text-primary")} />
                           <span>{thread.likes}</span>
                       </Button>
                       <div className="w-24 text-right">
@@ -262,7 +221,7 @@ export default function CommunityPage() {
                             variant="ghost" 
                             size="icon" 
                             className="ml-2 shrink-0"
-                            onClick={() => handleDeleteThread(thread.id)}
+                            onClick={() => handleDeleteThread(thread.id as string)}
                         >
                             <Trash2 className="h-4 w-4 text-red-500" />
                         </Button>

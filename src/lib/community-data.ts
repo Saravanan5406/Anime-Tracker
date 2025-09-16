@@ -6,21 +6,22 @@ export type User = {
 };
 
 export type Reply = {
-  id: number;
+  id: string; // Firestore document ID
   author: User;
   content: string;
   timestamp: number;
 };
 
 export type Thread = {
-  id: number;
+  id: string; // Firestore document ID
   title: string;
   author: User;
   category: string;
   content: string;
-  replies: Reply[];
+  replies: Reply[]; // This will be a subcollection, but can be fetched together
   likes: number;
   lastActivity: number;
+  likedBy?: string[]; // Array of user UIDs who liked the thread
 };
 
 export type Club = {
@@ -48,68 +49,11 @@ const users = {
 };
 
 // Timestamps are now numbers (milliseconds since epoch)
-export const mockThreads: Thread[] = [
-  {
-    id: 1,
-    title: "What are your predictions for the final season of Attack on Titan?",
-    author: users.eren,
-    category: "Attack on Titan",
-    content: "With the manga finished, I'm curious how the anime will adapt the final arc. What are everyone's hopes and predictions? No manga spoilers beyond what the anime has already shown, please!",
-    likes: 120,
-    lastActivity: Date.now() - 2 * 60 * 60 * 1000, // 2 hours ago
-    replies: [
-      { id: 1, author: users.mikasa, content: "I just hope my favorite characters get a peaceful ending, but I know that's asking for too much in this series.", timestamp: Date.now() - 1 * 60 * 60 * 1000 },
-      { id: 2, author: users.levi, content: "It's all about the mission. Personal feelings don't matter. The ending will be what it needs to be.", timestamp: Date.now() - 30 * 60 * 1000 },
-    ],
-  },
-  {
-    id: 2,
-    title: "Who is the best-written character in Jujutsu Kaisen and why is it Gojo?",
-    author: users.gojo,
-    category: "Jujutsu Kaisen",
-    content: "Let's be real, Satoru Gojo is the GOAT. His powers are insane, his personality is top-tier, and he's just effortlessly cool. Anyone disagree? (You're wrong, but I'll hear you out).",
-    likes: 350,
-    lastActivity: Date.now() - 5 * 60 * 60 * 1000, // 5 hours ago
-    replies: [],
-  },
-  {
-    id: 3,
-    title: "One Piece: Is the Wano arc the best one yet?",
-    author: users.luffy,
-    category: "One Piece",
-    content: "Wano has been incredible! The animation, the fights, the story... it's peak One Piece for me. What do you all think? How does it stack up against Enies Lobby or Marineford?",
-    likes: 540,
-    lastActivity: Date.now() - 1 * 24 * 60 * 60 * 1000, // 1 day ago
-    replies: [],
-  },
-  {
-    id: 4,
-    title: "Best slice-of-life anime to watch after a long day?",
-    author: users.cozy,
-    category: "General Discussion",
-    content: "I need some recommendations for a cozy, relaxing slice-of-life anime. Something like 'Natsume's Book of Friends' or 'Flying Witch'. What are your go-to comfort shows?",
-    likes: 210,
-    lastActivity: Date.now() - 3 * 24 * 60 * 60 * 1000, // 3 days ago
-    replies: [],
-  },
-  {
-    id: 5,
-    title: "Cyber-Odyssey plot hole or brilliant foreshadowing?",
-    author: users.scifi,
-    category: "Cyber-Odyssey",
-    content: "In episode 6 of Cyber-Odyssey, the protagonist mentions something that seems to contradict the events of episode 2. Is this a plot hole, or do you think it's a clever hint at something bigger? Let's discuss.",
-    likes: 75,
-    lastActivity: Date.now() - 4 * 24 * 60 * 60 * 1000, // 4 days ago
-    replies: [],
-  },
-];
+// This mock data is now for reference, the app will use Firestore
+export const mockThreads: Thread[] = [];
 
 export const mockClubs: Club[] = [
     { id: 1, name: "Jujutsu Kaisen Sorcerers", image: "https://www.hindustantimes.com/ht-img/img/2023/04/03/550x309/jujutsu-kaisen-anime-manga-wallpaper_1680515166112_1680515178489_1680515178489.jpg", memberCount: 12500, members: [users.gojo, users.itadori, users.nobara, users.scifi] },
     { id: 2, name: "Attack on Titan Survey Corps", image: "https://wallpapers.com/images/featured/attack-on-titan-pictures-uk5xzd7go5nb00sj.jpg", memberCount: 23400, members: [users.eren, users.mikasa, users.levi, users.armin, users.cozy] },
     { id: 3, name: "One Piece Straw Hat Crew", image: "https://static.toiimg.com/thumb/msid-122851849,width-1280,height-720,resizemode-4/122851849.jpg", memberCount: 45800, members: [users.luffy, users.zoro, users.nami, users.sanji] },
 ];
-
-
-
-
