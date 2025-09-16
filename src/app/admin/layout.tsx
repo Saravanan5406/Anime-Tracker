@@ -67,27 +67,16 @@ const AdminNav = () => {
     );
 };
 
-// For this demo, we'll hardcode an admin email. In a real app, this would come from a database or custom claims.
-const ADMIN_EMAIL = 'eren.y@example.com';
-
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
     const [searchQuery, setSearchQuery] = useState('');
     const [user, setUser] = useState<FirebaseUser | null>(null);
     const [loading, setLoading] = useState(true);
-    const [isAuthorized, setIsAuthorized] = useState(false);
     const router = useRouter();
     
     useEffect(() => {
         const unsubscribe = auth.onAuthStateChanged((currentUser) => {
             if (currentUser) {
                 setUser(currentUser);
-                // Simple role check
-                if (currentUser.email === ADMIN_EMAIL) {
-                    setIsAuthorized(true);
-                } else {
-                    // If not an admin, redirect to home page
-                    router.push('/home');
-                }
             } else {
                 router.push('/login');
             }
@@ -104,8 +93,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         );
     }
     
-    // Only render the admin layout if the user is authorized
-    if (!isAuthorized) {
+    if (!user) {
         return null;
     }
 
